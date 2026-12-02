@@ -49,7 +49,7 @@ jobs:
               "keyLocation": "https://homegrocery.online/175fed07c749484a8e3c341a2fa1de1e.txt",
               "urlList": [
                 "https://homegrocery.online/",
-                "https://homegrocery.online/privacy",
+                "https://homegrocery.online/privacy/",
                 "https://homegrocery.online/sitemap.xml",
                 "https://homegrocery.online/llms.txt"
               ]
@@ -62,7 +62,7 @@ jobs:
               "keyLocation": "https://homegrocery.online/175fed07c749484a8e3c341a2fa1de1e.txt",
               "urlList": [
                 "https://homegrocery.online/",
-                "https://homegrocery.online/privacy",
+                "https://homegrocery.online/privacy/",
                 "https://homegrocery.online/sitemap.xml",
                 "https://homegrocery.online/llms.txt"
               ]

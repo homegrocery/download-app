@@ -709,7 +709,8 @@ body {
   gap: 10px;
 }
 
-.mockup-app-title h4 {
+.mockup-app-title h4,
+.mockup-app-title .mockup-title-text {
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--text-white);

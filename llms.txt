@@ -27,6 +27,6 @@ Home Grocery (घरगुती किराणा यादी) is a modern, p
 - Usefulness Guide: https://homegrocery.online/#usefulness
 - Data Security & Privacy: https://homegrocery.online/#security
 - FAQ: https://homegrocery.online/#faq
-- Privacy Policy: https://homegrocery.online/privacy
+- Privacy Policy: https://homegrocery.online/privacy/
 - Release Manifest: https://homegrocery.online/update.json
 - Sitemap: https://homegrocery.online/sitemap.xml

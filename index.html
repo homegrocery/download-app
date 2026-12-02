@@ -58,25 +58,41 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Home Grocery",
-      "alternateName": "घरगुती किराणा यादी",
-      "operatingSystem": "Android 5.1+",
-      "applicationCategory": "ProductivityApplication",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "INR"
-      },
-      "url": "https://homegrocery.online/",
-      "downloadUrl": "https://homegrocery.online/HomeGrocery-v1.0.3-build6.apk",
-      "softwareVersion": "1.0.3 (Build 6)",
-      "fileSize": "7.49MB",
-      "author": {
-        "@type": "Person",
-        "name": "Santosh Koli"
-      },
-      "description": "घरगुती किराणा यादी (Home Grocery) — १००% ऑफलाइन कार्य, मोफत Android APK डाऊनलोड, देवनागरी A4 PDF पावती आणि मासिक अंदाजपत्रक व्यवस्थापन."
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "Home Grocery",
+          "alternateName": "घरगुती किराणा यादी",
+          "url": "https://homegrocery.online/",
+          "inLanguage": ["mr", "en"],
+          "publisher": {
+            "@type": "Person",
+            "name": "Santosh Koli"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Home Grocery",
+          "alternateName": "घरगुती किराणा यादी",
+          "operatingSystem": "Android 5.1+",
+          "applicationCategory": "ProductivityApplication",
+          "inLanguage": ["mr", "en"],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+          },
+          "url": "https://homegrocery.online/",
+          "downloadUrl": "https://homegrocery.online/HomeGrocery-v1.0.3-build6.apk",
+          "softwareVersion": "1.0.3 (Build 6)",
+          "fileSize": "7.49MB",
+          "author": {
+            "@type": "Person",
+            "name": "Santosh Koli"
+          },
+          "description": "घरगुती किराणा यादी (Home Grocery) — १००% ऑफलाइन कार्य, मोफत Android APK डाऊनलोड, देवनागरी A4 PDF पावती आणि मासिक अंदाजपत्रक व्यवस्थापन."
+        }
+      ]
     }
     </script>
 
@@ -125,7 +141,7 @@
           <a href="#workflow" data-i18n="navWorkflow">कसे कार्य करते</a>
           <a href="#download" data-i18n="navDownload">डाऊनलोड</a>
           <a href="#faq" data-i18n="navFaq">प्रश्नोत्तरे</a>
-          <a href="./privacy" data-i18n="navPrivacy">गोपनीयता धोरण</a>
+          <a href="./privacy/" data-i18n="navPrivacy">गोपनीयता धोरण</a>
         </nav>
 
         <div class="nav-actions">
@@ -160,7 +176,7 @@
         <a href="#workflow" data-i18n="navWorkflow">कसे कार्य करते</a>
         <a href="#download" class="download-trigger" data-i18n="navDownload">डाऊनलोड</a>
         <a href="#faq" data-i18n="navFaq">प्रश्नोत्तरे</a>
-        <a href="./privacy" data-i18n="navPrivacy">गोपनीयता धोरण</a>
+        <a href="./privacy/" data-i18n="navPrivacy">गोपनीयता धोरण</a>
         <a href="#download" class="shimmer-btn download-trigger" style="margin-top: 12px; text-align: center;">
           <span data-i18n="heroDownloadBtn">थेट APK डाऊनलोड करा (v1.0.3)</span>
         </a>
@@ -238,7 +254,7 @@
                 <div class="mockup-app-header">
                   <div class="mockup-app-title">
                     <img src="./brand/home-grocery-logo.png" alt="App Icon" width="28" height="28" style="border-radius: 6px;" />
-                    <h4 data-i18n="mockupAppTitle">घरगुती किराणा यादी</h4>
+                    <span class="mockup-title-text" data-i18n="mockupAppTitle">घरगुती किराणा यादी</span>
                   </div>
                   <div class="mockup-badge-offline">
                     <span style="width: 6px; height: 6px; border-radius: 50%; background: #10b981;"></span>
@@ -690,7 +706,7 @@
           </div>
 
           <div>
-            <h4 class="footer-col-title" data-i18n="footerCol1">उत्पादन</h4>
+            <h3 class="footer-col-title" data-i18n="footerCol1">उत्पादन</h3>
             <ul class="footer-links">
               <li><a href="#features" data-i18n="navFeatures">वैशिष्ट्ये</a></li>
               <li><a href="#workflow" data-i18n="navWorkflow">कसे कार्य करते</a></li>
@@ -700,14 +716,14 @@
           </div>
 
           <div>
-            <h4 class="footer-col-title" data-i18n="footerCol2">सुरक्षा व कायदेशीर</h4>
+            <h3 class="footer-col-title" data-i18n="footerCol2">सुरक्षा व कायदेशीर</h3>
             <ul class="footer-links">
-              <li><a href="./privacy" data-i18n="navPrivacy">गोपनीयता धोरण</a></li>
+              <li><a href="./privacy/" data-i18n="navPrivacy">गोपनीयता धोरण</a></li>
             </ul>
           </div>
 
           <div>
-            <h4 class="footer-col-title" data-i18n="footerCol3">सपोर्ट व संपर्क</h4>
+            <h3 class="footer-col-title" data-i18n="footerCol3">सपोर्ट व संपर्क</h3>
             <ul class="footer-links">
               <li style="color: #cbd5e1; font-weight: 600;" data-i18n="footerDev">संतोष कोळी (Santosh Koli)</li>
               <li>
