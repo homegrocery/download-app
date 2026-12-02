@@ -97,8 +97,8 @@
       <div class="aura-grid-texture"></div>
     </div>
 
-    <!-- Announcement Bar (Animated Continuous Marquee Style) -->
-    <div class="announcement-bar" role="region" aria-label="Announcement">
+    <!-- Announcement Bar (Animated Continuous Marquee Style — Dynamically synced with Admin ERP Public Activity) -->
+    <div id="liveAnnouncementBar" class="announcement-bar" role="region" aria-label="Announcement" style="display: none;">
       <div class="announcement-badge-fixed">
         <span class="pulse-dot"></span>
         <span data-i18n="announcementBadge">ताज्या घडामोडी</span>
@@ -106,36 +106,7 @@
       <div class="announcement-track-wrapper">
         <div class="announcement-fade-left"></div>
         <div class="announcement-fade-right"></div>
-        <div class="announcement-marquee-track">
-          <!-- Item 1 -->
-          <div class="marquee-item">
-            <span class="marquee-pill" data-i18n="announcementCategory">अपडेट</span>
-            <span data-i18n="announcement">घरगुती किराणा यादी v1.0.3 (Build 6) अधिकृत स्थिर आवृत्ती आता उपलब्ध आहे!</span>
-            <a href="#download" class="download-trigger" data-i18n="announcementAction">थेट डाऊनलोड (v1.0.3) &rarr;</a>
-            <span class="marquee-star">✦</span>
-          </div>
-          <!-- Item 2 (Replicated for infinite seamless marquee loop) -->
-          <div class="marquee-item">
-            <span class="marquee-pill" data-i18n="announcementCategory">अपडेट</span>
-            <span data-i18n="announcement">घरगुती किराणा यादी v1.0.3 (Build 6) अधिकृत स्थिर आवृत्ती आता उपलब्ध आहे!</span>
-            <a href="#download" class="download-trigger" data-i18n="announcementAction">थेट डाऊनलोड (v1.0.3) &rarr;</a>
-            <span class="marquee-star">✦</span>
-          </div>
-          <!-- Item 3 (Replicated) -->
-          <div class="marquee-item">
-            <span class="marquee-pill" data-i18n="announcementCategory">अपडेट</span>
-            <span data-i18n="announcement">घरगुती किराणा यादी v1.0.3 (Build 6) अधिकृत स्थिर आवृत्ती आता उपलब्ध आहे!</span>
-            <a href="#download" class="download-trigger" data-i18n="announcementAction">थेट डाऊनलोड (v1.0.3) &rarr;</a>
-            <span class="marquee-star">✦</span>
-          </div>
-          <!-- Item 4 (Replicated) -->
-          <div class="marquee-item">
-            <span class="marquee-pill" data-i18n="announcementCategory">अपडेट</span>
-            <span data-i18n="announcement">घरगुती किराणा यादी v1.0.3 (Build 6) अधिकृत स्थिर आवृत्ती आता उपलब्ध आहे!</span>
-            <a href="#download" class="download-trigger" data-i18n="announcementAction">थेट डाऊनलोड (v1.0.3) &rarr;</a>
-            <span class="marquee-star">✦</span>
-          </div>
-        </div>
+        <div id="announcementMarqueeTrack" class="announcement-marquee-track"></div>
       </div>
     </div>
 

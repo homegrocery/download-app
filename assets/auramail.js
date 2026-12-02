@@ -27,10 +27,7 @@
     mr: {
       langBtn: 'मराठी',
       langNext: 'English',
-      announcement: 'घरगुती किराणा यादी v1.0.3 (Build 6) अधिकृत स्थिर आवृत्ती आता उपलब्ध आहे!',
       announcementBadge: 'ताज्या घडामोडी',
-      announcementCategory: 'अपडेट',
-      announcementAction: 'थेट डाऊनलोड (v1.0.3) →',
       navFeatures: 'वैशिष्ट्ये',
       navWorkflow: 'कसे कार्य करते',
       navDownload: 'डाऊनलोड',
@@ -167,10 +164,7 @@
     en: {
       langBtn: 'EN',
       langNext: 'मराठी',
-      announcement: 'Home Grocery v1.0.3 (Build 6) Official Stable Release is now live!',
       announcementBadge: 'UPDATES',
-      announcementCategory: 'UPDATE',
-      announcementAction: 'Download Now (v1.0.3) →',
       navFeatures: 'Features',
       navWorkflow: 'How It Works',
       navDownload: 'Download',
@@ -333,6 +327,206 @@
     }, 2800);
   }
 
+  // ========================================================
+  // LIVE ANNOUNCEMENTS ENGINE (Synced with Admin ERP Public Activity)
+  // ========================================================
+  const PRODUCTION_API_URL = 'https://home-grocery-api.onrender.com';
+  let liveAnnouncements = [];
+  let announcementsPollTimer = null;
+  let announcementsEventSource = null;
+  let lastAnnouncementsEtag = null;
+
+  const CATEGORY_MAP = {
+    OFFER: { en: 'OFFER', mr: 'ऑफर' },
+    UPDATE: { en: 'UPDATE', mr: 'अपडेट' },
+    ALERT: { en: 'ALERT', mr: 'सूचना' },
+    FEATURE: { en: 'NEW', mr: 'नवीन' },
+    NOTICE: { en: 'NOTICE', mr: 'सूचना' },
+    MAINTENANCE: { en: 'MAINTENANCE', mr: 'देखभाल' },
+    SECURITY: { en: 'SECURITY', mr: 'सुरक्षा' },
+    POLICY: { en: 'POLICY', mr: 'धोरण' }
+  };
+
+  function getApiBaseUrl() {
+    try {
+      const host = window.location.hostname;
+      if (host === 'localhost' || host === '127.0.0.1') {
+        const params = new URLSearchParams(window.location.search);
+        const override = params.get('api');
+        if (override && /^https?:\/\//i.test(override)) {
+          return override.replace(/\/+$/, '');
+        }
+        return PRODUCTION_API_URL;
+      }
+    } catch (e) {}
+    return PRODUCTION_API_URL;
+  }
+
+  function sanitizeActionUrl(url) {
+    if (!url || typeof url !== 'string') return null;
+    const trimmed = url.trim();
+    if (!trimmed) return null;
+    if (trimmed.startsWith('#')) return trimmed;
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    return null;
+  }
+
+  function renderAnnouncementsBar() {
+    const bar = document.getElementById('liveAnnouncementBar');
+    const track = document.getElementById('announcementMarqueeTrack');
+    if (!bar || !track) return;
+
+    const isMr = currentLang === 'mr';
+    const valid = (liveAnnouncements || []).filter((item) => {
+      if (!item) return false;
+      const title = isMr
+        ? (item.titleMr || item.title_mr || item.title || item.titleEn)
+        : (item.title || item.titleEn || item.titleMr || item.title_mr);
+      const content = isMr
+        ? (item.contentMr || item.content_mr || item.content || item.contentEn)
+        : (item.content || item.contentEn || item.contentMr || item.content_mr);
+      return Boolean(title || content);
+    });
+
+    track.innerHTML = '';
+
+    // Strictly hide the announcement bar when there are 0 active announcements
+    if (valid.length === 0) {
+      bar.style.display = 'none';
+      return;
+    }
+
+    let marqueeItems = valid;
+    if (valid.length === 1) {
+      marqueeItems = [...valid, ...valid, ...valid, ...valid];
+    } else if (valid.length === 2) {
+      marqueeItems = [...valid, ...valid, ...valid];
+    } else {
+      marqueeItems = [...valid, ...valid];
+    }
+
+    const frag = document.createDocumentFragment();
+    marqueeItems.forEach((item) => {
+      const row = document.createElement('div');
+      row.className = 'marquee-item';
+
+      const rawCat = String(item.category || 'NOTICE').toUpperCase();
+      const catEntry = CATEGORY_MAP[rawCat];
+      const pill = document.createElement('span');
+      pill.className = 'marquee-pill';
+      pill.textContent = catEntry ? (isMr ? catEntry.mr : catEntry.en) : rawCat;
+      row.appendChild(pill);
+
+      if (item.priority === 'URGENT' || item.priority === 'HIGH') {
+        const prio = document.createElement('span');
+        prio.className = 'marquee-pill';
+        prio.style.background = item.priority === 'URGENT' ? 'rgba(244, 63, 94, 0.22)' : 'rgba(245, 158, 11, 0.22)';
+        prio.style.borderColor = item.priority === 'URGENT' ? 'rgba(251, 113, 133, 0.5)' : 'rgba(251, 191, 36, 0.45)';
+        prio.style.color = item.priority === 'URGENT' ? '#fda4af' : '#fcd34d';
+        prio.textContent = item.priority === 'URGENT' ? (isMr ? 'तातडीचे' : 'URGENT') : (isMr ? 'महत्त्वाचे' : 'HIGH');
+        row.appendChild(prio);
+      }
+
+      const title = isMr
+        ? (item.titleMr || item.title_mr || item.title || item.titleEn || '')
+        : (item.title || item.titleEn || item.titleMr || item.title_mr || '');
+      const content = isMr
+        ? (item.contentMr || item.content_mr || item.content || item.contentEn || '')
+        : (item.content || item.contentEn || item.contentMr || item.content_mr || '');
+
+      const textSpan = document.createElement('span');
+      textSpan.textContent = content && title ? `${title} — ${content}` : (title || content);
+      row.appendChild(textSpan);
+
+      const safeHref = sanitizeActionUrl(item.actionUrl || item.action_url);
+      if (safeHref) {
+        const link = document.createElement('a');
+        link.href = safeHref;
+        if (safeHref === '#download') {
+          link.className = 'download-trigger';
+        } else if (/^https?:\/\//i.test(safeHref)) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+        const label = isMr
+          ? (item.actionLabelMr || item.action_label_mr || item.actionLabelEn || item.action_label_en || 'अधिक माहिती →')
+          : (item.actionLabelEn || item.action_label_en || item.actionLabelMr || item.action_label_mr || 'Learn More →');
+        link.textContent = label;
+        row.appendChild(link);
+      }
+
+      const star = document.createElement('span');
+      star.className = 'marquee-star';
+      star.setAttribute('aria-hidden', 'true');
+      star.textContent = '✦';
+      row.appendChild(star);
+
+      frag.appendChild(row);
+    });
+
+    track.appendChild(frag);
+    bar.style.display = 'flex';
+  }
+
+  async function syncPublicAnnouncements() {
+    try {
+      const apiBase = getApiBaseUrl();
+      const headers = {};
+      if (lastAnnouncementsEtag) {
+        headers['If-None-Match'] = lastAnnouncementsEtag;
+      }
+      const res = await fetch(`${apiBase}/api/public/activity`, {
+        method: 'GET',
+        headers,
+        cache: 'no-cache'
+      });
+
+      if (res.status === 304) return;
+      if (!res.ok) return;
+
+      const etag = res.headers.get('ETag');
+      if (etag) lastAnnouncementsEtag = etag;
+
+      const json = await res.json();
+      const list = json && json.data && Array.isArray(json.data.announcements)
+        ? json.data.announcements
+        : [];
+      liveAnnouncements = list;
+      renderAnnouncementsBar();
+    } catch (err) {
+      // Keep bar hidden cleanly if offline or API unreachable
+      if (liveAnnouncements.length === 0) {
+        renderAnnouncementsBar();
+      }
+    }
+  }
+
+  function startAnnouncementsRealtimeSync() {
+    syncPublicAnnouncements();
+
+    if (announcementsPollTimer) {
+      clearInterval(announcementsPollTimer);
+    }
+    announcementsPollTimer = setInterval(syncPublicAnnouncements, 30000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        syncPublicAnnouncements();
+      }
+    });
+    window.addEventListener('focus', syncPublicAnnouncements);
+
+    const host = typeof window !== 'undefined' ? window.location.hostname : '';
+    if ((host === 'localhost' || host === '127.0.0.1') && 'EventSource' in window && !announcementsEventSource) {
+      try {
+        announcementsEventSource = new EventSource(`${getApiBaseUrl()}/api/public/website/events`);
+        announcementsEventSource.addEventListener('change', () => {
+          syncPublicAnnouncements();
+        });
+      } catch (e) {}
+    }
+  }
+
   // Language Apply Engine
   function applyLanguage(lang) {
     currentLang = lang;
@@ -352,6 +546,9 @@
         el.textContent = dict[key];
       }
     });
+
+    // Re-render live announcements in the selected language
+    renderAnnouncementsBar();
 
     // Update language toggle button label
     const toggleBtn = document.getElementById('langToggleBtn');
@@ -374,6 +571,9 @@
   function initAuraMail() {
     // 1. Initial Language Apply
     applyLanguage(currentLang);
+
+    // 1b. Live Sync Public Announcements with Admin ERP
+    startAnnouncementsRealtimeSync();
 
     // 2. Language Toggle Button
     const langBtn = document.getElementById('langToggleBtn');
