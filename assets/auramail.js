@@ -112,6 +112,7 @@
       shaTitle: 'अधिकृत SHA-256 क्रिप्टोग्राफिक चेकसम',
       shaCopyBtn: 'हॅश कॉपी करा',
       qrCaption: 'कॅमेऱ्याने स्कॅन करून थेट मोबाईलवर डाऊनलोड करा',
+      qrDirectUrlLabel: 'थेट URL:',
 
       // FAQ
       faqBadge: 'नेहमी विचारले जाणारे प्रश्न',
@@ -249,6 +250,7 @@
       shaTitle: 'Official SHA-256 Cryptographic Checksum',
       shaCopyBtn: 'Copy Hash',
       qrCaption: 'Scan with your mobile camera to download directly',
+      qrDirectUrlLabel: 'Direct URL:',
 
       // FAQ
       faqBadge: 'Frequently Asked Questions',
@@ -934,12 +936,33 @@
     expectedSha256: '871FC961734DFD3A2811C43CF55D1D489F08D63A230A99D60ED3515CD7FABAF2'
   };
 
+  function reportDownloadError(errorCode, httpStatus, message, messageMr) {
+    try {
+      const apiBase = getApiBaseUrl();
+      fetch(`${apiBase}/api/download/error-report`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          errorCode,
+          httpStatus,
+          source: 'WEBSITE',
+          message,
+          messageMr,
+          versionName: OFFICIAL_RELEASE.versionName,
+          buildNumber: OFFICIAL_RELEASE.buildNumber,
+          versionCode: OFFICIAL_RELEASE.versionCode
+        })
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
   async function openDownloadModal() {
     // Immediate pre-flight guard before even opening the modal if locked
     if (downloadLockState.checked && !downloadLockState.enabled) {
       const msg = currentLang === 'mr'
         ? (downloadLockState.reasonMr || downloadLockState.reasonEn)
         : (downloadLockState.reasonEn || downloadLockState.reasonMr);
+      reportDownloadError('DOWNLOAD_LOCKED_BLOCKED', 503, downloadLockState.reasonEn, downloadLockState.reasonMr);
       showToast('🔒 ' + msg);
       return;
     }
@@ -1201,6 +1224,12 @@
         }
         showToast(currentLang === 'mr' ? 'APK यशस्वीरित्या पडताळला व सेव्ह झाला!' : 'APK verified and delivered successfully!');
       } else {
+        reportDownloadError(
+          'CLIENT_HASH_MISMATCH',
+          422,
+          `Expected SHA-256 ${OFFICIAL_RELEASE.expectedSha256} but computed ${computedHash}`,
+          'अपेक्षित SHA-256 आणि मोजलेल्या हॅशमध्ये तफावत आढळली.'
+        );
         if (statusLabel) {
           statusLabel.innerText = currentLang === 'mr' ? 'हॅश विसंगती आढळली! डाउनलोड दूषित असू शकते.' : 'Checksum mismatch detected! Corrupted download.';
         }
@@ -1221,6 +1250,12 @@
           statusLabel.innerText = currentLang === 'mr' ? 'डाऊनलोड रद्द केले (प्रक्रिया थांबवली).' : 'Download cancelled by user.';
         }
       } else {
+        reportDownloadError(
+          'WEBSITE_DOWNLOAD_FAILED',
+          500,
+          (err && err.message) ? String(err.message) : 'Website verified downloader failed',
+          'वेबसाइटवरून APK डाउनलोड करताना त्रुटी आली.'
+        );
         if (statusLabel) {
           statusLabel.innerText = currentLang === 'mr' ? 'डाऊनलोड त्रुटी! कृपया पुन्हा प्रयत्न करा.' : 'Download error. Please retry.';
         }
