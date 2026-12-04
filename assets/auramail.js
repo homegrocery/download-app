@@ -46,7 +46,7 @@
       heroDownloadBtn: 'थेट APK डाऊनलोड करा (v1.0.3)',
       heroLearnBtn: 'वैशिष्ट्ये पहा',
       heroMeta1: 'Android 5.1+ सुसंगत',
-      heroMeta2: '7.49 MB लाईटवेट',
+      heroMeta2: '7.47 MB लाईटवेट',
       heroMeta3: 'RSA-4096 सहीसह सुरक्षित',
 
       // Mockup App
@@ -107,8 +107,8 @@
       dlBadge: 'अधिकृत प्रकाशन',
       dlTitle: 'आताच Android साठी डाऊनलोड करा',
       dlDesc: 'अधिकृत क्रिप्टोग्राफिक SHA-256 पडताळणीसह थेट सुरक्षित APK डाऊनलोड करा. तृतीय-पक्ष ॲप स्टोअरवर अवलंबून राहण्याची गरज नाही.',
-      dlBtnText: 'अधिकृत APK डाऊनलोड करा (v1.0.3 Build 6)',
-      dlBtnSub: 'आकार: 7.49 MB • Android 5.1+',
+      dlBtnText: 'अधिकृत APK डाऊनलोड करा (v1.0.3 Build 7)',
+      dlBtnSub: 'आकार: 7.47 MB • Android 5.1+',
       shaTitle: 'अधिकृत SHA-256 क्रिप्टोग्राफिक चेकसम',
       shaCopyBtn: 'हॅश कॉपी करा',
       qrCaption: 'कॅमेऱ्याने स्कॅन करून थेट मोबाईलवर डाऊनलोड करा',
@@ -135,7 +135,7 @@
 
       // Verified Downloader Window
       dlModalTitle: 'अधिकृत उत्पादन डाऊनलोडर',
-      dlModalSub: 'क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.3 (Build 6)',
+      dlModalSub: 'क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.3 (Build 7)',
       dlMetaVer: 'आवृत्ती:',
       dlMetaCode: 'versionCode:',
       dlMetaChannel: 'चॅनेल:',
@@ -154,7 +154,7 @@
       dlComputedHashLabel: 'मोजलेला SHA-256 (गणित):',
       dlVerdictSuccess: '१००% क्रिप्टोग्राफिक हॅश पडताळणी यशस्वी',
       dlGuideTitle: 'APK यशस्वीरित्या डाऊनलोड झाला! इन्स्टॉल कसे करावे:',
-      dlGuide1: 'डाऊनलोड्स फोल्डरमधील HomeGrocery-v1.0.3-build6.apk उघडा.',
+      dlGuide1: 'डाऊनलोड्स फोल्डरमधील HomeGrocery-v1.0.3-build7.apk उघडा.',
       dlGuide2: 'Google Play Protect सूचना आल्यास \'More details\' वर टॅप करून \'Install anyway\' निवडा.',
       dlBtnCancel: 'रद्द करा (थांबवा)',
       dlBtnStart: 'डाऊनलोड सुरू करा',
@@ -162,7 +162,7 @@
     },
 
     en: {
-      langBtn: 'EN',
+      langBtn: 'English',
       langNext: 'मराठी',
       announcementBadge: 'UPDATES',
       navFeatures: 'Features',
@@ -183,7 +183,7 @@
       heroDownloadBtn: 'Download Official APK (v1.0.3)',
       heroLearnBtn: 'Explore Features',
       heroMeta1: 'Android 5.1+ Compatible',
-      heroMeta2: '7.49 MB Lightweight',
+      heroMeta2: '7.47 MB Lightweight',
       heroMeta3: 'RSA-4096 Production Signed',
 
       // Mockup App
@@ -244,8 +244,8 @@
       dlBadge: 'Official Distribution',
       dlTitle: 'Download Home Grocery for Android',
       dlDesc: 'Download the cryptographically verified APK directly. No middleman app store, no hidden tracking, and instant installation.',
-      dlBtnText: 'Download Official APK (v1.0.3 Build 6)',
-      dlBtnSub: 'Size: 7.49 MB • Android 5.1+',
+      dlBtnText: 'Download Official APK (v1.0.3 Build 7)',
+      dlBtnSub: 'Size: 7.47 MB • Android 5.1+',
       shaTitle: 'Official SHA-256 Cryptographic Checksum',
       shaCopyBtn: 'Copy Hash',
       qrCaption: 'Scan with your mobile camera to download directly',
@@ -272,7 +272,7 @@
 
       // Verified Downloader Window
       dlModalTitle: 'Official Production Downloader',
-      dlModalSub: 'Cryptographic Integrity Gateway • v1.0.3 (Build 6)',
+      dlModalSub: 'Cryptographic Integrity Gateway • v1.0.3 (Build 7)',
       dlMetaVer: 'Version:',
       dlMetaCode: 'versionCode:',
       dlMetaChannel: 'Channel:',
@@ -291,7 +291,7 @@
       dlComputedHashLabel: 'Computed SHA-256 (Calculated):',
       dlVerdictSuccess: '100% Cryptographic Checksum Match Verified',
       dlGuideTitle: 'APK delivered successfully! How to install:',
-      dlGuide1: 'Open HomeGrocery-v1.0.3-build6.apk from your Downloads folder.',
+      dlGuide1: 'Open HomeGrocery-v1.0.3-build7.apk from your Downloads folder.',
       dlGuide2: 'If Google Play Protect alert appears, tap \'More details\' and select \'Install anyway\'.',
       dlBtnCancel: 'Cancel (Stop)',
       dlBtnStart: 'Start Download',
@@ -501,20 +501,198 @@
     }
   }
 
+  let downloadLockState = {
+    checked: false,
+    enabled: true,
+    reasonEn: 'Downloads are temporarily locked for maintenance.',
+    reasonMr: 'देखभालीसाठी डाउनलोड तात्पुरते बंद आहेत.'
+  };
+
+  function getDynamicSizeMb() {
+    return `${(OFFICIAL_RELEASE.sizeBytes / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function applyDynamicReleaseUi() {
+    const isMr = currentLang === 'mr';
+    const mb = getDynamicSizeMb();
+    const verLabel = `v${OFFICIAL_RELEASE.versionName} (Build ${OFFICIAL_RELEASE.buildNumber})`;
+    const btnVerLabel = `v${OFFICIAL_RELEASE.versionName} Build ${OFFICIAL_RELEASE.buildNumber}`;
+
+    const verBadge = document.getElementById('releaseVersionBadge');
+    if (verBadge) verBadge.textContent = verLabel;
+
+    const codeBadge = document.getElementById('releaseCodeBadge');
+    if (codeBadge) codeBadge.textContent = `versionCode ${OFFICIAL_RELEASE.versionCode}`;
+
+    const dlBtnText = document.getElementById('primaryDownloadBtnText');
+    if (dlBtnText) {
+      dlBtnText.textContent = isMr
+        ? `अधिकृत APK डाऊनलोड करा (${btnVerLabel})`
+        : `Download Official APK (${btnVerLabel})`;
+    }
+
+    const dlBtnSub = document.getElementById('primaryDownloadBtnSub');
+    if (dlBtnSub) {
+      dlBtnSub.textContent = isMr
+        ? `आकार: ${mb} • Android 5.1+`
+        : `Size: ${mb} • Android 5.1+`;
+    }
+
+    const shaEl = document.getElementById('shaHashCode');
+    if (shaEl && OFFICIAL_RELEASE.expectedSha256) {
+      shaEl.textContent = OFFICIAL_RELEASE.expectedSha256;
+    }
+
+    const modalSub = document.getElementById('dlModalSub');
+    if (modalSub) {
+      modalSub.textContent = isMr
+        ? `क्रिप्टोग्राफिक पडताळणी गेटवे • ${verLabel}`
+        : `Cryptographic Integrity Gateway • ${verLabel}`;
+    }
+
+    const mVer = document.getElementById('dlModalVersionVal');
+    if (mVer) mVer.textContent = verLabel;
+
+    const mCode = document.getElementById('dlModalCodeVal');
+    if (mCode) mCode.textContent = String(OFFICIAL_RELEASE.versionCode);
+
+    const mSize = document.getElementById('dlModalSizeVal');
+    if (mSize) mSize.textContent = mb;
+
+    const mExpected = document.getElementById('dlModalExpectedHash');
+    if (mExpected && OFFICIAL_RELEASE.expectedSha256) {
+      mExpected.textContent = OFFICIAL_RELEASE.expectedSha256;
+    }
+
+    const guide1 = document.querySelector('[data-i18n="dlGuide1"]');
+    if (guide1) {
+      guide1.innerHTML = isMr
+        ? `डाऊनलोड्स फोल्डरमधील <strong>${OFFICIAL_RELEASE.apkFilename}</strong> उघडा.`
+        : `Open <strong>${OFFICIAL_RELEASE.apkFilename}</strong> from your Downloads folder.`;
+    }
+  }
+
+  function renderDownloadLockState() {
+    const isMr = currentLang === 'mr';
+    const isLocked = downloadLockState.checked && !downloadLockState.enabled;
+    const banner = document.getElementById('downloadLockBanner');
+    const bannerTitle = document.getElementById('downloadLockBannerTitle');
+    const bannerReason = document.getElementById('downloadLockBannerReason');
+    const primaryBtn = document.getElementById('primaryDownloadBtn');
+
+    if (banner) {
+      banner.style.display = isLocked ? 'flex' : 'none';
+    }
+    if (bannerTitle) {
+      bannerTitle.textContent = isMr
+        ? 'डाऊनलोड प्रवेश तात्पुरता बंद आहे (Downloads Locked)'
+        : 'Downloads Temporarily Locked by Administrator';
+    }
+    if (bannerReason) {
+      bannerReason.textContent = isMr
+        ? (downloadLockState.reasonMr || downloadLockState.reasonEn)
+        : (downloadLockState.reasonEn || downloadLockState.reasonMr);
+    }
+
+    document.querySelectorAll('.download-trigger').forEach((el) => {
+      if (isLocked) {
+        el.classList.add('download-locked-btn');
+        el.setAttribute('aria-disabled', 'true');
+      } else {
+        el.classList.remove('download-locked-btn');
+        el.removeAttribute('aria-disabled');
+      }
+    });
+
+    if (primaryBtn) {
+      primaryBtn.title = isLocked
+        ? (isMr ? downloadLockState.reasonMr : downloadLockState.reasonEn)
+        : '';
+    }
+  }
+
+  async function syncDownloadLockStatus() {
+    try {
+      const apiBase = getApiBaseUrl();
+      const res = await fetch(`${apiBase}/api/download/status?_t=${Date.now()}`, {
+        method: 'GET',
+        cache: 'no-store'
+      });
+      if (!res.ok) return null;
+      const json = await res.json();
+      const data = (json && json.data) ? json.data : json;
+      if (data && typeof data.enabled === 'boolean') {
+        downloadLockState = {
+          checked: true,
+          enabled: data.enabled,
+          reasonEn: data.reason_en || downloadLockState.reasonEn,
+          reasonMr: data.reason_mr || downloadLockState.reasonMr
+        };
+        renderDownloadLockState();
+        return downloadLockState;
+      }
+    } catch (e) {
+      // keep previous known lock state on transient network error
+    }
+    return null;
+  }
+
+  async function syncPublicRelease() {
+    try {
+      const apiBase = getApiBaseUrl();
+      const res = await fetch(`${apiBase}/api/public/website/content?_t=${Date.now()}`, {
+        method: 'GET',
+        cache: 'no-store'
+      });
+      if (!res.ok) return;
+      const json = await res.json();
+      const rel = json && json.data && json.data.activeRelease;
+      if (rel && rel.versionName && Number(rel.versionCode) > 0) {
+        const cleanSha = String(rel.sha256Hash || '').trim().toUpperCase();
+        const sizeBytes = Number(rel.apkSizeBytes) > 0 ? Number(rel.apkSizeBytes) : OFFICIAL_RELEASE.sizeBytes;
+        const filename = rel.apkFilename || `HomeGrocery-v${rel.versionName}-build${rel.buildNumber}.apk`;
+        OFFICIAL_RELEASE.versionName = String(rel.versionName);
+        OFFICIAL_RELEASE.buildNumber = Number(rel.buildNumber) || OFFICIAL_RELEASE.buildNumber;
+        OFFICIAL_RELEASE.versionCode = Number(rel.versionCode);
+        OFFICIAL_RELEASE.apkFilename = filename;
+        OFFICIAL_RELEASE.downloadUrl = `./${filename}`;
+        OFFICIAL_RELEASE.sizeBytes = sizeBytes;
+        if (/^[A-F0-9]{64}$/.test(cleanSha)) {
+          OFFICIAL_RELEASE.expectedSha256 = cleanSha;
+        }
+        applyDynamicReleaseUi();
+      }
+    } catch (e) {
+      // keep static fallback metadata
+    }
+  }
+
   function startAnnouncementsRealtimeSync() {
     syncPublicAnnouncements();
+    syncDownloadLockStatus();
+    syncPublicRelease();
 
     if (announcementsPollTimer) {
       clearInterval(announcementsPollTimer);
     }
-    announcementsPollTimer = setInterval(syncPublicAnnouncements, 30000);
+    announcementsPollTimer = setInterval(() => {
+      syncPublicAnnouncements();
+      syncDownloadLockStatus();
+      syncPublicRelease();
+    }, 10000);
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         syncPublicAnnouncements();
+        syncDownloadLockStatus();
+        syncPublicRelease();
       }
     });
-    window.addEventListener('focus', syncPublicAnnouncements);
+    window.addEventListener('focus', () => {
+      syncPublicAnnouncements();
+      syncDownloadLockStatus();
+      syncPublicRelease();
+    });
 
     const host = typeof window !== 'undefined' ? window.location.hostname : '';
     if ((host === 'localhost' || host === '127.0.0.1') && 'EventSource' in window && !announcementsEventSource) {
@@ -522,6 +700,8 @@
         announcementsEventSource = new EventSource(`${getApiBaseUrl()}/api/public/website/events`);
         announcementsEventSource.addEventListener('change', () => {
           syncPublicAnnouncements();
+          syncDownloadLockStatus();
+          syncPublicRelease();
         });
       } catch (e) {}
     }
@@ -547,8 +727,10 @@
       }
     });
 
-    // Re-render live announcements in the selected language
+    // Re-render live announcements, active release badges, and lock banner in the selected language
     renderAnnouncementsBar();
+    applyDynamicReleaseUi();
+    renderDownloadLockState();
 
     // Update language toggle button label
     const toggleBtn = document.getElementById('langToggleBtn');
@@ -744,17 +926,36 @@
 
   const OFFICIAL_RELEASE = {
     versionName: '1.0.3',
-    buildNumber: 6,
-    versionCode: 34,
-    apkFilename: 'HomeGrocery-v1.0.3-build6.apk',
-    downloadUrl: './HomeGrocery-v1.0.3-build6.apk',
-    sizeBytes: 7855609,
-    expectedSha256: 'CB2FFA5CB4BC0A20D97C8BC9AF546E2F4DF3DB9AFD3CACC20F2999787847F20E'
+    buildNumber: 7,
+    versionCode: 35,
+    apkFilename: 'HomeGrocery-v1.0.3-build7.apk',
+    downloadUrl: './HomeGrocery-v1.0.3-build7.apk',
+    sizeBytes: 7833600,
+    expectedSha256: '871FC961734DFD3A2811C43CF55D1D489F08D63A230A99D60ED3515CD7FABAF2'
   };
 
-  function openDownloadModal() {
+  async function openDownloadModal() {
+    // Immediate pre-flight guard before even opening the modal if locked
+    if (downloadLockState.checked && !downloadLockState.enabled) {
+      const msg = currentLang === 'mr'
+        ? (downloadLockState.reasonMr || downloadLockState.reasonEn)
+        : (downloadLockState.reasonEn || downloadLockState.reasonMr);
+      showToast('🔒 ' + msg);
+      return;
+    }
+
+    const latestLock = await syncDownloadLockStatus();
+    if (latestLock && !latestLock.enabled) {
+      const msg = currentLang === 'mr'
+        ? (latestLock.reasonMr || latestLock.reasonEn)
+        : (latestLock.reasonEn || latestLock.reasonMr);
+      showToast('🔒 ' + msg);
+      return;
+    }
+
     const modal = document.getElementById('downloadModal');
     if (!modal) return;
+    applyDynamicReleaseUi();
     modal.style.display = 'flex';
     document.body.style.overflow = 'hidden';
     startVerifiedDownload();
@@ -811,7 +1012,7 @@
 
     if (progressBar) progressBar.style.width = '0%';
     if (progressPercent) progressPercent.innerText = '0%';
-    if (bytesText) bytesText.innerText = '0.00 MB / 7.49 MB';
+    if (bytesText) bytesText.innerText = `0.00 MB / ${getDynamicSizeMb()}`;
     if (speedText) speedText.innerText = '-- KB/s';
 
     if (statusLabel) {
@@ -825,8 +1026,23 @@
     downloadAbortController = new AbortController();
 
     try {
-      // Step 1: Handshake (Manifest check)
-      await new Promise((r) => setTimeout(r, 300));
+      // Step 1: Authoritative Download Lock & Active Release Handshake (Never bypass backend lock!)
+      const lockCheck = await syncDownloadLockStatus();
+      if ((lockCheck && !lockCheck.enabled) || (downloadLockState.checked && !downloadLockState.enabled)) {
+        const lockReason = currentLang === 'mr'
+          ? (downloadLockState.reasonMr || downloadLockState.reasonEn)
+          : (downloadLockState.reasonEn || downloadLockState.reasonMr);
+        if (statusLabel) {
+          statusLabel.innerText = '🔒 ' + lockReason;
+        }
+        if (actionText) {
+          actionText.innerText = currentLang === 'mr' ? 'डाऊनलोड बंद आहे' : 'Downloads Locked';
+        }
+        showToast('🔒 ' + lockReason);
+        return;
+      }
+
+      await syncPublicRelease();
       if (!isDownloadRunning) return;
       if (step1) step1.className = 'dl-step completed';
       if (line1) line1.className = 'dl-step-line completed';
@@ -836,12 +1052,50 @@
         statusLabel.innerText = currentLang === 'mr' ? 'बायनरी डेटा प्रवाह डाऊनलोड होत आहे...' : 'Streaming authentic binary data...';
       }
 
-      // Step 2: Streaming download with progress
+      // Step 2: Stream via authenticated backend /api/download/latest gateway FIRST (enforces Download Lock server-side)
       const startTime = Date.now();
-      const response = await fetch(OFFICIAL_RELEASE.downloadUrl, {
-        signal: downloadAbortController.signal,
-        cache: 'no-cache'
-      });
+      const apiBase = getApiBaseUrl();
+      let response = null;
+      try {
+        const gwRes = await fetch(`${apiBase}/api/download/latest?_t=${Date.now()}`, {
+          signal: downloadAbortController.signal,
+          cache: 'no-store'
+        });
+        if (gwRes.status === 503) {
+          const errBody = await gwRes.json().catch(() => null);
+          if (errBody && errBody.error === 'DOWNLOADS_LOCKED') {
+            downloadLockState = {
+              checked: true,
+              enabled: false,
+              reasonEn: errBody.message || downloadLockState.reasonEn,
+              reasonMr: errBody.messageMr || errBody.message_mr || downloadLockState.reasonMr
+            };
+            renderDownloadLockState();
+            const lockMsg = currentLang === 'mr' ? downloadLockState.reasonMr : downloadLockState.reasonEn;
+            if (statusLabel) statusLabel.innerText = '🔒 ' + lockMsg;
+            if (actionText) actionText.innerText = currentLang === 'mr' ? 'डाऊनलोड बंद आहे' : 'Downloads Locked';
+            showToast('🔒 ' + lockMsg);
+            return;
+          }
+          throw new Error('HTTP_503_GATEWAY_UNAVAILABLE');
+        }
+        if (gwRes.ok) {
+          response = gwRes;
+        }
+      } catch (gwErr) {
+        if (gwErr && gwErr.name === 'AbortError') throw gwErr;
+      }
+
+      // Static CDN fallback ONLY when backend explicitly verified downloads are unlocked
+      if (!response) {
+        if (!downloadLockState.checked || !downloadLockState.enabled) {
+          throw new Error('DOWNLOADS_LOCKED');
+        }
+        response = await fetch(OFFICIAL_RELEASE.downloadUrl, {
+          signal: downloadAbortController.signal,
+          cache: 'no-cache'
+        });
+      }
 
       if (!response.ok) {
         throw new Error(`HTTP_${response.status}`);

@@ -232,7 +232,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
               </svg>
-              <span data-i18n="heroMeta2">7.49 MB लाईटवेट</span>
+              <span data-i18n="heroMeta2">7.47 MB लाईटवेट</span>
             </div>
             <div class="hero-meta-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -515,14 +515,22 @@
             <div class="download-left">
               <div class="release-badge-row">
                 <span class="channel-pill">STABLE PRODUCTION</span>
-                <span class="version-pill">v1.0.3 (Build 5)</span>
-                <span class="channel-pill" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; border-color: rgba(59, 130, 246, 0.3);">versionCode 33</span>
+                <span class="version-pill" id="releaseVersionBadge">v1.0.3 (Build 7)</span>
+                <span class="channel-pill" id="releaseCodeBadge" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; border-color: rgba(59, 130, 246, 0.3);">versionCode 35</span>
               </div>
 
               <h2 class="download-title" data-i18n="dlTitle">आताच Android साठी डाऊनलोड करा</h2>
               <p class="download-desc" data-i18n="dlDesc">
                 अधिकृत क्रिप्टोग्राफिक SHA-256 पडताळणीसह थेट सुरक्षित APK डाऊनलोड करा. तृतीय-पक्ष ॲप स्टोअरवर अवलंबून राहण्याची गरज नाही.
               </p>
+
+              <div id="downloadLockBanner" class="dl-lock-banner" style="display: none;" role="alert">
+                <div class="dl-lock-banner-icon" aria-hidden="true">🔒</div>
+                <div>
+                  <div class="dl-lock-banner-title" id="downloadLockBannerTitle">डाऊनलोड प्रवेश तात्पुरता बंद आहे (Downloads Locked)</div>
+                  <div class="dl-lock-banner-reason" id="downloadLockBannerReason">देखभालीसाठी डाउनलोड तात्पुरते बंद आहेत.</div>
+                </div>
+              </div>
 
               <div>
                 <button id="primaryDownloadBtn" class="shimmer-btn download-trigger" style="padding: 16px 32px; font-size: 1.05rem; cursor: pointer; border: none;">
@@ -531,10 +539,10 @@
                     <polyline points="7 10 12 15 17 10"></polyline>
                     <line x1="12" y1="15" x2="12" y2="3"></line>
                   </svg>
-                  <span data-i18n="dlBtnText">अधिकृत APK डाऊनलोड करा (v1.0.3 Build 6)</span>
+                  <span id="primaryDownloadBtnText" data-i18n="dlBtnText">अधिकृत APK डाऊनलोड करा (v1.0.3 Build 7)</span>
                 </button>
-                <div style="margin-top: 8px; font-size: 0.82rem; color: #94a3b8;" data-i18n="dlBtnSub">
-                  आकार: 7.49 MB • Android 5.1+
+                <div id="primaryDownloadBtnSub" style="margin-top: 8px; font-size: 0.82rem; color: #94a3b8;" data-i18n="dlBtnSub">
+                  आकार: 7.47 MB • Android 5.1+
                 </div>
               </div>
 
@@ -550,7 +558,7 @@
                     <span data-i18n="shaCopyBtn">हॅश कॉपी करा</span>
                   </button>
                 </div>
-                <div class="sha-hash-code" id="shaHashCode">CB2FFA5CB4BC0A20D97C8BC9AF546E2F4DF3DB9AFD3CACC20F2999787847F20E</div>
+                <div class="sha-hash-code" id="shaHashCode">871FC961734DFD3A2811C43CF55D1D489F08D63A230A99D60ED3515CD7FABAF2</div>
               </div>
             </div>
 
@@ -727,7 +735,7 @@
             <ul class="footer-links">
               <li style="color: #cbd5e1; font-weight: 600;" data-i18n="footerDev">संतोष कोळी (Santosh Koli)</li>
               <li>
-                <a href="mailto:homegrocery.security@gmail.com?subject=Home%20Grocery%20Support" id="supportMailLink" style="color: var(--accent-cyan-light); word-break: break-all; font-size: 0.88rem; text-decoration: underline; display: inline-flex; align-items: center; gap: 6px;">
+                <a href="mailto:homegrocery.security@gmail.com?subject=Home%20Grocery%20Support" id="supportMailLink" style="color: var(--accent-cyan-light); white-space: nowrap; font-size: 0.86rem; text-decoration: underline; display: inline-flex; align-items: center; gap: 6px;">
                   <span>✉️</span> <span>homegrocery.security@gmail.com</span> <span style="font-size: 0.75rem;">↗</span>
                 </a>
               </li>
@@ -753,7 +761,7 @@
             <div class="dl-pulse-dot"></div>
             <div class="dl-header-titles">
               <h3 id="dlModalTitle" class="dl-modal-title" data-i18n="dlModalTitle">अधिकृत उत्पादन डाऊनलोडर</h3>
-              <span class="dl-modal-sub" data-i18n="dlModalSub">क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.3 (Build 5)</span>
+              <span class="dl-modal-sub" id="dlModalSub" data-i18n="dlModalSub">क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.3 (Build 7)</span>
             </div>
           </div>
           <button id="dlModalCloseBtn" class="dl-close-btn" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.closeDownloadModal() : null" aria-label="Close Downloader Window">
@@ -768,11 +776,11 @@
         <div class="dl-meta-pill-box">
           <div class="dl-meta-item">
             <span class="dl-meta-label" data-i18n="dlMetaVer">आवृत्ती:</span>
-            <span class="dl-meta-val">v1.0.3 (Build 5)</span>
+            <span class="dl-meta-val" id="dlModalVersionVal">v1.0.3 (Build 7)</span>
           </div>
           <div class="dl-meta-item">
             <span class="dl-meta-label" data-i18n="dlMetaCode">versionCode:</span>
-            <span class="dl-meta-val">33</span>
+            <span class="dl-meta-val" id="dlModalCodeVal">35</span>
           </div>
           <div class="dl-meta-item">
             <span class="dl-meta-label" data-i18n="dlMetaChannel">चॅनेल:</span>
@@ -780,7 +788,7 @@
           </div>
           <div class="dl-meta-item">
             <span class="dl-meta-label" data-i18n="dlMetaSize">आकार:</span>
-            <span class="dl-meta-val">7.49 MB</span>
+            <span class="dl-meta-val" id="dlModalSizeVal">7.47 MB</span>
           </div>
         </div>
 
@@ -834,7 +842,7 @@
           </div>
 
           <div class="dl-progress-footer">
-            <span id="dlBytesText" class="dl-bytes-text">0 MB / 7.49 MB</span>
+            <span id="dlBytesText" class="dl-bytes-text">0 MB / 7.47 MB</span>
             <span id="dlSpeedText" class="dl-speed-text">-- KB/s</span>
           </div>
         </div>
@@ -843,7 +851,7 @@
         <div class="dl-checksum-card">
           <div class="dl-cs-row">
             <span class="dl-cs-label" data-i18n="dlExpectedHashLabel">अधिकृत SHA-256 (अपेक्षित):</span>
-            <span class="dl-cs-hash font-mono">CB2FFA5CB4BC0A20D97C8BC9AF546E2F4DF3DB9AFD3CACC20F2999787847F20E</span>
+            <span class="dl-cs-hash font-mono" id="dlModalExpectedHash">871FC961734DFD3A2811C43CF55D1D489F08D63A230A99D60ED3515CD7FABAF2</span>
           </div>
           <div class="dl-cs-row" id="dlComputedHashRow" style="display: none;">
             <span class="dl-cs-label" data-i18n="dlComputedHashLabel">मोजलेला SHA-256 (गणित):</span>
@@ -863,7 +871,7 @@
           <div class="dl-guide-content">
             <h4 data-i18n="dlGuideTitle">APK यशस्वीरित्या डाऊनलोड झाला! इन्स्टॉल कसे करावे:</h4>
             <ol>
-              <li data-i18n="dlGuide1">डाऊनलोड्स फोल्डरमधील <strong>HomeGrocery-v1.0.3-build6.apk</strong> उघडा.</li>
+              <li data-i18n="dlGuide1">डाऊनलोड्स फोल्डरमधील <strong>HomeGrocery-v1.0.3-build7.apk</strong> उघडा.</li>
               <li data-i18n="dlGuide2">Google Play Protect सूचना आल्यास <strong>'More details'</strong> वर टॅप करून <strong>'Install anyway'</strong> निवडा.</li>
             </ol>
           </div>
@@ -885,8 +893,8 @@
         <h2>Home Grocery — घरगुती किराणा यादी</h2>
         <p>संपूर्ण परस्परसंवादी अनुभवासाठी कृपया JavaScript सक्षम करा किंवा थेट APK डाऊनलोड करा:</p>
         <p style="margin-top: 16px;">
-          <a href="https://homegrocery.online/HomeGrocery-v1.0.3-build6.apk" style="color: #06b6d4; font-weight: bold; text-decoration: underline;">
-            HomeGrocery-v1.0.3-build6.apk थेट डाऊनलोड करा (7.49 MB)
+          <a href="https://homegrocery.online/HomeGrocery-v1.0.3-build7.apk" style="color: #06b6d4; font-weight: bold; text-decoration: underline;">
+            HomeGrocery-v1.0.3-build7.apk थेट डाऊनलोड करा (7.47 MB)
           </a>
         </p>
       </div>
