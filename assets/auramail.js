@@ -163,11 +163,14 @@
       dlBtnStart: 'डाऊनलोड सुरू करा',
       dlBtnDone: 'पूर्ण झाले',
 
+      // Footer & Contact Us
+      footerContactUs: 'Contact Us (संपर्क करा)',
+
       // Complaint & Bug Report Window
       navReportBug: 'तक्रार / बग',
       bugIntroTitle: 'बग / व्हाईट स्क्रीन / तक्रार नोंदवा',
       bugIntroLine1: 'जर डाऊनलोड लिंक काम करत नसेल, ॲपमध्ये व्हाईट स्क्रीन किंवा त्रुटी येत असेल, किंवा Windows / Android बग असल्यास,',
-      bugIntroLine2: 'खालील बटणावरून थेट तक्रार नोंदवा — Admin ERP मध्ये तुमचा अहवाल तात्काळ पोहोचेल!',
+      bugIntroLine2: 'खालील बटणावरून थेट तक्रार नोंदवा — Administrator कडे तुमचा अहवाल तात्काळ पोहोचेल!',
       bugTeamHighlight: 'संतोष कोळी व टीम लवकरात लवकर दुरुस्ती करेल! 🔥',
       bugBtnReportNow: 'आताच तक्रार / बग नोंदवा (Report Problem)',
       bugBtnTrackStatus: 'तक्रार स्थिती पहा / मदत (Track Status)',
@@ -180,13 +183,15 @@
       bugLblDevice: 'आवृत्ती / डिव्हाइस (ऐच्छिक)',
       bugLblSubject: 'समस्येचा विषय *',
       bugLblDesc: 'सविस्तर तक्रार / बग वर्णन *',
-      bugBtnSubmit: 'तक्रार / बग पाठवा (Submit to ERP)',
+      bugBtnSubmit: 'तक्रार / बग पाठवा (Send to Administrator)',
       bugSuccessTitle: 'अहवाल यशस्वीरित्या नोंदवला!',
+      bugSuccessDesc: 'तुमची तक्रार थेट Administrator कडे पोहोचली आहे.',
       bugTicketIdLabel: 'तुमचा तक्रार क्रमांक:',
       bugBtnCheckThisTicket: 'या तक्रारीची स्थिती तपासा',
       bugTrackHeading: 'तक्रार स्थिती तपासा',
       bugBtnSearch: 'तपासा',
-      bugDirectEmailLabel: 'थेट ईमेल मदत:'
+      bugDirectEmailLabel: 'Contact Us:',
+      bugDirectContactLinkText: 'Contact Us Form उघडा ↗'
     },
 
     en: {
@@ -328,11 +333,14 @@
       dlBtnStart: 'Start Download',
       dlBtnDone: 'Done',
 
+      // Footer & Contact Us
+      footerContactUs: 'Contact Us',
+
       // Complaint & Bug Report Window
       navReportBug: 'Report Bug',
       bugIntroTitle: 'Report Bug / White Screen / Complaint',
       bugIntroLine1: 'Facing a dead download link, white screen, app crash, or bug in Android APK or Windows PC software?',
-      bugIntroLine2: 'Submit your report directly below — it appears live inside Home Grocery Owner Admin ERP!',
+      bugIntroLine2: 'Submit your report directly below — it reaches the Home Grocery Administrator immediately!',
       bugTeamHighlight: 'Santosh Koli & Team will resolve it quickly! 🔥',
       bugBtnReportNow: 'Report Problem Now',
       bugBtnTrackStatus: 'Track Report Status / Help',
@@ -345,13 +353,15 @@
       bugLblDevice: 'App Version / Device (Optional)',
       bugLblSubject: 'Problem Subject *',
       bugLblDesc: 'Detailed Description *',
-      bugBtnSubmit: 'Submit Report to ERP',
+      bugBtnSubmit: 'Submit Report to Administrator',
       bugSuccessTitle: 'Report Submitted Successfully!',
+      bugSuccessDesc: 'Your report has been sent directly to the Administrator.',
       bugTicketIdLabel: 'Your Reference Ticket ID:',
       bugBtnCheckThisTicket: 'Check Status of This Report',
       bugTrackHeading: 'Track Complaint / Bug Status',
       bugBtnSearch: 'Check',
-      bugDirectEmailLabel: 'Direct Email Support:'
+      bugDirectEmailLabel: 'Contact Us:',
+      bugDirectContactLinkText: 'Open Contact Us ↗'
     }
   };
 
@@ -384,13 +394,113 @@
   }
 
   // ========================================================
-  // LIVE ANNOUNCEMENTS ENGINE (Synced with Admin ERP Public Activity)
+  // LIVE ANNOUNCEMENTS ENGINE (Zero-Delay Cache + Administrator Sync)
   // ========================================================
   const PRODUCTION_API_URL = 'https://home-grocery-api.onrender.com';
   let liveAnnouncements = [];
+  try {
+    const cachedRaw = localStorage.getItem('hg_announcements_cache');
+    if (cachedRaw) {
+      const parsedCache = JSON.parse(cachedRaw);
+      if (Array.isArray(parsedCache)) {
+        liveAnnouncements = parsedCache;
+      }
+    }
+  } catch (e) {}
   let announcementsPollTimer = null;
   let announcementsEventSource = null;
   let lastAnnouncementsEtag = null;
+
+  let contactFormConfig = {
+    enabled: true,
+    publicFormUrl: '',
+    buttonLabelEn: 'Open Contact Us ↗',
+    buttonLabelMr: 'Contact Us Form उघडा ↗'
+  };
+  try {
+    const cachedContact = localStorage.getItem('hg_contact_form_cache');
+    if (cachedContact) {
+      const parsedContact = JSON.parse(cachedContact);
+      if (parsedContact && typeof parsedContact === 'object') {
+        contactFormConfig = { ...contactFormConfig, ...parsedContact };
+      }
+    }
+  } catch (e) {}
+
+  function applyContactFormUi() {
+    const isMr = currentLang === 'mr';
+    const hasUrl = Boolean(contactFormConfig && contactFormConfig.enabled && contactFormConfig.publicFormUrl);
+    const labelText = isMr
+      ? (contactFormConfig.buttonLabelMr || 'Contact Us Form उघडा ↗')
+      : (contactFormConfig.buttonLabelEn || 'Open Contact Us ↗');
+
+    const trackLink = document.getElementById('bugTrackContactLink');
+    if (trackLink) {
+      if (hasUrl) {
+        trackLink.href = contactFormConfig.publicFormUrl;
+        trackLink.target = '_blank';
+        trackLink.rel = 'noopener noreferrer';
+        trackLink.onclick = null;
+      } else {
+        trackLink.href = '#report-bug';
+        trackLink.removeAttribute('target');
+        trackLink.onclick = function (e) {
+          e.preventDefault();
+          openBugModal('form');
+        };
+      }
+      trackLink.textContent = labelText;
+    }
+
+    const footerLink = document.getElementById('supportMailLink');
+    if (footerLink) {
+      if (hasUrl) {
+        footerLink.href = contactFormConfig.publicFormUrl;
+        footerLink.target = '_blank';
+        footerLink.rel = 'noopener noreferrer';
+        footerLink.onclick = null;
+      } else {
+        footerLink.href = '#report-bug';
+        footerLink.removeAttribute('target');
+        footerLink.onclick = function (e) {
+          e.preventDefault();
+          openBugModal('form');
+        };
+      }
+    }
+  }
+
+  async function syncContactFormConfig() {
+    try {
+      const apiBase = getApiBaseUrl();
+      let res = null;
+      if (window.__hgContactFormPreloadPromise) {
+        try {
+          res = await window.__hgContactFormPreloadPromise;
+        } catch (e) {}
+        window.__hgContactFormPreloadPromise = null;
+      }
+      if (!res) {
+        res = await fetch(`${apiBase}/api/public/contact-form-config`, { cache: 'no-cache' });
+      }
+      if (!res || !res.ok) return;
+      const json = await res.json();
+      if (json && json.data) {
+        contactFormConfig = {
+          enabled: json.data.enabled !== false,
+          publicFormUrl: json.data.publicFormUrl || '',
+          buttonLabelEn: json.data.buttonLabelEn || 'Open Contact Us ↗',
+          buttonLabelMr: json.data.buttonLabelMr || 'Contact Us Form उघडा ↗'
+        };
+        try {
+          localStorage.setItem('hg_contact_form_cache', JSON.stringify(contactFormConfig));
+        } catch (e) {}
+        applyContactFormUi();
+      }
+    } catch (e) {
+      applyContactFormUi();
+    }
+  }
 
   const CATEGORY_MAP = {
     OFFER: { en: 'OFFER', mr: 'ऑफर' },
@@ -527,15 +637,24 @@
   async function syncPublicAnnouncements() {
     try {
       const apiBase = getApiBaseUrl();
-      const headers = {};
-      if (lastAnnouncementsEtag) {
-        headers['If-None-Match'] = lastAnnouncementsEtag;
+      let res = null;
+      if (window.__hgActivityPreloadPromise) {
+        try {
+          res = await window.__hgActivityPreloadPromise;
+        } catch (e) {}
+        window.__hgActivityPreloadPromise = null;
       }
-      const res = await fetch(`${apiBase}/api/public/activity`, {
-        method: 'GET',
-        headers,
-        cache: 'no-cache'
-      });
+      if (!res) {
+        const headers = {};
+        if (lastAnnouncementsEtag && liveAnnouncements.length > 0) {
+          headers['If-None-Match'] = lastAnnouncementsEtag;
+        }
+        res = await fetch(`${apiBase}/api/public/activity`, {
+          method: 'GET',
+          headers,
+          cache: 'no-cache'
+        });
+      }
 
       if (res.status === 304) return;
       if (!res.ok) return;
@@ -548,12 +667,13 @@
         ? json.data.announcements
         : [];
       liveAnnouncements = list;
+      try {
+        localStorage.setItem('hg_announcements_cache', JSON.stringify(list));
+      } catch (e) {}
       renderAnnouncementsBar();
     } catch (err) {
-      // Keep bar hidden cleanly if offline or API unreachable
-      if (liveAnnouncements.length === 0) {
-        renderAnnouncementsBar();
-      }
+      // Keep cached or hidden bar cleanly if offline or API unreachable
+      renderAnnouncementsBar();
     }
   }
 
@@ -572,15 +692,8 @@
     reasonMr: 'देखभालीसाठी डाउनलोड तात्पुरते बंद आहेत.'
   };
 
-  let windowsLockState = {
-    checked: false,
-    enabled: true,
-    reasonEn: 'Windows software downloads are temporarily locked for maintenance.',
-    reasonMr: 'Windows सॉफ्टवेअर डाउनलोड देखभालीसाठी तात्पुरते बंद आहे.'
-  };
-
   function getActiveLockState() {
-    return currentPlatform === 'WINDOWS' ? windowsLockState : downloadLockState;
+    return downloadLockState;
   }
 
   function getActiveReleaseObj() {
@@ -795,7 +908,6 @@
           reasonMr: data.reason_mr || downloadLockState.reasonMr
         };
         downloadLockState = { ...syncedState };
-        windowsLockState = { ...syncedState };
         renderDownloadLockState();
         return downloadLockState;
       }
@@ -809,21 +921,19 @@
     const apiBase = getApiBaseUrl();
     try {
       const [statusRes, metaRes] = await Promise.all([
-        fetch(`${apiBase}/api/download/windows/status?_t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
+        fetch(`${apiBase}/api/download/status?_t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
         fetch(`${apiBase}/api/updates/windows/check?currentCode=0&_t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
       ]);
       if (statusRes && statusRes.ok) {
         const sJson = await statusRes.json().catch(() => null);
         const sData = (sJson && sJson.data) ? sJson.data : sJson;
         if (sData && typeof sData.enabled === 'boolean') {
-          const syncedWin = {
+          downloadLockState = {
             checked: true,
             enabled: sData.enabled,
-            reasonEn: sData.reason_en || windowsLockState.reasonEn,
-            reasonMr: sData.reason_mr || windowsLockState.reasonMr
+            reasonEn: sData.reason_en || downloadLockState.reasonEn,
+            reasonMr: sData.reason_mr || downloadLockState.reasonMr
           };
-          windowsLockState = { ...syncedWin };
-          downloadLockState = { ...syncedWin };
         }
       }
       if (metaRes && metaRes.ok) {
@@ -847,7 +957,7 @@
         renderDownloadLockState();
       }
     } catch (e) {}
-    return windowsLockState;
+    return downloadLockState;
   }
 
   async function syncPublicRelease() {
@@ -881,7 +991,10 @@
   }
 
   function startAnnouncementsRealtimeSync() {
+    renderAnnouncementsBar();
+    applyContactFormUi();
     syncPublicAnnouncements();
+    syncContactFormConfig();
     syncDownloadLockStatus();
     syncPublicRelease();
     syncWindowsStatusAndRelease();
@@ -891,6 +1004,7 @@
     }
     announcementsPollTimer = setInterval(() => {
       syncPublicAnnouncements();
+      syncContactFormConfig();
       syncDownloadLockStatus();
       syncPublicRelease();
       syncWindowsStatusAndRelease();
@@ -899,22 +1013,24 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         syncPublicAnnouncements();
+        syncContactFormConfig();
         syncDownloadLockStatus();
         syncPublicRelease();
       }
     });
     window.addEventListener('focus', () => {
       syncPublicAnnouncements();
+      syncContactFormConfig();
       syncDownloadLockStatus();
       syncPublicRelease();
     });
 
-    const host = typeof window !== 'undefined' ? window.location.hostname : '';
-    if ((host === 'localhost' || host === '127.0.0.1') && 'EventSource' in window && !announcementsEventSource) {
+    if ('EventSource' in window && !announcementsEventSource) {
       try {
         announcementsEventSource = new EventSource(`${getApiBaseUrl()}/api/public/website/events`);
         announcementsEventSource.addEventListener('change', () => {
           syncPublicAnnouncements();
+          syncContactFormConfig();
           syncDownloadLockStatus();
           syncPublicRelease();
         });
@@ -942,10 +1058,11 @@
       }
     });
 
-    // Re-render live announcements, active release badges, and lock banner in the selected language
+    // Re-render live announcements, active release badges, lock banner, and Contact Us link in selected language
     renderAnnouncementsBar();
     applyDynamicReleaseUi();
     renderDownloadLockState();
+    applyContactFormUi();
 
     // Update language toggle button label
     const toggleBtn = document.getElementById('langToggleBtn');
@@ -1039,19 +1156,19 @@
       };
     }
 
-    // 4b. Copy Support Email
+    // 4b. Copy Contact Us Link
     const copyEmailBtn = document.getElementById('copySupportEmailBtn');
     if (copyEmailBtn) {
       copyEmailBtn.onclick = () => {
-        const email = 'homegrocery.security@gmail.com';
+        const targetUrl = (contactFormConfig && contactFormConfig.publicFormUrl) || 'https://homegrocery.online/#report-bug';
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(email).then(() => {
-            showToast(currentLang === 'mr' ? 'सपोर्ट ईमेल कॉपी केला (homegrocery.security@gmail.com)!' : 'Support email copied to clipboard!');
+          navigator.clipboard.writeText(targetUrl).then(() => {
+            showToast(currentLang === 'mr' ? 'Contact Us लिंक कॉपी केली!' : 'Contact Us link copied to clipboard!');
           }).catch(() => {
-            showToast(email);
+            showToast(targetUrl);
           });
         } else {
-          showToast(email);
+          showToast(targetUrl);
         }
       };
     }
@@ -1200,18 +1317,20 @@
   function reportDownloadError(errorCode, httpStatus, message, messageMr) {
     try {
       const apiBase = getApiBaseUrl();
+      const errRel = getActiveReleaseObj();
       fetch(`${apiBase}/api/download/error-report`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          platform: currentPlatform,
           errorCode,
           httpStatus,
           source: 'WEBSITE',
           message,
           messageMr,
-          versionName: OFFICIAL_RELEASE.versionName,
-          buildNumber: OFFICIAL_RELEASE.buildNumber,
-          versionCode: OFFICIAL_RELEASE.versionCode
+          versionName: errRel.versionName,
+          buildNumber: errRel.buildNumber,
+          versionCode: errRel.versionCode
         })
       }).catch(() => {});
     } catch (e) {}
@@ -1358,21 +1477,12 @@
         if (gwRes.status === 503) {
           const errBody = await gwRes.json().catch(() => null);
           if (errBody && errBody.error === 'DOWNLOADS_LOCKED') {
-            if (isWin) {
-              windowsLockState = {
-                checked: true,
-                enabled: false,
-                reasonEn: errBody.message || windowsLockState.reasonEn,
-                reasonMr: errBody.messageMr || errBody.message_mr || windowsLockState.reasonMr
-              };
-            } else {
-              downloadLockState = {
-                checked: true,
-                enabled: false,
-                reasonEn: errBody.message || downloadLockState.reasonEn,
-                reasonMr: errBody.messageMr || errBody.message_mr || downloadLockState.reasonMr
-              };
-            }
+            downloadLockState = {
+              checked: true,
+              enabled: false,
+              reasonEn: errBody.message || downloadLockState.reasonEn,
+              reasonMr: errBody.messageMr || errBody.message_mr || downloadLockState.reasonMr
+            };
             renderDownloadLockState();
             const updatedLock = getActiveLockState();
             const lockMsg = currentLang === 'mr' ? updatedLock.reasonMr : updatedLock.reasonEn;
@@ -1410,7 +1520,8 @@
       }
 
       const contentLengthHeader = response.headers.get('content-length');
-      const totalBytes = contentLengthHeader ? parseInt(contentLengthHeader, 10) : OFFICIAL_RELEASE.sizeBytes;
+      const fallbackBytes = isWin ? OFFICIAL_WINDOWS_RELEASE.sizeBytes : OFFICIAL_RELEASE.sizeBytes;
+      const totalBytes = contentLengthHeader ? parseInt(contentLengthHeader, 10) : fallbackBytes;
       const reader = response.body ? response.body.getReader() : null;
 
       let receivedBytes = 0;
@@ -1474,7 +1585,22 @@
         computedVal.innerText = computedHash;
       }
 
-      const expectedHash = (isWin ? OFFICIAL_WINDOWS_RELEASE.expectedSha256 : OFFICIAL_RELEASE.expectedSha256).toUpperCase();
+      let expectedHash = (isWin ? OFFICIAL_WINDOWS_RELEASE.expectedSha256 : OFFICIAL_RELEASE.expectedSha256).toUpperCase();
+      if (expectedHash && computedHash !== expectedHash) {
+        // Re-check latest manifest once before failing in case server auto-healed checksum
+        try {
+          if (isWin) {
+            await syncWindowsStatusAndRelease();
+            expectedHash = (OFFICIAL_WINDOWS_RELEASE.expectedSha256 || '').toUpperCase();
+          } else {
+            await syncPublicRelease();
+            expectedHash = (OFFICIAL_RELEASE.expectedSha256 || '').toUpperCase();
+          }
+          if (expectedHash) {
+            applyDynamicReleaseUi();
+          }
+        } catch (e) {}
+      }
       if (!expectedHash || computedHash === expectedHash) {
         if (verdict) verdict.style.display = 'inline-flex';
         if (step3) step3.className = 'dl-step completed';
@@ -1680,7 +1806,7 @@
       if (subjectEl) subjectEl.value = '';
       if (descEl) descEl.value = '';
       showBugView('success');
-      showToast(isMr ? `तक्रार #${lastCreatedBugTicket} ERP मध्ये नोंदवली गेली!` : `Report #${lastCreatedBugTicket} sent to Admin ERP!`);
+      showToast(isMr ? `तक्रार #${lastCreatedBugTicket} Administrator कडे नोंदवली गेली!` : `Report #${lastCreatedBugTicket} sent to Administrator!`);
     } catch (err) {
       if (errBox) {
         errBox.textContent = (err && err.message) ? err.message : (isMr ? 'सर्व्हरशी संपर्क होऊ शकला नाही.' : 'Unable to submit report right now.');
@@ -1689,7 +1815,7 @@
     } finally {
       if (submitBtn) submitBtn.disabled = false;
       if (submitBtnText) {
-        submitBtnText.textContent = (translations[currentLang] && translations[currentLang].bugBtnSubmit) || 'Submit Report to ERP';
+        submitBtnText.textContent = (translations[currentLang] && translations[currentLang].bugBtnSubmit) || 'Submit Report to Administrator';
       }
     }
   }
