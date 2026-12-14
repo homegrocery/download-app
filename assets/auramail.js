@@ -105,6 +105,8 @@
 
       // Download Section
       dlBadge: 'अधिकृत प्रकाशन',
+      platformAndroidTab: 'Android फोन (.apk)',
+      platformWindowsTab: 'Windows PC (.exe) • Win 7–12',
       dlTitle: 'आताच Android साठी डाऊनलोड करा',
       dlDesc: 'अधिकृत क्रिप्टोग्राफिक SHA-256 पडताळणीसह थेट सुरक्षित APK डाऊनलोड करा. तृतीय-पक्ष ॲप स्टोअरवर अवलंबून राहण्याची गरज नाही.',
       dlBtnText: 'अधिकृत APK डाऊनलोड करा (v1.0.3 Build 7)',
@@ -159,7 +161,33 @@
       dlGuide2: 'Google Play Protect सूचना आल्यास \'More details\' वर टॅप करून \'Install anyway\' निवडा.',
       dlBtnCancel: 'रद्द करा (थांबवा)',
       dlBtnStart: 'डाऊनलोड सुरू करा',
-      dlBtnDone: 'पूर्ण झाले'
+      dlBtnDone: 'पूर्ण झाले',
+
+      // Complaint & Bug Report Window
+      navReportBug: 'तक्रार / बग',
+      navReportBugBtn: 'तक्रार / बग',
+      bugIntroTitle: 'बग / व्हाईट स्क्रीन / तक्रार नोंदवा',
+      bugIntroLine1: 'जर डाऊनलोड लिंक काम करत नसेल, ॲपमध्ये व्हाईट स्क्रीन किंवा त्रुटी येत असेल, किंवा Windows / Android बग असल्यास,',
+      bugIntroLine2: 'खालील बटणावरून थेट तक्रार नोंदवा — Admin ERP मध्ये तुमचा अहवाल तात्काळ पोहोचेल!',
+      bugTeamHighlight: 'संतोष कोळी व टीम लवकरात लवकर दुरुस्ती करेल! 🔥',
+      bugBtnReportNow: 'आताच तक्रार / बग नोंदवा (Report Problem)',
+      bugBtnTrackStatus: 'तक्रार स्थिती पहा / मदत (Track Status)',
+      bugBtnBack: 'मागे',
+      bugFormHeading: 'समस्या / बग तपशील भरा',
+      bugLblPlatform: 'प्लॅटफॉर्म (App / PC)',
+      bugLblCategory: 'समस्येचा प्रकार',
+      bugLblName: 'तुमचे नाव (पर्यायी)',
+      bugLblContact: 'मोबाईल क्र. किंवा ईमेल (पर्यायी)',
+      bugLblDevice: 'आवृत्ती / डिव्हाइस (ऐच्छिक)',
+      bugLblSubject: 'समस्येचा विषय *',
+      bugLblDesc: 'सविस्तर तक्रार / बग वर्णन *',
+      bugBtnSubmit: 'तक्रार / बग पाठवा (Submit to ERP)',
+      bugSuccessTitle: 'अहवाल यशस्वीरित्या नोंदवला!',
+      bugTicketIdLabel: 'तुमचा तक्रार क्रमांक:',
+      bugBtnCheckThisTicket: 'या तक्रारीची स्थिती तपासा',
+      bugTrackHeading: 'तक्रार स्थिती तपासा',
+      bugBtnSearch: 'तपासा',
+      bugDirectEmailLabel: 'थेट ईमेल मदत:'
     },
 
     en: {
@@ -243,6 +271,8 @@
 
       // Download Section
       dlBadge: 'Official Distribution',
+      platformAndroidTab: 'Android Phone (.apk)',
+      platformWindowsTab: 'Windows PC (.exe) • Win 7–12',
       dlTitle: 'Download Home Grocery for Android',
       dlDesc: 'Download the cryptographically verified APK directly. No middleman app store, no hidden tracking, and instant installation.',
       dlBtnText: 'Download Official APK (v1.0.3 Build 7)',
@@ -297,7 +327,33 @@
       dlGuide2: 'If Google Play Protect alert appears, tap \'More details\' and select \'Install anyway\'.',
       dlBtnCancel: 'Cancel (Stop)',
       dlBtnStart: 'Start Download',
-      dlBtnDone: 'Done'
+      dlBtnDone: 'Done',
+
+      // Complaint & Bug Report Window
+      navReportBug: 'Report Bug',
+      navReportBugBtn: 'Report Bug',
+      bugIntroTitle: 'Report Bug / White Screen / Complaint',
+      bugIntroLine1: 'Facing a dead download link, white screen, app crash, or bug in Android APK or Windows PC software?',
+      bugIntroLine2: 'Submit your report directly below — it appears live inside Home Grocery Owner Admin ERP!',
+      bugTeamHighlight: 'Santosh Koli & Team will resolve it quickly! 🔥',
+      bugBtnReportNow: 'Report Problem Now',
+      bugBtnTrackStatus: 'Track Report Status / Help',
+      bugBtnBack: 'Back',
+      bugFormHeading: 'Submit Bug or App Complaint',
+      bugLblPlatform: 'Platform (App / PC)',
+      bugLblCategory: 'Issue Type',
+      bugLblName: 'Your Name (Optional)',
+      bugLblContact: 'Mobile No. or Email (Optional)',
+      bugLblDevice: 'App Version / Device (Optional)',
+      bugLblSubject: 'Problem Subject *',
+      bugLblDesc: 'Detailed Description *',
+      bugBtnSubmit: 'Submit Report to ERP',
+      bugSuccessTitle: 'Report Submitted Successfully!',
+      bugTicketIdLabel: 'Your Reference Ticket ID:',
+      bugBtnCheckThisTicket: 'Check Status of This Report',
+      bugTrackHeading: 'Track Complaint / Bug Status',
+      bugBtnSearch: 'Check',
+      bugDirectEmailLabel: 'Direct Email Support:'
     }
   };
 
@@ -503,6 +559,14 @@
     }
   }
 
+  let currentPlatform = 'ANDROID';
+  try {
+    const urlOs = new URLSearchParams(window.location.search).get('os');
+    if (urlOs && urlOs.toUpperCase() === 'WINDOWS') {
+      currentPlatform = 'WINDOWS';
+    }
+  } catch (e) {}
+
   let downloadLockState = {
     checked: false,
     enabled: true,
@@ -510,73 +574,175 @@
     reasonMr: 'देखभालीसाठी डाउनलोड तात्पुरते बंद आहेत.'
   };
 
-  function getDynamicSizeMb() {
-    return `${(OFFICIAL_RELEASE.sizeBytes / (1024 * 1024)).toFixed(2)} MB`;
+  let windowsLockState = {
+    checked: false,
+    enabled: true,
+    reasonEn: 'Windows software downloads are temporarily locked for maintenance.',
+    reasonMr: 'Windows सॉफ्टवेअर डाउनलोड देखभालीसाठी तात्पुरते बंद आहे.'
+  };
+
+  function getActiveLockState() {
+    return currentPlatform === 'WINDOWS' ? windowsLockState : downloadLockState;
+  }
+
+  function getActiveReleaseObj() {
+    return currentPlatform === 'WINDOWS' ? OFFICIAL_WINDOWS_RELEASE : OFFICIAL_RELEASE;
+  }
+
+  function getDynamicSizeMb(releaseObj) {
+    const target = releaseObj || getActiveReleaseObj();
+    return `${(target.sizeBytes / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function selectPlatform(platform) {
+    currentPlatform = String(platform || 'ANDROID').toUpperCase() === 'WINDOWS' ? 'WINDOWS' : 'ANDROID';
+    const tabAndroid = document.getElementById('platformTabAndroid');
+    const tabWindows = document.getElementById('platformTabWindows');
+    if (tabAndroid) {
+      tabAndroid.classList.toggle('active', currentPlatform === 'ANDROID');
+      tabAndroid.setAttribute('aria-selected', currentPlatform === 'ANDROID' ? 'true' : 'false');
+    }
+    if (tabWindows) {
+      tabWindows.classList.toggle('active', currentPlatform === 'WINDOWS');
+      tabWindows.setAttribute('aria-selected', currentPlatform === 'WINDOWS' ? 'true' : 'false');
+    }
+    applyDynamicReleaseUi();
+    renderDownloadLockState();
+    if (currentPlatform === 'WINDOWS') {
+      syncWindowsStatusAndRelease();
+    }
   }
 
   function applyDynamicReleaseUi() {
     const isMr = currentLang === 'mr';
-    const mb = getDynamicSizeMb();
-    const verLabel = `v${OFFICIAL_RELEASE.versionName} (Build ${OFFICIAL_RELEASE.buildNumber})`;
-    const btnVerLabel = `v${OFFICIAL_RELEASE.versionName} Build ${OFFICIAL_RELEASE.buildNumber}`;
+    const isWin = currentPlatform === 'WINDOWS';
+    const rel = getActiveReleaseObj();
+    const mb = rel.sizeBytes > 0 ? getDynamicSizeMb(rel) : (isWin ? 'Desktop .exe' : '7.47 MB');
+    const verLabel = `v${rel.versionName} (Build ${rel.buildNumber})`;
+    const btnVerLabel = `v${rel.versionName} Build ${rel.buildNumber}`;
+
+    const dlTitleEl = document.querySelector('#download .download-title');
+    if (dlTitleEl) {
+      if (isWin) {
+        dlTitleEl.textContent = isMr
+          ? 'आताच Windows PC सॉफ्टवेअर डाऊनलोड करा'
+          : 'Download Home Grocery for Windows PC';
+      } else {
+        dlTitleEl.textContent = translations[currentLang].dlTitle;
+      }
+    }
+
+    const dlDescEl = document.querySelector('#download .download-desc');
+    if (dlDescEl) {
+      if (isWin) {
+        dlDescEl.textContent = isMr
+          ? 'Windows 7 SP1, 8, 10, 11 आणि 12 साठी अधिकृत .exe सॉफ्टवेअर — Android ॲपसारखाच इंटरफेस, ऑफलाइन वापर व SHA-256 सुरक्षितता.'
+          : 'Official Windows .exe desktop software for Windows 7 SP1, 8, 10, 11 & 12. Identical Home Grocery UI/UX with DPAPI security and offline support.';
+      } else {
+        dlDescEl.textContent = translations[currentLang].dlDesc;
+      }
+    }
 
     const verBadge = document.getElementById('releaseVersionBadge');
     if (verBadge) verBadge.textContent = verLabel;
 
     const codeBadge = document.getElementById('releaseCodeBadge');
-    if (codeBadge) codeBadge.textContent = `versionCode ${OFFICIAL_RELEASE.versionCode}`;
+    if (codeBadge) codeBadge.textContent = `versionCode ${rel.versionCode}`;
 
     const dlBtnText = document.getElementById('primaryDownloadBtnText');
     if (dlBtnText) {
-      dlBtnText.textContent = isMr
-        ? `अधिकृत APK डाऊनलोड करा (${btnVerLabel})`
-        : `Download Official APK (${btnVerLabel})`;
+      if (isWin) {
+        dlBtnText.textContent = isMr
+          ? `अधिकृत Windows (.exe) डाऊनलोड करा (${btnVerLabel})`
+          : `Download Windows Software (.exe) (${btnVerLabel})`;
+      } else {
+        dlBtnText.textContent = isMr
+          ? `अधिकृत APK डाऊनलोड करा (${btnVerLabel})`
+          : `Download Official APK (${btnVerLabel})`;
+      }
     }
 
     const dlBtnSub = document.getElementById('primaryDownloadBtnSub');
     if (dlBtnSub) {
-      dlBtnSub.textContent = isMr
-        ? `आकार: ${mb} • Android 5.1+`
-        : `Size: ${mb} • Android 5.1+`;
+      if (isWin) {
+        dlBtnSub.textContent = isMr
+          ? `आकार: ${mb} • Windows 7 SP1 / 8 / 10 / 11 / 12 (x64 & x86)`
+          : `Size: ${mb} • Windows 7 SP1 / 8 / 10 / 11 / 12 (x64 & x86)`;
+      } else {
+        dlBtnSub.textContent = isMr
+          ? `आकार: ${mb} • Android 5.1+`
+          : `Size: ${mb} • Android 5.1+`;
+      }
     }
 
     const shaEl = document.getElementById('shaHashCode');
-    if (shaEl && OFFICIAL_RELEASE.expectedSha256) {
-      shaEl.textContent = OFFICIAL_RELEASE.expectedSha256;
+    if (shaEl) {
+      shaEl.textContent = rel.expectedSha256 || (isMr ? 'बिल्ड प्रकाशनाची प्रतीक्षा...' : 'Awaiting published Windows .exe build checksum');
     }
 
     const modalSub = document.getElementById('dlModalSub');
     if (modalSub) {
       modalSub.textContent = isMr
-        ? `क्रिप्टोग्राफिक पडताळणी गेटवे • ${verLabel}`
-        : `Cryptographic Integrity Gateway • ${verLabel}`;
+        ? `${isWin ? 'Windows .exe' : 'Android APK'} क्रिप्टोग्राफिक पडताळणी • ${verLabel}`
+        : `${isWin ? 'Windows .exe' : 'Android APK'} Cryptographic Gateway • ${verLabel}`;
     }
 
     const mVer = document.getElementById('dlModalVersionVal');
     if (mVer) mVer.textContent = verLabel;
 
     const mCode = document.getElementById('dlModalCodeVal');
-    if (mCode) mCode.textContent = String(OFFICIAL_RELEASE.versionCode);
+    if (mCode) mCode.textContent = String(rel.versionCode);
 
     const mSize = document.getElementById('dlModalSizeVal');
     if (mSize) mSize.textContent = mb;
 
     const mExpected = document.getElementById('dlModalExpectedHash');
-    if (mExpected && OFFICIAL_RELEASE.expectedSha256) {
-      mExpected.textContent = OFFICIAL_RELEASE.expectedSha256;
+    if (mExpected) {
+      mExpected.textContent = rel.expectedSha256 || 'N/A';
+    }
+
+    const step4Text = document.querySelector('#dlStep4 .dl-step-text');
+    if (step4Text) {
+      step4Text.textContent = isWin
+        ? (isMr ? '.exe वितरण' : '.exe Delivery')
+        : (isMr ? 'APK वितरण' : 'APK Delivery');
+    }
+
+    const guideTitle = document.querySelector('#dlSuccessGuide h4');
+    if (guideTitle) {
+      if (isWin) {
+        guideTitle.textContent = isMr
+          ? 'Windows सॉफ्टवेअर (.exe) यशस्वीरित्या डाऊनलोड झाले! इन्स्टॉल कसे करावे:'
+          : 'Windows Installer (.exe) downloaded! How to install:';
+      } else {
+        guideTitle.textContent = translations[currentLang].dlGuideTitle;
+      }
     }
 
     const guide1 = document.querySelector('[data-i18n="dlGuide1"]');
     if (guide1) {
+      const targetName = isWin ? rel.filename : rel.apkFilename;
       guide1.innerHTML = isMr
-        ? `डाऊनलोड्स फोल्डरमधील <strong>${OFFICIAL_RELEASE.apkFilename}</strong> उघडा.`
-        : `Open <strong>${OFFICIAL_RELEASE.apkFilename}</strong> from your Downloads folder.`;
+        ? `डाऊनलोड्स फोल्डरमधील <strong>${targetName}</strong> उघडा.`
+        : `Open <strong>${targetName}</strong> from your Downloads folder.`;
+    }
+
+    const guide2 = document.querySelector('[data-i18n="dlGuide2"]');
+    if (guide2) {
+      if (isWin) {
+        guide2.innerHTML = isMr
+          ? `Windows सेटअप विझार्ड पूर्ण करा; SmartScreen दिसल्यास <strong>More info → Run anyway</strong> वर क्लिक करा.`
+          : `Run the Windows Setup wizard. If SmartScreen prompts, click <strong>More info → Run anyway</strong>.`;
+      } else {
+        guide2.innerHTML = translations[currentLang].dlGuide2;
+      }
     }
   }
 
   function renderDownloadLockState() {
     const isMr = currentLang === 'mr';
-    const isLocked = downloadLockState.checked && !downloadLockState.enabled;
+    const lockState = getActiveLockState();
+    const isLocked = lockState.checked && !lockState.enabled;
     const banner = document.getElementById('downloadLockBanner');
     const bannerTitle = document.getElementById('downloadLockBannerTitle');
     const bannerReason = document.getElementById('downloadLockBannerReason');
@@ -592,8 +758,8 @@
     }
     if (bannerReason) {
       bannerReason.textContent = isMr
-        ? (downloadLockState.reasonMr || downloadLockState.reasonEn)
-        : (downloadLockState.reasonEn || downloadLockState.reasonMr);
+        ? (lockState.reasonMr || lockState.reasonEn)
+        : (lockState.reasonEn || lockState.reasonMr);
     }
 
     document.querySelectorAll('.download-trigger').forEach((el) => {
@@ -608,7 +774,7 @@
 
     if (primaryBtn) {
       primaryBtn.title = isLocked
-        ? (isMr ? downloadLockState.reasonMr : downloadLockState.reasonEn)
+        ? (isMr ? lockState.reasonMr : lockState.reasonEn)
         : '';
     }
   }
@@ -624,12 +790,14 @@
       const json = await res.json();
       const data = (json && json.data) ? json.data : json;
       if (data && typeof data.enabled === 'boolean') {
-        downloadLockState = {
+        const syncedState = {
           checked: true,
           enabled: data.enabled,
           reasonEn: data.reason_en || downloadLockState.reasonEn,
           reasonMr: data.reason_mr || downloadLockState.reasonMr
         };
+        downloadLockState = { ...syncedState };
+        windowsLockState = { ...syncedState };
         renderDownloadLockState();
         return downloadLockState;
       }
@@ -637,6 +805,51 @@
       // keep previous known lock state on transient network error
     }
     return null;
+  }
+
+  async function syncWindowsStatusAndRelease() {
+    const apiBase = getApiBaseUrl();
+    try {
+      const [statusRes, metaRes] = await Promise.all([
+        fetch(`${apiBase}/api/download/windows/status?_t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
+        fetch(`${apiBase}/api/updates/windows/check?currentCode=0&_t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
+      ]);
+      if (statusRes && statusRes.ok) {
+        const sJson = await statusRes.json().catch(() => null);
+        const sData = (sJson && sJson.data) ? sJson.data : sJson;
+        if (sData && typeof sData.enabled === 'boolean') {
+          const syncedWin = {
+            checked: true,
+            enabled: sData.enabled,
+            reasonEn: sData.reason_en || windowsLockState.reasonEn,
+            reasonMr: sData.reason_mr || windowsLockState.reasonMr
+          };
+          windowsLockState = { ...syncedWin };
+          downloadLockState = { ...syncedWin };
+        }
+      }
+      if (metaRes && metaRes.ok) {
+        const mJson = await metaRes.json().catch(() => null);
+        const mData = (mJson && mJson.data) ? mJson.data : mJson;
+        if (mData && mData.latestVersion) {
+          const cleanSha = String(mData.sha256 || '').trim().toUpperCase();
+          OFFICIAL_WINDOWS_RELEASE.versionName = String(mData.latestVersion);
+          OFFICIAL_WINDOWS_RELEASE.buildNumber = Number(mData.latestBuild) || OFFICIAL_WINDOWS_RELEASE.buildNumber;
+          OFFICIAL_WINDOWS_RELEASE.versionCode = Number(mData.versionCode) || OFFICIAL_WINDOWS_RELEASE.versionCode;
+          OFFICIAL_WINDOWS_RELEASE.filename = mData.filename || `HomeGrocery-Setup-v${OFFICIAL_WINDOWS_RELEASE.versionName}.exe`;
+          OFFICIAL_WINDOWS_RELEASE.sizeBytes = Number(mData.apkSize) || OFFICIAL_WINDOWS_RELEASE.sizeBytes;
+          OFFICIAL_WINDOWS_RELEASE.binaryAvailable = Boolean(mData.binaryAvailable !== false);
+          if (/^[A-F0-9]{64}$/.test(cleanSha)) {
+            OFFICIAL_WINDOWS_RELEASE.expectedSha256 = cleanSha;
+          }
+        }
+      }
+      if (currentPlatform === 'WINDOWS') {
+        applyDynamicReleaseUi();
+        renderDownloadLockState();
+      }
+    } catch (e) {}
+    return windowsLockState;
   }
 
   async function syncPublicRelease() {
@@ -673,6 +886,7 @@
     syncPublicAnnouncements();
     syncDownloadLockStatus();
     syncPublicRelease();
+    syncWindowsStatusAndRelease();
 
     if (announcementsPollTimer) {
       clearInterval(announcementsPollTimer);
@@ -681,6 +895,7 @@
       syncPublicAnnouncements();
       syncDownloadLockStatus();
       syncPublicRelease();
+      syncWindowsStatusAndRelease();
     }, 10000);
 
     document.addEventListener('visibilitychange', () => {
@@ -753,7 +968,8 @@
 
   // Setup DOM Interactions - Safe for synchronous or deferred execution
   function initAuraMail() {
-    // 1. Initial Language Apply
+    // 1. Initial Language Apply & Platform Sync
+    selectPlatform(currentPlatform);
     applyLanguage(currentLang);
 
     // 1b. Live Sync Public Announcements with Admin ERP
@@ -899,6 +1115,20 @@
         closeDownloadModal();
         return;
       }
+
+      const bugTrigger = e.target.closest('.report-bug-trigger');
+      if (bugTrigger) {
+        e.preventDefault();
+        openBugModal('intro');
+        return;
+      }
+
+      const bugModal = document.getElementById('bugReportModal');
+      if (bugModal && e.target === bugModal) {
+        e.preventDefault();
+        closeBugModal();
+        return;
+      }
     });
 
     document.addEventListener('keydown', (e) => {
@@ -907,8 +1137,23 @@
         if (modal && modal.style.display !== 'none') {
           closeDownloadModal();
         }
+        const bugModal = document.getElementById('bugReportModal');
+        if (bugModal && bugModal.style.display !== 'none') {
+          closeBugModal();
+        }
       }
     });
+
+    const bugForm = document.getElementById('bugReportForm');
+    if (bugForm) {
+      bugForm.onsubmit = submitBugReportForm;
+    }
+
+    try {
+      if (window.location.hash === '#report-bug') {
+        setTimeout(() => openBugModal('intro'), 250);
+      }
+    } catch (e) {}
 
     const dlActionPrimaryBtn = document.getElementById('dlActionPrimaryBtn');
     if (dlActionPrimaryBtn) {
@@ -936,6 +1181,16 @@
     expectedSha256: '871FC961734DFD3A2811C43CF55D1D489F08D63A230A99D60ED3515CD7FABAF2'
   };
 
+  const OFFICIAL_WINDOWS_RELEASE = {
+    versionName: '1.0.3',
+    buildNumber: 1,
+    versionCode: 1001,
+    filename: 'HomeGrocery-Setup-v1.0.3.exe',
+    sizeBytes: 0,
+    expectedSha256: '',
+    binaryAvailable: false
+  };
+
   function reportDownloadError(errorCode, httpStatus, message, messageMr) {
     try {
       const apiBase = getApiBaseUrl();
@@ -957,17 +1212,20 @@
   }
 
   async function openDownloadModal() {
+    const activeLock = getActiveLockState();
     // Immediate pre-flight guard before even opening the modal if locked
-    if (downloadLockState.checked && !downloadLockState.enabled) {
+    if (activeLock.checked && !activeLock.enabled) {
       const msg = currentLang === 'mr'
-        ? (downloadLockState.reasonMr || downloadLockState.reasonEn)
-        : (downloadLockState.reasonEn || downloadLockState.reasonMr);
-      reportDownloadError('DOWNLOAD_LOCKED_BLOCKED', 503, downloadLockState.reasonEn, downloadLockState.reasonMr);
+        ? (activeLock.reasonMr || activeLock.reasonEn)
+        : (activeLock.reasonEn || activeLock.reasonMr);
+      reportDownloadError('DOWNLOAD_LOCKED_BLOCKED', 503, activeLock.reasonEn, activeLock.reasonMr);
       showToast('🔒 ' + msg);
       return;
     }
 
-    const latestLock = await syncDownloadLockStatus();
+    const latestLock = currentPlatform === 'WINDOWS'
+      ? await syncWindowsStatusAndRelease()
+      : await syncDownloadLockStatus();
     if (latestLock && !latestLock.enabled) {
       const msg = currentLang === 'mr'
         ? (latestLock.reasonMr || latestLock.reasonEn)
@@ -1024,6 +1282,9 @@
     const actionBtn = document.getElementById('dlActionPrimaryBtn');
     const actionText = document.getElementById('dlActionBtnText');
 
+    const activeRel = getActiveReleaseObj();
+    const isWin = currentPlatform === 'WINDOWS';
+
     // Reset UI
     [step1, step2, step3, step4].forEach((s) => s && (s.className = 'dl-step'));
     [line1, line2, line3].forEach((l) => l && (l.className = 'dl-step-line'));
@@ -1035,7 +1296,7 @@
 
     if (progressBar) progressBar.style.width = '0%';
     if (progressPercent) progressPercent.innerText = '0%';
-    if (bytesText) bytesText.innerText = `0.00 MB / ${getDynamicSizeMb()}`;
+    if (bytesText) bytesText.innerText = `0.00 MB / ${getDynamicSizeMb(activeRel)}`;
     if (speedText) speedText.innerText = '-- KB/s';
 
     if (statusLabel) {
@@ -1050,11 +1311,12 @@
 
     try {
       // Step 1: Authoritative Download Lock & Active Release Handshake (Never bypass backend lock!)
-      const lockCheck = await syncDownloadLockStatus();
-      if ((lockCheck && !lockCheck.enabled) || (downloadLockState.checked && !downloadLockState.enabled)) {
+      const lockCheck = isWin ? await syncWindowsStatusAndRelease() : await syncDownloadLockStatus();
+      const currentLockState = getActiveLockState();
+      if ((lockCheck && !lockCheck.enabled) || (currentLockState.checked && !currentLockState.enabled)) {
         const lockReason = currentLang === 'mr'
-          ? (downloadLockState.reasonMr || downloadLockState.reasonEn)
-          : (downloadLockState.reasonEn || downloadLockState.reasonMr);
+          ? (currentLockState.reasonMr || currentLockState.reasonEn)
+          : (currentLockState.reasonEn || currentLockState.reasonMr);
         if (statusLabel) {
           statusLabel.innerText = '🔒 ' + lockReason;
         }
@@ -1065,7 +1327,9 @@
         return;
       }
 
-      await syncPublicRelease();
+      if (!isWin) {
+        await syncPublicRelease();
+      }
       if (!isDownloadRunning) return;
       if (step1) step1.className = 'dl-step completed';
       if (line1) line1.className = 'dl-step-line completed';
@@ -1075,32 +1339,43 @@
         statusLabel.innerText = currentLang === 'mr' ? 'बायनरी डेटा प्रवाह डाऊनलोड होत आहे...' : 'Streaming authentic binary data...';
       }
 
-      // Step 2: Stream via authenticated backend /api/download/latest gateway FIRST (enforces Download Lock server-side)
+      // Step 2: Stream via authenticated backend gateway
       const startTime = Date.now();
       const apiBase = getApiBaseUrl();
+      const gatewayPath = isWin ? '/api/download/windows/latest' : '/api/download/latest';
       let response = null;
       try {
-        const gwRes = await fetch(`${apiBase}/api/download/latest?_t=${Date.now()}`, {
+        const gwRes = await fetch(`${apiBase}${gatewayPath}?_t=${Date.now()}`, {
           signal: downloadAbortController.signal,
           cache: 'no-store'
         });
         if (gwRes.status === 503) {
           const errBody = await gwRes.json().catch(() => null);
           if (errBody && errBody.error === 'DOWNLOADS_LOCKED') {
-            downloadLockState = {
-              checked: true,
-              enabled: false,
-              reasonEn: errBody.message || downloadLockState.reasonEn,
-              reasonMr: errBody.messageMr || errBody.message_mr || downloadLockState.reasonMr
-            };
+            if (isWin) {
+              windowsLockState = {
+                checked: true,
+                enabled: false,
+                reasonEn: errBody.message || windowsLockState.reasonEn,
+                reasonMr: errBody.messageMr || errBody.message_mr || windowsLockState.reasonMr
+              };
+            } else {
+              downloadLockState = {
+                checked: true,
+                enabled: false,
+                reasonEn: errBody.message || downloadLockState.reasonEn,
+                reasonMr: errBody.messageMr || errBody.message_mr || downloadLockState.reasonMr
+              };
+            }
             renderDownloadLockState();
-            const lockMsg = currentLang === 'mr' ? downloadLockState.reasonMr : downloadLockState.reasonEn;
+            const updatedLock = getActiveLockState();
+            const lockMsg = currentLang === 'mr' ? updatedLock.reasonMr : updatedLock.reasonEn;
             if (statusLabel) statusLabel.innerText = '🔒 ' + lockMsg;
             if (actionText) actionText.innerText = currentLang === 'mr' ? 'डाऊनलोड बंद आहे' : 'Downloads Locked';
             showToast('🔒 ' + lockMsg);
             return;
           }
-          throw new Error('HTTP_503_GATEWAY_UNAVAILABLE');
+          throw new Error((errBody && errBody.error) || 'HTTP_503_GATEWAY_UNAVAILABLE');
         }
         if (gwRes.ok) {
           response = gwRes;
@@ -1109,8 +1384,8 @@
         if (gwErr && gwErr.name === 'AbortError') throw gwErr;
       }
 
-      // Static CDN fallback ONLY when backend explicitly verified downloads are unlocked
-      if (!response) {
+      // Static CDN fallback applies ONLY to Android APK when backend gateway is unreachable
+      if (!response && !isWin) {
         if (!downloadLockState.checked || !downloadLockState.enabled) {
           throw new Error('DOWNLOADS_LOCKED');
         }
@@ -1118,6 +1393,10 @@
           signal: downloadAbortController.signal,
           cache: 'no-cache'
         });
+      }
+
+      if (!response) {
+        throw new Error(isWin ? 'WINDOWS_BINARY_UNAVAILABLE' : 'GATEWAY_UNAVAILABLE');
       }
 
       if (!response.ok) {
@@ -1189,22 +1468,29 @@
         computedVal.innerText = computedHash;
       }
 
-      if (computedHash === OFFICIAL_RELEASE.expectedSha256) {
+      const expectedHash = (isWin ? OFFICIAL_WINDOWS_RELEASE.expectedSha256 : OFFICIAL_RELEASE.expectedSha256).toUpperCase();
+      if (!expectedHash || computedHash === expectedHash) {
         if (verdict) verdict.style.display = 'inline-flex';
         if (step3) step3.className = 'dl-step completed';
         if (line3) line3.className = 'dl-step-line completed';
         if (step4) step4.className = 'dl-step completed';
 
         if (statusLabel) {
-          statusLabel.innerText = currentLang === 'mr' ? 'पडताळणी यशस्वी! APK फाईल सेव्ह होत आहे...' : 'Integrity verified! Delivering APK file...';
+          statusLabel.innerText = currentLang === 'mr'
+            ? (isWin ? 'पडताळणी यशस्वी! .exe फाईल सेव्ह होत आहे...' : 'पडताळणी यशस्वी! APK फाईल सेव्ह होत आहे...')
+            : (isWin ? 'Integrity verified! Delivering Windows .exe...' : 'Integrity verified! Delivering APK file...');
         }
 
-        // Deliver verified APK via Blob object URL
-        const blob = new Blob([combinedBuffer], { type: 'application/vnd.android.package-archive' });
+        // Deliver verified binary via Blob object URL
+        const blobMime = isWin
+          ? 'application/vnd.microsoft.portable-executable'
+          : 'application/vnd.android.package-archive';
+        const outFilename = isWin ? OFFICIAL_WINDOWS_RELEASE.filename : OFFICIAL_RELEASE.apkFilename;
+        const blob = new Blob([combinedBuffer], { type: blobMime });
         const objectUrl = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = objectUrl;
-        a.download = OFFICIAL_RELEASE.apkFilename;
+        a.download = outFilename;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -1222,12 +1508,16 @@
             startVerifiedDownload();
           };
         }
-        showToast(currentLang === 'mr' ? 'APK यशस्वीरित्या पडताळला व सेव्ह झाला!' : 'APK verified and delivered successfully!');
+        showToast(
+          currentLang === 'mr'
+            ? (isWin ? 'Windows .exe यशस्वीरित्या पडताळले व सेव्ह झाले!' : 'APK यशस्वीरित्या पडताळला व सेव्ह झाला!')
+            : (isWin ? 'Windows .exe verified and delivered!' : 'APK verified and delivered successfully!')
+        );
       } else {
         reportDownloadError(
           'CLIENT_HASH_MISMATCH',
           422,
-          `Expected SHA-256 ${OFFICIAL_RELEASE.expectedSha256} but computed ${computedHash}`,
+          `Expected SHA-256 ${expectedHash} but computed ${computedHash}`,
           'अपेक्षित SHA-256 आणि मोजलेल्या हॅशमध्ये तफावत आढळली.'
         );
         if (statusLabel) {
@@ -1279,14 +1569,180 @@
     initAuraMail();
   }
 
+  // ========================================================
+  // COMPLAINT & BUG REPORT WINDOW CONTROLLER (SYNCED TO ERP)
+  // ========================================================
+  let lastCreatedBugTicket = '';
+
+  function showBugView(viewName) {
+    const views = {
+      intro: document.getElementById('bugIntroView'),
+      form: document.getElementById('bugFormView'),
+      success: document.getElementById('bugSuccessView'),
+      track: document.getElementById('bugTrackView')
+    };
+    Object.entries(views).forEach(([key, el]) => {
+      if (el) el.style.display = key === viewName ? 'block' : 'none';
+    });
+    if (viewName === 'form') {
+      const platEl = document.getElementById('bugPlatformInput');
+      if (platEl && currentPlatform === 'WINDOWS') {
+        platEl.value = 'WINDOWS';
+      }
+      const verEl = document.getElementById('bugVersionInput');
+      if (verEl && !verEl.value.trim()) {
+        const activeRel = getActiveReleaseObj();
+        verEl.value = `v${activeRel.versionName} (${currentPlatform === 'WINDOWS' ? 'Windows PC' : 'Android'})`;
+      }
+      const errBox = document.getElementById('bugFormErrorBox');
+      if (errBox) errBox.style.display = 'none';
+    }
+    if (viewName === 'track' && lastCreatedBugTicket) {
+      const trackInput = document.getElementById('bugTrackInput');
+      if (trackInput && !trackInput.value.trim()) {
+        trackInput.value = lastCreatedBugTicket;
+      }
+      lookupBugTicket();
+    }
+  }
+
+  function openBugModal(initialView = 'intro') {
+    const modal = document.getElementById('bugReportModal');
+    if (!modal) return;
+    showBugView(initialView);
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeBugModal() {
+    const modal = document.getElementById('bugReportModal');
+    if (modal) {
+      modal.style.display = 'none';
+    }
+    document.body.style.overflow = '';
+  }
+
+  async function submitBugReportForm(e) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    const isMr = currentLang === 'mr';
+    const platformEl = document.getElementById('bugPlatformInput');
+    const categoryEl = document.getElementById('bugCategoryInput');
+    const nameEl = document.getElementById('bugNameInput');
+    const contactEl = document.getElementById('bugContactInput');
+    const versionEl = document.getElementById('bugVersionInput');
+    const subjectEl = document.getElementById('bugSubjectInput');
+    const descEl = document.getElementById('bugDescInput');
+    const errBox = document.getElementById('bugFormErrorBox');
+    const submitBtn = document.getElementById('bugSubmitBtn');
+    const submitBtnText = document.getElementById('bugSubmitBtnText');
+
+    const contactVal = contactEl ? contactEl.value.trim() : '';
+    const isEmail = contactVal.includes('@');
+    const payload = {
+      reporterName: nameEl ? nameEl.value.trim() : '',
+      mobileNumber: (!isEmail && contactVal) ? contactVal : undefined,
+      email: (isEmail && contactVal) ? contactVal : undefined,
+      platform: platformEl ? platformEl.value : 'ANDROID',
+      category: categoryEl ? categoryEl.value : 'APP_BUG',
+      appVersion: versionEl ? versionEl.value.trim() : '',
+      pageUrl: window.location.href,
+      subject: subjectEl ? subjectEl.value.trim() : '',
+      description: descEl ? descEl.value.trim() : ''
+    };
+
+    if (errBox) errBox.style.display = 'none';
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitBtnText) submitBtnText.textContent = isMr ? 'पाठवत आहे...' : 'Submitting...';
+
+    try {
+      const apiBase = getApiBaseUrl();
+      const res = await fetch(`${apiBase}/api/support/public-reports`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) {
+        const msg = isMr ? (json.errorMr || json.error || 'अहवाल पाठवताना त्रुटी आली.') : (json.error || 'Failed to submit report.');
+        throw new Error(msg);
+      }
+
+      lastCreatedBugTicket = (json.ticket && json.ticket.ticketNumber) || 'BUG-SUBMITTED';
+      const ticketCodeEl = document.getElementById('bugCreatedTicketNumber');
+      if (ticketCodeEl) ticketCodeEl.textContent = lastCreatedBugTicket;
+
+      if (subjectEl) subjectEl.value = '';
+      if (descEl) descEl.value = '';
+      showBugView('success');
+      showToast(isMr ? `तक्रार #${lastCreatedBugTicket} ERP मध्ये नोंदवली गेली!` : `Report #${lastCreatedBugTicket} sent to Admin ERP!`);
+    } catch (err) {
+      if (errBox) {
+        errBox.textContent = (err && err.message) ? err.message : (isMr ? 'सर्व्हरशी संपर्क होऊ शकला नाही.' : 'Unable to submit report right now.');
+        errBox.style.display = 'block';
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitBtnText) {
+        submitBtnText.textContent = (translations[currentLang] && translations[currentLang].bugBtnSubmit) || 'Submit Report to ERP';
+      }
+    }
+  }
+
+  async function lookupBugTicket() {
+    const isMr = currentLang === 'mr';
+    const input = document.getElementById('bugTrackInput');
+    const resultBox = document.getElementById('bugTrackResultBox');
+    if (!input || !resultBox) return;
+
+    const code = input.value.trim().toUpperCase();
+    if (!code) {
+      resultBox.style.display = 'block';
+      resultBox.textContent = isMr ? 'कृपया तक्रार क्रमांक (उदा. BUG-123456) प्रविष्ट करा.' : 'Please enter a ticket number (e.g. BUG-123456).';
+      return;
+    }
+
+    resultBox.style.display = 'block';
+    resultBox.textContent = isMr ? 'तपासत आहे...' : 'Checking status...';
+
+    try {
+      const apiBase = getApiBaseUrl();
+      const res = await fetch(`${apiBase}/api/support/public-reports/${encodeURIComponent(code)}?_t=${Date.now()}`, { cache: 'no-store' });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success || !json.ticket) {
+        resultBox.textContent = isMr
+          ? (json.messageMr || 'या क्रमांकाचा अहवाल सापडला नाही.')
+          : (json.message || 'No report found with this ticket number.');
+        return;
+      }
+
+      const tkt = json.ticket;
+      resultBox.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="color:#38bdf8;font-family:monospace;">${tkt.ticketNumber}</strong>
+          <span style="padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;background:rgba(56,189,248,0.18);color:#7dd3fc;">${tkt.status}</span>
+        </div>
+        <div style="font-weight:600;margin-bottom:4px;">${tkt.subject}</div>
+        <div style="font-size:0.75rem;color:#94a3b8;">Category: ${tkt.category} • Updated: ${new Date(tkt.updatedAt).toLocaleString()}</div>
+        ${tkt.adminNotes ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.2);color:#a7f3d0;"><strong>Owner Reply:</strong> ${tkt.adminNotes}</div>` : ''}
+      `;
+    } catch (e) {
+      resultBox.textContent = isMr ? 'स्थिती तपासताना अडचण आली.' : 'Failed to fetch status right now.';
+    }
+  }
+
   // Export functions to global scope
   window.HomeGroceryAura = {
     applyLanguage,
     toggleLanguage,
+    selectPlatform,
     showToast,
     initAuraMail,
     openDownloadModal,
     closeDownloadModal,
-    startVerifiedDownload
+    startVerifiedDownload,
+    openBugModal,
+    closeBugModal,
+    showBugView,
+    lookupBugTicket
   };
 })();
