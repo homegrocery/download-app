@@ -2369,28 +2369,6 @@ body {
 /* ======================================================== */
 /* VIDEO-MATCHED BUG REPORT & COMPLAINT MODAL WINDOW        */
 /* ======================================================== */
-.nav-bug-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 13px;
-  border-radius: 10px;
-  border: 1px solid rgba(239, 68, 68, 0.45);
-  background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(185, 28, 28, 0.25));
-  color: #fecaca;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.nav-bug-btn:hover {
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.35), rgba(185, 28, 28, 0.42));
-  color: #ffffff;
-  border-color: rgba(248, 113, 113, 0.7);
-  transform: translateY(-1px);
-}
-
 .bug-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -2676,9 +2654,5 @@ body {
 @media (max-width: 520px) {
   .bug-form-grid {
     grid-template-columns: 1fr;
-  }
-  .nav-bug-btn {
-    padding: 7px 10px;
-    font-size: 0.76rem;
   }
 }

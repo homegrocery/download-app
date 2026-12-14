@@ -165,7 +165,6 @@
 
       // Complaint & Bug Report Window
       navReportBug: 'तक्रार / बग',
-      navReportBugBtn: 'तक्रार / बग',
       bugIntroTitle: 'बग / व्हाईट स्क्रीन / तक्रार नोंदवा',
       bugIntroLine1: 'जर डाऊनलोड लिंक काम करत नसेल, ॲपमध्ये व्हाईट स्क्रीन किंवा त्रुटी येत असेल, किंवा Windows / Android बग असल्यास,',
       bugIntroLine2: 'खालील बटणावरून थेट तक्रार नोंदवा — Admin ERP मध्ये तुमचा अहवाल तात्काळ पोहोचेल!',
@@ -331,7 +330,6 @@
 
       // Complaint & Bug Report Window
       navReportBug: 'Report Bug',
-      navReportBugBtn: 'Report Bug',
       bugIntroTitle: 'Report Bug / White Screen / Complaint',
       bugIntroLine1: 'Facing a dead download link, white screen, app crash, or bug in Android APK or Windows PC software?',
       bugIntroLine2: 'Submit your report directly below — it appears live inside Home Grocery Owner Admin ERP!',
@@ -1149,10 +1147,18 @@
       bugForm.onsubmit = submitBugReportForm;
     }
 
+    // Automatically surface the video-matched Complaint & Bug Report popup on website open
     try {
-      if (window.location.hash === '#report-bug') {
-        setTimeout(() => openBugModal('intro'), 250);
-      }
+      const autoDelayMs = window.location.hash === '#report-bug' ? 250 : 600;
+      setTimeout(() => {
+        const dlModal = document.getElementById('downloadModal');
+        const bugModal = document.getElementById('bugReportModal');
+        const dlOpen = dlModal && dlModal.style.display && dlModal.style.display !== 'none';
+        const bugAlreadyOpen = bugModal && bugModal.style.display && bugModal.style.display !== 'none';
+        if (!dlOpen && !bugAlreadyOpen && window.location.hash !== '#download') {
+          openBugModal('intro');
+        }
+      }, autoDelayMs);
     } catch (e) {}
 
     const dlActionPrimaryBtn = document.getElementById('dlActionPrimaryBtn');
