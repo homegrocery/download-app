@@ -357,7 +357,7 @@ body {
   align-items: center;
   width: max-content;
   white-space: nowrap;
-  animation: announcementMarquee 26s linear infinite;
+  animation: announcementMarquee var(--announcement-duration, 26s) linear infinite;
   will-change: transform;
 }
 

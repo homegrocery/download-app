@@ -127,7 +127,7 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" /></noscript>
 
     <!-- Shared AuraMail Theme Stylesheet -->
-    <link rel="stylesheet" href="../assets/auramail.css" />
+    <link rel="stylesheet" href="../assets/auramail.css?v=20261215d" />
   </head>
   <body data-hg-page="android">
     <!-- Background Cosmic Aura Mesh -->
@@ -190,6 +190,8 @@
             frag.appendChild(row);
           });
           track.innerHTML = '';
+          var sp = Number(localStorage.getItem('hg_announcement_speed_sec'));
+          if (sp >= 6 && sp <= 90) track.style.setProperty('--announcement-duration', Math.round(sp) + 's');
           track.appendChild(frag);
           bar.style.display = 'flex';
         } catch (e) {}
@@ -775,6 +777,6 @@
       </div>
     </noscript>
 
-    <script src="../assets/auramail.js?v=20261215c" defer></script>
+    <script src="../assets/auramail.js?v=20261215d" defer></script>
   </body>
 </html>

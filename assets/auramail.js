@@ -552,7 +552,17 @@
     }
   } catch (e) {}
   let liveAnnouncements = [];
+  let announcementSpeedSec = 26;
+  function normalizeAnnouncementSpeed(val) {
+    const num = Number(val);
+    if (!Number.isFinite(num)) return 26;
+    return Math.min(90, Math.max(6, Math.round(num)));
+  }
   try {
+    const cachedSpeed = localStorage.getItem('hg_announcement_speed_sec');
+    if (cachedSpeed) {
+      announcementSpeedSec = normalizeAnnouncementSpeed(cachedSpeed);
+    }
     const cachedRaw = localStorage.getItem('hg_announcements_cache');
     if (cachedRaw) {
       const parsedCache = JSON.parse(cachedRaw);
@@ -881,6 +891,8 @@
       frag.appendChild(row);
     });
 
+    track.style.setProperty('--announcement-duration', `${announcementSpeedSec}s`);
+    track.style.animationDuration = `${announcementSpeedSec}s`;
     track.appendChild(frag);
     bar.style.display = 'flex';
   }
@@ -931,6 +943,12 @@
       if (etag) lastAnnouncementsEtag = etag;
 
       const json = await res.json();
+      if (json && json.data && json.data.announcementSpeedSec !== undefined) {
+        announcementSpeedSec = normalizeAnnouncementSpeed(json.data.announcementSpeedSec);
+        try {
+          localStorage.setItem('hg_announcement_speed_sec', String(announcementSpeedSec));
+        } catch (e) {}
+      }
       const list = json && json.data && Array.isArray(json.data.announcements)
         ? json.data.announcements
         : [];
