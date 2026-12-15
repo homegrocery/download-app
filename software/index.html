@@ -35,13 +35,24 @@
           window.__hgIsSearchCrawler = isCrawler;
 
           var host = location.hostname;
-          var apiBase = 'https://home-grocery-api.onrender.com';
+          var primaryBase = 'https://home-grocery-api.onrender.com';
+          var secondaryBase = ''; // Add 2nd Render URL here when deployed
+          var endpoints = [primaryBase];
+          if (secondaryBase) endpoints.push(secondaryBase);
+          var apiBase = primaryBase;
           if (host === 'localhost' || host === '127.0.0.1') {
             var override = new URLSearchParams(location.search).get('api');
             if (override && /^https?:\/\//i.test(override)) {
               apiBase = override.replace(/\/+$/, '');
+              endpoints = [apiBase];
             }
+          } else {
+            try {
+              var remembered = sessionStorage.getItem('hg_active_api_base');
+              if (remembered && endpoints.indexOf(remembered) !== -1) apiBase = remembered;
+            } catch (e) {}
           }
+          window.__hgApiEndpoints = endpoints;
           window.__hgApiBase = apiBase;
           if (!isCrawler && typeof fetch === 'function') {
             window.__hgActivityPreloadPromise = fetch(apiBase + '/api/public/activity', { cache: 'no-cache' }).catch(function () { return null; });
@@ -108,10 +119,11 @@
     }
     </script>
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts (Non-blocking for instant First Paint) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" /></noscript>
 
     <!-- Shared AuraMail Theme Stylesheet -->
     <link rel="stylesheet" href="../assets/auramail.css" />
@@ -848,6 +860,6 @@
       </div>
     </noscript>
 
-    <script src="../assets/auramail.js"></script>
+    <script src="../assets/auramail.js" defer></script>
   </body>
 </html>

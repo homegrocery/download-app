@@ -519,9 +519,34 @@
   }
 
   // ========================================================
-  // LIVE ANNOUNCEMENTS ENGINE (Zero-Delay Cache + Administrator Sync)
+  // LIVE ANNOUNCEMENTS ENGINE (Zero-Delay Cache + Multi-Render Failover)
   // ========================================================
   const PRODUCTION_API_URL = 'https://home-grocery-api.onrender.com';
+  // Optional 2nd Render mirror — set URL here (or window.__hgSecondaryApiBase) when deployed
+  const SECONDARY_API_URL = '';
+  const API_ENDPOINTS = Array.from(new Set(
+    (Array.isArray(window.__hgApiEndpoints) && window.__hgApiEndpoints.length
+      ? window.__hgApiEndpoints
+      : [window.__hgApiBase || PRODUCTION_API_URL, window.__hgSecondaryApiBase || SECONDARY_API_URL]
+    ).map((u) => String(u || '').trim().replace(/\/+$/, '')).filter(Boolean)
+  ));
+  let activeApiBase = API_ENDPOINTS[0] || PRODUCTION_API_URL;
+  try {
+    const host = window.location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1') {
+      const override = new URLSearchParams(window.location.search).get('api');
+      if (override && /^https?:\/\//i.test(override)) {
+        const cleanOverride = override.replace(/\/+$/, '');
+        if (!API_ENDPOINTS.includes(cleanOverride)) API_ENDPOINTS.unshift(cleanOverride);
+        activeApiBase = cleanOverride;
+      }
+    } else {
+      const remembered = sessionStorage.getItem('hg_active_api_base');
+      if (remembered && API_ENDPOINTS.includes(remembered)) {
+        activeApiBase = remembered;
+      }
+    }
+  } catch (e) {}
   let liveAnnouncements = [];
   try {
     const cachedRaw = localStorage.getItem('hg_announcements_cache');
@@ -535,6 +560,25 @@
   let announcementsPollTimer = null;
   let announcementsEventSource = null;
   let lastAnnouncementsEtag = null;
+  let lastRealtimeSyncAt = 0;
+  let bugAutoShownInTab = false;
+  const BUG_POPUP_SESSION_KEY = 'hg_bug_auto_shown_v1';
+
+  function hasShownAutoBugPopup() {
+    if (bugAutoShownInTab) return true;
+    try {
+      return sessionStorage.getItem(BUG_POPUP_SESSION_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function markAutoBugPopupShown() {
+    bugAutoShownInTab = true;
+    try {
+      sessionStorage.setItem(BUG_POPUP_SESSION_KEY, '1');
+    } catch (e) {}
+  }
 
   let contactFormConfig = {
     enabled: true,
@@ -595,9 +639,111 @@
     }
   }
 
+  function getApiBaseUrl() {
+    return activeApiBase || API_ENDPOINTS[0] || PRODUCTION_API_URL;
+  }
+
+  function setActiveApiBase(url) {
+    if (!url) return;
+    activeApiBase = url;
+    try {
+      sessionStorage.setItem('hg_active_api_base', url);
+    } catch (e) {}
+  }
+
+  /**
+   * Hedged API request with automatic failover across primary + secondary Render endpoints.
+   * When only 1 endpoint is configured, executes a normal single fetch without extra overhead.
+   */
+  async function fetchApiWithFailover(path, fetchOptions = {}, opts = {}) {
+    const endpoints = API_ENDPOINTS.length ? API_ENDPOINTS : [PRODUCTION_API_URL];
+    const ordered = [getApiBaseUrl(), ...endpoints.filter((u) => u !== getApiBaseUrl())];
+
+    if (ordered.length === 1 || opts.disableFailover) {
+      return fetch(`${ordered[0]}${path}`, fetchOptions);
+    }
+
+    const raceDelayMs = typeof opts.raceDelayMs === 'number' ? opts.raceDelayMs : 1500;
+    const isDownloadStream = Boolean(opts.binaryStream);
+    const parentSignal = fetchOptions && fetchOptions.signal;
+
+    const tryEndpoint = async (baseUrl, attemptSignal) => {
+      const reqOpts = { ...fetchOptions };
+      if (attemptSignal) reqOpts.signal = attemptSignal;
+      const res = await fetch(`${baseUrl}${path}`, reqOpts);
+      if (res.status >= 500 && res.status !== 503) {
+        throw new Error(`HTTP_${res.status}`);
+      }
+      return { res, baseUrl };
+    };
+
+    const primaryCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    if (parentSignal && primaryCtrl) {
+      parentSignal.addEventListener('abort', () => primaryCtrl.abort(), { once: true });
+    }
+
+    const primaryPromise = tryEndpoint(ordered[0], primaryCtrl ? primaryCtrl.signal : undefined);
+
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      let raceStarted = false;
+      const timer = setTimeout(() => {
+        if (settled || raceStarted) return;
+        raceStarted = true;
+        Promise.allSettled(
+          ordered.slice(1).map((backupUrl) => {
+            const bCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            if (parentSignal && bCtrl) {
+              parentSignal.addEventListener('abort', () => bCtrl.abort(), { once: true });
+            }
+            return tryEndpoint(backupUrl, bCtrl ? bCtrl.signal : undefined).then((winner) => {
+              if (!settled) {
+                settled = true;
+                clearTimeout(timer);
+                if (!isDownloadStream && primaryCtrl) primaryCtrl.abort();
+                setActiveApiBase(winner.baseUrl);
+                resolve(winner.res);
+              }
+              return winner;
+            });
+          })
+        );
+      }, raceDelayMs);
+
+      primaryPromise.then((winner) => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          setActiveApiBase(winner.baseUrl);
+          resolve(winner.res);
+        }
+      }).catch((err) => {
+        if (settled) return;
+        if (err && err.name === 'AbortError' && parentSignal && parentSignal.aborted) {
+          settled = true;
+          clearTimeout(timer);
+          reject(err);
+          return;
+        }
+        clearTimeout(timer);
+        const backups = ordered.slice(1);
+        Promise.allSettled(backups.map((u) => tryEndpoint(u, parentSignal))).then((results) => {
+          const hit = results.find((r) => r.status === 'fulfilled');
+          if (hit) {
+            settled = true;
+            setActiveApiBase(hit.value.baseUrl);
+            resolve(hit.value.res);
+          } else if (!settled) {
+            settled = true;
+            reject(err);
+          }
+        });
+      });
+    });
+  }
+
   async function syncContactFormConfig() {
     try {
-      const apiBase = getApiBaseUrl();
       let res = null;
       if (window.__hgContactFormPreloadPromise) {
         try {
@@ -606,7 +752,7 @@
         window.__hgContactFormPreloadPromise = null;
       }
       if (!res) {
-        res = await fetch(`${apiBase}/api/public/contact-form-config`, { cache: 'no-cache' });
+        res = await fetchApiWithFailover('/api/public/contact-form-config', { cache: 'no-cache' });
       }
       if (!res || !res.ok) return;
       const json = await res.json();
@@ -637,21 +783,6 @@
     SECURITY: { en: 'SECURITY', mr: 'सुरक्षा' },
     POLICY: { en: 'POLICY', mr: 'धोरण' }
   };
-
-  function getApiBaseUrl() {
-    try {
-      const host = window.location.hostname;
-      if (host === 'localhost' || host === '127.0.0.1') {
-        const params = new URLSearchParams(window.location.search);
-        const override = params.get('api');
-        if (override && /^https?:\/\//i.test(override)) {
-          return override.replace(/\/+$/, '');
-        }
-        return PRODUCTION_API_URL;
-      }
-    } catch (e) {}
-    return PRODUCTION_API_URL;
-  }
 
   function sanitizeActionUrl(url) {
     if (!url || typeof url !== 'string') return null;
@@ -759,9 +890,26 @@
     bar.style.display = 'flex';
   }
 
+  function applyAndroidReleasePayload(rel) {
+    if (!rel || !rel.versionName || !(Number(rel.versionCode) > 0)) return false;
+    const cleanSha = String(rel.sha256Hash || '').trim().toUpperCase();
+    const sizeBytes = Number(rel.apkSizeBytes) > 0 ? Number(rel.apkSizeBytes) : OFFICIAL_RELEASE.sizeBytes;
+    const filename = rel.apkFilename || `HomeGrocery-v${rel.versionName}-build${rel.buildNumber}.apk`;
+    OFFICIAL_RELEASE.versionName = String(rel.versionName);
+    OFFICIAL_RELEASE.buildNumber = Number(rel.buildNumber) || OFFICIAL_RELEASE.buildNumber;
+    OFFICIAL_RELEASE.versionCode = Number(rel.versionCode);
+    OFFICIAL_RELEASE.apkFilename = filename;
+    OFFICIAL_RELEASE.downloadUrl = `/${filename}`;
+    OFFICIAL_RELEASE.sizeBytes = sizeBytes;
+    if (/^[A-F0-9]{64}$/.test(cleanSha)) {
+      OFFICIAL_RELEASE.expectedSha256 = cleanSha;
+    }
+    applyDynamicReleaseUi();
+    return true;
+  }
+
   async function syncPublicAnnouncements() {
     try {
-      const apiBase = getApiBaseUrl();
       let res = null;
       if (window.__hgActivityPreloadPromise) {
         try {
@@ -774,15 +922,15 @@
         if (lastAnnouncementsEtag && liveAnnouncements.length > 0) {
           headers['If-None-Match'] = lastAnnouncementsEtag;
         }
-        res = await fetch(`${apiBase}/api/public/activity`, {
+        res = await fetchApiWithFailover('/api/public/activity', {
           method: 'GET',
           headers,
           cache: 'no-cache'
         });
       }
 
-      if (res.status === 304) return;
-      if (!res.ok) return;
+      if (!res || res.status === 304) return false;
+      if (!res.ok) return false;
 
       const etag = res.headers.get('ETag');
       if (etag) lastAnnouncementsEtag = etag;
@@ -796,9 +944,15 @@
         localStorage.setItem('hg_announcements_cache', JSON.stringify(list));
       } catch (e) {}
       renderAnnouncementsBar();
+      if (json && json.data && json.data.activeRelease) {
+        applyAndroidReleasePayload(json.data.activeRelease);
+        return true;
+      }
+      return false;
     } catch (err) {
       // Keep cached or hidden bar cleanly if offline or API unreachable
       renderAnnouncementsBar();
+      return false;
     }
   }
 
@@ -1176,12 +1330,11 @@
 
   async function syncDownloadLockStatus() {
     try {
-      const apiBase = getApiBaseUrl();
-      const res = await fetch(`${apiBase}/api/download/status?_t=${Date.now()}`, {
+      const res = await fetchApiWithFailover(`/api/download/status?_t=${Date.now()}`, {
         method: 'GET',
         cache: 'no-store'
       });
-      if (!res.ok) return null;
+      if (!res || !res.ok) return null;
       const json = await res.json();
       const data = (json && json.data) ? json.data : json;
       if (data && typeof data.enabled === 'boolean') {
@@ -1202,12 +1355,11 @@
   }
 
   async function syncWindowsStatusAndRelease(skipLockFetch = false) {
-    const apiBase = getApiBaseUrl();
     try {
       const archParam = encodeURIComponent(currentWindowsVariant || 'win10-x64');
       const [statusRes, metaRes] = await Promise.all([
-        skipLockFetch ? Promise.resolve(null) : fetch(`${apiBase}/api/download/status?_t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
-        fetch(`${apiBase}/api/updates/windows/check?currentCode=0&arch=${archParam}&_t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
+        skipLockFetch ? Promise.resolve(null) : fetchApiWithFailover(`/api/download/status?_t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
+        fetchApiWithFailover(`/api/updates/windows/check?currentCode=0&arch=${archParam}&_t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
       ]);
       if (statusRes && statusRes.ok) {
         const sJson = await statusRes.json().catch(() => null);
@@ -1268,29 +1420,14 @@
 
   async function syncPublicRelease() {
     try {
-      const apiBase = getApiBaseUrl();
-      const res = await fetch(`${apiBase}/api/public/website/content?_t=${Date.now()}`, {
+      const res = await fetchApiWithFailover(`/api/public/website/content?_t=${Date.now()}`, {
         method: 'GET',
         cache: 'no-store'
       });
-      if (!res.ok) return;
+      if (!res || !res.ok) return;
       const json = await res.json();
       const rel = json && json.data && json.data.activeRelease;
-      if (rel && rel.versionName && Number(rel.versionCode) > 0) {
-        const cleanSha = String(rel.sha256Hash || '').trim().toUpperCase();
-        const sizeBytes = Number(rel.apkSizeBytes) > 0 ? Number(rel.apkSizeBytes) : OFFICIAL_RELEASE.sizeBytes;
-        const filename = rel.apkFilename || `HomeGrocery-v${rel.versionName}-build${rel.buildNumber}.apk`;
-        OFFICIAL_RELEASE.versionName = String(rel.versionName);
-        OFFICIAL_RELEASE.buildNumber = Number(rel.buildNumber) || OFFICIAL_RELEASE.buildNumber;
-        OFFICIAL_RELEASE.versionCode = Number(rel.versionCode);
-        OFFICIAL_RELEASE.apkFilename = filename;
-        OFFICIAL_RELEASE.downloadUrl = `/${filename}`;
-        OFFICIAL_RELEASE.sizeBytes = sizeBytes;
-        if (/^[A-F0-9]{64}$/.test(cleanSha)) {
-          OFFICIAL_RELEASE.expectedSha256 = cleanSha;
-        }
-        applyDynamicReleaseUi();
-      }
+      applyAndroidReleasePayload(rel);
     } catch (e) {
       // keep static fallback metadata
     }
@@ -1301,12 +1438,25 @@
     try {
       announcementsEventSource = new EventSource(`${getApiBaseUrl()}/api/public/website/events`);
       announcementsEventSource.addEventListener('change', () => {
-        syncPublicAnnouncements();
-        syncContactFormConfig();
-        syncDownloadLockStatus();
-        syncPublicRelease();
+        runRealtimeSyncCycle(true);
       });
     } catch (e) {}
+  }
+
+  async function runRealtimeSyncCycle(force = false) {
+    const now = Date.now();
+    if (!force && now - lastRealtimeSyncAt < 8000) return;
+    lastRealtimeSyncAt = now;
+
+    const releaseHydratedFromActivity = await syncPublicAnnouncements();
+    syncContactFormConfig();
+    syncDownloadLockStatus();
+    if (!releaseHydratedFromActivity && (pageMode === 'android' || pageMode === 'home')) {
+      syncPublicRelease();
+    }
+    if (pageMode === 'software' || currentPlatform === 'WINDOWS') {
+      syncWindowsStatusAndRelease(true);
+    }
   }
 
   function startAnnouncementsRealtimeSync() {
@@ -1315,40 +1465,25 @@
     if (isSearchCrawler) {
       return;
     }
-    syncPublicAnnouncements();
-    syncContactFormConfig();
-    syncDownloadLockStatus();
-    syncPublicRelease();
-    if (currentPlatform === 'WINDOWS') {
-      syncWindowsStatusAndRelease(true);
-    } else {
-      setTimeout(() => syncWindowsStatusAndRelease(true), 1200);
-    }
+    runRealtimeSyncCycle(true);
 
     if (announcementsPollTimer) {
       clearInterval(announcementsPollTimer);
     }
+    // Lightweight 45s poll only while tab is visible (SSE pushes instant changes in between)
     announcementsPollTimer = setInterval(() => {
-      syncPublicAnnouncements();
-      syncContactFormConfig();
-      syncDownloadLockStatus();
-      syncPublicRelease();
-      syncWindowsStatusAndRelease(true);
-    }, 10000);
+      if (document.visibilityState === 'visible') {
+        runRealtimeSyncCycle(false);
+      }
+    }, 45000);
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
-        syncPublicAnnouncements();
-        syncContactFormConfig();
-        syncDownloadLockStatus();
-        syncPublicRelease();
+        runRealtimeSyncCycle(false);
       }
     });
     window.addEventListener('focus', () => {
-      syncPublicAnnouncements();
-      syncContactFormConfig();
-      syncDownloadLockStatus();
-      syncPublicRelease();
+      runRealtimeSyncCycle(false);
     });
 
     // Defer persistent SSE stream past initial crawler render window, activate on interaction or 9s idle, and close on unload
@@ -1416,6 +1551,7 @@
   function toggleLanguage() {
     const nextLang = currentLang === 'mr' ? 'en' : 'mr';
     applyLanguage(nextLang);
+    try { window.dispatchEvent(new Event('hg:layoutchange')); } catch (e) {}
     showToast(nextLang === 'mr' ? 'भाषा मराठीमध्ये बदलली आहे' : 'Language switched to English');
   }
 
@@ -1525,6 +1661,7 @@
           } else {
             item.classList.remove('active');
           }
+          try { window.dispatchEvent(new Event('hg:layoutchange')); } catch (e) {}
         };
       }
     });
@@ -1641,18 +1778,32 @@
       bugForm.onsubmit = submitBugReportForm;
     }
 
-    // Open Bug Report modal automatically ONLY when deep-linked to #report-bug
-    if (!isSearchCrawler && window.location.hash === '#report-bug') {
+    // Deep-linked #report-bug opens immediately; normal visits show Bug Report window once after 30s
+    if (!isSearchCrawler) {
       try {
-        setTimeout(() => {
-          const dlModal = document.getElementById('downloadModal');
-          const bugModal = document.getElementById('bugReportModal');
-          const dlOpen = dlModal && dlModal.style.display && dlModal.style.display !== 'none';
-          const bugAlreadyOpen = bugModal && bugModal.style.display && bugModal.style.display !== 'none';
-          if (!dlOpen && !bugAlreadyOpen) {
-            openBugModal('intro');
-          }
-        }, 250);
+        if (window.location.hash === '#report-bug') {
+          setTimeout(() => {
+            const dlModal = document.getElementById('downloadModal');
+            const bugModal = document.getElementById('bugReportModal');
+            const dlOpen = dlModal && dlModal.style.display && dlModal.style.display !== 'none';
+            const bugAlreadyOpen = bugModal && bugModal.style.display && bugModal.style.display !== 'none';
+            if (!dlOpen && !bugAlreadyOpen) {
+              openBugModal('intro');
+            }
+          }, 250);
+        } else if (!hasShownAutoBugPopup() && window.location.hash !== '#download') {
+          setTimeout(() => {
+            if (hasShownAutoBugPopup()) return;
+            const dlModal = document.getElementById('downloadModal');
+            const bugModal = document.getElementById('bugReportModal');
+            const dlOpen = dlModal && dlModal.style.display && dlModal.style.display !== 'none';
+            const bugAlreadyOpen = bugModal && bugModal.style.display && bugModal.style.display !== 'none';
+            if (!dlOpen && !bugAlreadyOpen && !isDownloadRunning && window.location.hash !== '#download') {
+              markAutoBugPopupShown();
+              openBugModal('intro');
+            }
+          }, 30000);
+        }
       } catch (e) {}
     }
 
@@ -1697,9 +1848,8 @@
 
   function reportDownloadError(errorCode, httpStatus, message, messageMr) {
     try {
-      const apiBase = getApiBaseUrl();
       const errRel = getActiveReleaseObj();
-      fetch(`${apiBase}/api/download/error-report`, {
+      fetchApiWithFailover('/api/download/error-report', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1845,18 +1995,17 @@
         statusLabel.innerText = currentLang === 'mr' ? 'बायनरी डेटा प्रवाह डाऊनलोड होत आहे...' : 'Streaming authentic binary data...';
       }
 
-      // Step 2: Stream via authenticated backend gateway
+      // Step 2: Stream via authenticated backend gateway (supports primary + failover Render nodes)
       const startTime = Date.now();
-      const apiBase = getApiBaseUrl();
       const gatewayPath = isWin
         ? `/api/download/windows/latest?arch=${encodeURIComponent(currentWindowsVariant || 'win10-x64')}&_t=${Date.now()}`
         : `/api/download/latest?_t=${Date.now()}`;
       let response = null;
       try {
-        const gwRes = await fetch(`${apiBase}${gatewayPath}`, {
+        const gwRes = await fetchApiWithFailover(gatewayPath, {
           signal: downloadAbortController.signal,
           cache: 'no-store'
-        });
+        }, { binaryStream: true, raceDelayMs: 2500 });
         if (gwRes.status === 503) {
           const errBody = await gwRes.json().catch(() => null);
           if (errBody && errBody.error === 'DOWNLOADS_LOCKED') {
@@ -2134,6 +2283,7 @@
   function openBugModal(initialView = 'intro') {
     const modal = document.getElementById('bugReportModal');
     if (!modal) return;
+    markAutoBugPopupShown();
     if (bugCloseTimer) {
       clearTimeout(bugCloseTimer);
       bugCloseTimer = null;
@@ -2147,6 +2297,7 @@
   }
 
   function closeBugModal() {
+    markAutoBugPopupShown();
     const modal = document.getElementById('bugReportModal');
     if (!modal) {
       document.body.style.overflow = '';
@@ -2206,8 +2357,7 @@
     if (submitBtnText) submitBtnText.textContent = isMr ? 'पाठवत आहे...' : 'Submitting...';
 
     try {
-      const apiBase = getApiBaseUrl();
-      const res = await fetch(`${apiBase}/api/support/public-reports`, {
+      const res = await fetchApiWithFailover('/api/support/public-reports', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -2256,8 +2406,7 @@
     resultBox.textContent = isMr ? 'तपासत आहे...' : 'Checking status...';
 
     try {
-      const apiBase = getApiBaseUrl();
-      const res = await fetch(`${apiBase}/api/support/public-reports/${encodeURIComponent(code)}?_t=${Date.now()}`, { cache: 'no-store' });
+      const res = await fetchApiWithFailover(`/api/support/public-reports/${encodeURIComponent(code)}?_t=${Date.now()}`, { cache: 'no-store' });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.success || !json.ticket) {
         resultBox.textContent = isMr
@@ -2309,16 +2458,27 @@
       .map((link) => {
         const href = link.getAttribute('href');
         const section = href && href.length > 1 ? document.querySelector(href) : null;
-        return section ? { link, section } : null;
+        return section ? { link, section, top: 0 } : null;
       })
       .filter(Boolean);
 
+    let cachedMaxScroll = Math.max(1, (document.documentElement.scrollHeight || 0) - window.innerHeight);
+    let cachedViewportHeight = window.innerHeight || 768;
+
+    function measureLayoutCache() {
+      cachedViewportHeight = window.innerHeight || 768;
+      cachedMaxScroll = Math.max(1, (document.documentElement.scrollHeight || 0) - cachedViewportHeight);
+      trackedSections.forEach((entry) => {
+        entry.top = entry.section.offsetTop;
+      });
+    }
+
     let scrollRafPending = false;
+    let resizeDebounceTimer = null;
     function updateScrollChrome() {
       scrollRafPending = false;
       const scrollY = window.scrollY || window.pageYOffset || 0;
-      const docHeight = Math.max(1, (document.documentElement.scrollHeight || 0) - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, scrollY / docHeight));
+      const ratio = Math.min(1, Math.max(0, scrollY / cachedMaxScroll));
 
       if (progressBar) {
         progressBar.style.setProperty('--scroll-progress', ratio.toFixed(4));
@@ -2329,13 +2489,13 @@
       }
 
       if (trackedSections.length) {
-        const pivotY = scrollY + Math.min(260, window.innerHeight * 0.35);
+        const pivotY = scrollY + Math.min(260, cachedViewportHeight * 0.35);
         let activeEntry = null;
-        trackedSections.forEach((entry) => {
-          if (entry.section.offsetTop <= pivotY) {
-            activeEntry = entry;
+        for (let i = 0; i < trackedSections.length; i++) {
+          if (trackedSections[i].top <= pivotY) {
+            activeEntry = trackedSections[i];
           }
-        });
+        }
         trackedSections.forEach((entry) => {
           entry.link.classList.toggle('is-section-active', entry === activeEntry);
         });
@@ -2349,22 +2509,36 @@
       }
     }
 
+    function scheduleMeasureAndUpdate() {
+      if (resizeDebounceTimer) clearTimeout(resizeDebounceTimer);
+      resizeDebounceTimer = setTimeout(() => {
+        measureLayoutCache();
+        updateScrollChrome();
+      }, 120);
+    }
+
+    measureLayoutCache();
     window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
-    window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
+    window.addEventListener('resize', scheduleMeasureAndUpdate, { passive: true });
+    window.addEventListener('hg:layoutchange', scheduleMeasureAndUpdate);
+    window.addEventListener('load', () => {
+      measureLayoutCache();
+      updateScrollChrome();
+    }, { once: true });
     updateScrollChrome();
 
-    // 2. Progressive Scroll-Reveal with Tilted-Settle Cadence
+    // 2. Progressive Scroll-Reveal with Tilted-Settle Cadence (IntersectionObserver primary, zero scroll reflow)
     const revealGroups = [
       { selector: '.section-header', stepMs: 0 },
-      { selector: '.stat-card', stepMs: 70 },
-      { selector: '.bento-card', stepMs: 85, wrap: 3 },
-      { selector: '.step-card', stepMs: 100 },
-      { selector: '.portal-card', stepMs: 90 },
-      { selector: '.win-edition-row', stepMs: 75 },
-      { selector: '.topic-card', stepMs: 80, wrap: 3 },
+      { selector: '.stat-card', stepMs: 55 },
+      { selector: '.bento-card', stepMs: 70, wrap: 3 },
+      { selector: '.step-card', stepMs: 85 },
+      { selector: '.portal-card', stepMs: 75 },
+      { selector: '.win-edition-row', stepMs: 60 },
+      { selector: '.topic-card', stepMs: 65, wrap: 3 },
       { selector: '.download-hub-card', stepMs: 0 },
-      { selector: '.faq-item', stepMs: 55 },
-      { selector: '.footer-top > div', stepMs: 70 }
+      { selector: '.faq-item', stepMs: 45 },
+      { selector: '.footer-top > div', stepMs: 55 }
     ];
 
     const pendingTargets = [];
@@ -2379,7 +2553,7 @@
         const nodes = document.querySelectorAll(selector);
         nodes.forEach((el, idx) => {
           const rect = el.getBoundingClientRect();
-          const alreadyVisible = rect.top < window.innerHeight * 0.96;
+          const alreadyVisible = rect.top < cachedViewportHeight * 0.96;
           if (alreadyVisible) {
             el.classList.add('aura-reveal-in');
             return;
@@ -2395,18 +2569,22 @@
         const observer = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
-              if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+              if (entry.isIntersecting || entry.boundingClientRect.top < cachedViewportHeight + 40) {
                 revealElement(entry.target);
                 observer.unobserve(entry.target);
+                const idx = pendingTargets.indexOf(entry.target);
+                if (idx !== -1) pendingTargets.splice(idx, 1);
               }
             });
           },
-          { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+          { threshold: 0.04, rootMargin: '80px 0px -10px 0px' }
         );
         pendingTargets.forEach((el) => observer.observe(el));
 
-        // Safety flush on scroll/hash jumps so nothing stays pending
+        // Throttled safety flush only on hash jumps or end of scroll while items remain pending
+        let flushTimer = null;
         function flushVisiblePending() {
+          if (!pendingTargets.length) return;
           for (let i = pendingTargets.length - 1; i >= 0; i--) {
             const target = pendingTargets[i];
             if (!target || target.classList.contains('aura-reveal-in')) {
@@ -2414,46 +2592,81 @@
               continue;
             }
             const rect = target.getBoundingClientRect();
-            if (rect.top < window.innerHeight + 60) {
+            if (rect.top < cachedViewportHeight + 90) {
               revealElement(target);
               observer.unobserve(target);
               pendingTargets.splice(i, 1);
             }
           }
         }
-        window.addEventListener('scroll', flushVisiblePending, { passive: true });
-        window.addEventListener('hashchange', () => setTimeout(flushVisiblePending, 60));
+        window.addEventListener('scroll', () => {
+          if (!pendingTargets.length || flushTimer) return;
+          flushTimer = setTimeout(() => {
+            flushTimer = null;
+            window.requestAnimationFrame(flushVisiblePending);
+          }, 120);
+        }, { passive: true });
+        window.addEventListener('hashchange', () => setTimeout(flushVisiblePending, 80));
       }
     }
 
-    // 3. Desktop Interactive 3D Phone Tilt & Bento Cursor Spotlight
+    // 3. Desktop Interactive 3D Phone Tilt & Bento Cursor Spotlight (rAF-throttled)
     const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (!reducedMotion && canHover) {
       const mockupWrapper = document.querySelector('.mockup-wrapper');
       const phoneFrame = document.querySelector('.phone-frame');
       if (mockupWrapper && phoneFrame) {
-        phoneFrame.classList.add('is-ambient');
-        mockupWrapper.addEventListener('pointermove', (e) => {
-          const rect = mockupWrapper.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          const relX = ((e.clientX - rect.left) / rect.width) - 0.5;
-          const relY = ((e.clientY - rect.top) / rect.height) - 0.5;
-          const rotateY = (relX * 11).toFixed(2);
-          const rotateX = (2.5 - relY * 9).toFixed(2);
-          phoneFrame.style.setProperty('--phone-rx', `${rotateX}deg`);
-          phoneFrame.style.setProperty('--phone-ry', `${rotateY}deg`);
+        let wrapRect = null;
+        let phoneRaf = null;
+        let lastRelX = 0;
+        let lastRelY = 0;
+        mockupWrapper.addEventListener('pointerenter', () => {
+          wrapRect = mockupWrapper.getBoundingClientRect();
         });
+        mockupWrapper.addEventListener('pointermove', (e) => {
+          if (!wrapRect) wrapRect = mockupWrapper.getBoundingClientRect();
+          if (!wrapRect.width || !wrapRect.height) return;
+          lastRelX = ((e.clientX - wrapRect.left) / wrapRect.width) - 0.5;
+          lastRelY = ((e.clientY - wrapRect.top) / wrapRect.height) - 0.5;
+          if (!phoneRaf) {
+            phoneRaf = window.requestAnimationFrame(() => {
+              phoneRaf = null;
+              const rotateY = (lastRelX * 10).toFixed(2);
+              const rotateX = (2.5 - lastRelY * 8).toFixed(2);
+              phoneFrame.style.setProperty('--phone-rx', `${rotateX}deg`);
+              phoneFrame.style.setProperty('--phone-ry', `${rotateY}deg`);
+            });
+          }
+        }, { passive: true });
         mockupWrapper.addEventListener('pointerleave', () => {
+          wrapRect = null;
           phoneFrame.style.setProperty('--phone-rx', '3deg');
           phoneFrame.style.setProperty('--phone-ry', '0deg');
         });
       }
 
       document.querySelectorAll('.bento-card').forEach((card) => {
+        let cardRect = null;
+        let cardRaf = null;
+        let spotX = 0;
+        let spotY = 0;
+        card.addEventListener('pointerenter', () => {
+          cardRect = card.getBoundingClientRect();
+        });
         card.addEventListener('pointermove', (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--spot-x', `${(e.clientX - rect.left).toFixed(1)}px`);
-          card.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(1)}px`);
+          if (!cardRect) cardRect = card.getBoundingClientRect();
+          spotX = e.clientX - cardRect.left;
+          spotY = e.clientY - cardRect.top;
+          if (!cardRaf) {
+            cardRaf = window.requestAnimationFrame(() => {
+              cardRaf = null;
+              card.style.setProperty('--spot-x', `${spotX.toFixed(1)}px`);
+              card.style.setProperty('--spot-y', `${spotY.toFixed(1)}px`);
+            });
+          }
+        }, { passive: true });
+        card.addEventListener('pointerleave', () => {
+          cardRect = null;
         });
       });
     }
