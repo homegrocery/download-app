@@ -1791,7 +1791,7 @@
       bugForm.onsubmit = submitBugReportForm;
     }
 
-    // Deep-linked #report-bug opens immediately; normal visits show Bug Report window once per page visit after 3s
+    // Deep-linked #report-bug or normal page open/refresh immediately opens Bug Report window once per page visit (~40ms)
     if (!isSearchCrawler) {
       try {
         if (window.location.hash === '#report-bug') {
@@ -1803,7 +1803,7 @@
             if (!dlOpen && !bugAlreadyOpen) {
               openBugModal('intro');
             }
-          }, 250);
+          }, 40);
         } else if (!hasShownAutoBugPopup()) {
           setTimeout(() => {
             if (hasShownAutoBugPopup()) return;
@@ -1815,7 +1815,7 @@
               markAutoBugPopupShown();
               openBugModal('intro');
             }
-          }, 3000);
+          }, 40);
         }
       } catch (e) {}
     }
@@ -2316,16 +2316,23 @@
       document.body.style.overflow = '';
       return;
     }
-    if (bugCloseTimer) {
-      clearTimeout(bugCloseTimer);
-      bugCloseTimer = null;
-    }
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion || modal.style.display === 'none') {
+      if (bugCloseTimer) {
+        clearTimeout(bugCloseTimer);
+        bugCloseTimer = null;
+      }
       modal.classList.remove('is-open', 'is-closing');
       modal.style.display = 'none';
       document.body.style.overflow = '';
       return;
+    }
+    if (modal.classList.contains('is-closing') && bugCloseTimer) {
+      return;
+    }
+    if (bugCloseTimer) {
+      clearTimeout(bugCloseTimer);
+      bugCloseTimer = null;
     }
     modal.classList.remove('is-open');
     modal.classList.add('is-closing');
@@ -2334,7 +2341,7 @@
       modal.classList.remove('is-closing');
       document.body.style.overflow = '';
       bugCloseTimer = null;
-    }, 220);
+    }, 200);
   }
 
   async function submitBugReportForm(e) {
