@@ -36,19 +36,23 @@
       navFeatures: 'वैशिष्ट्ये',
       navWorkflow: 'कसे कार्य करते',
       navDownload: 'डाऊनलोड',
+      navAndroid: 'Android APK',
+      navSoftware: 'Windows (.exe)',
       navFaq: 'प्रश्नोत्तरे',
       navPrivacy: 'गोपनीयता धोरण',
-      navCta: 'APK मिळवा',
+      navCta: 'Get APK',
+      navCtaSoftware: 'Get Software',
       mobNavHome: '🏠 मुख्य',
-      mobNavFeat: '⚡ वैशिष्ट्ये',
-      mobNavDl: '📲 डाऊनलोड APK',
+      mobNavApk: '📲 Get APK',
+      mobNavSoft: '💻 Get Software',
 
       // Hero
       heroPill: '१००% मोफत • सुरक्षित • कोणतीही जाहिरात नाही',
       heroTitle1: 'कुटुंबाचे किराणा आणि बजेट व्यवस्थापन, ',
       heroTitleGrad: 'आता अधिक सुलभ व स्मार्ट.',
       heroSubtitle: 'घरगुती किराणा यादी (Home Grocery) — संपूर्णपणे ऑफलाइन चालणारे, सुरक्षित आणि सुलभ ॲप. एका क्लिकवर देवनागरी A4 PDF पावती, थेट बजेट नियंत्रण आणि १००% गोपनीयता.',
-      heroDownloadBtn: 'थेट APK डाऊनलोड करा (v1.0.3)',
+      heroDownloadBtn: 'Get APK (Android)',
+      heroSoftwareBtn: 'Get Software (Windows)',
       heroLearnBtn: 'वैशिष्ट्ये पहा',
       heroMeta1: 'Android 5.1+ सुसंगत',
       heroMeta2: '7.47 MB लाईटवेट',
@@ -108,8 +112,16 @@
       step3Title: 'खरेदी करा व PDF पावती मिळवा',
       step3Desc: 'बाजारात जाऊन यादीतील वस्तू टिक करा आणि खरेदी झाल्यावर सुंदर A4 PDF पावती एक्सपोर्ट करा.',
 
-      // Download Section
+      // Download Section & Portal Cards
       dlBadge: 'अधिकृत प्रकाशन',
+      portalSectionTitle: 'तुमचे उपकरण निवडा — Android किंवा Windows PC',
+      portalSectionDesc: 'कोणतीही तृतीय-पक्ष लिंक नाही. आपल्या डिव्हाइससाठी समर्पित आणि सुरक्षित डाऊनलोड पेज उघडा.',
+      portalAndroidTitle: 'Android फोन (.apk)',
+      portalAndroidDesc: 'Android 5.1+ स्मार्टफोनसाठी 7.47 MB चे हलके, १००% ऑफलाइन किराणा यादी व देवनागरी A4 PDF ॲप. RSA-4096 सहीसह व SHA-256 पडताळणीसह.',
+      portalAndroidBtn: 'Get APK →',
+      portalWindowsTitle: 'Windows PC (.exe)',
+      portalWindowsDesc: 'Windows 7 SP1, 8, 10, 11 आणि 12 (64-bit, 32-bit, ARM64) साठी स्वतंत्र .exe इन्स्टॉलर्स. AES-256-GCM / DPAPI एन्क्रिप्शन आणि SHA-256 पडताळणीसह.',
+      portalWindowsBtn: 'Get Software →',
       platformAndroidTab: 'Android फोन (.apk)',
       platformWindowsTab: 'Windows PC (.exe) • Win 7–12',
       dlTitle: 'आताच Android साठी डाऊनलोड करा',
@@ -120,6 +132,24 @@
       shaCopyBtn: 'हॅश कॉपी करा',
       qrCaption: 'कॅमेऱ्याने स्कॅन करून थेट मोबाईलवर डाऊनलोड करा',
       qrDirectUrlLabel: 'थेट URL:',
+
+      // Dedicated /software/ Page
+      softHeroPill: 'WINDOWS DESKTOP • WIN 7 SP1 ते WIN 12 • AES-256 & SHA-256',
+      softHeroTitle1: 'Home Grocery ',
+      softHeroTitleGrad: 'Windows PC सॉफ्टवेअर (.exe)',
+      softHeroSub: 'तुमच्या Windows आवृत्ती आणि CPU नुसार खालील यादीतून अचूक .exe इन्स्टॉलर निवडा. प्रत्येक बिल्ड AES-256-GCM / Windows DPAPI एन्क्रिप्टेड व्हॉल्ट आणि SHA-256 पडताळणीसह सुरक्षित आहे.',
+      softListTitle: 'सर्व Windows आवृत्त्या व थेट डाऊनलोड (AES-256 & SHA-256 सुरक्षित)',
+      softDetectedPrefix: 'तुमच्या संगणकासाठी शिफारस केलेली आवृत्ती:',
+      softRecBadge: 'तुमच्या PC साठी सर्वोत्तम',
+      softEncAesBadge: '🔒 AES-256-GCM / DPAPI एन्क्रिप्टेड',
+      softEncShaBadge: '🛡️ SHA-256 क्रिप्टोग्राफिक पडताळणी',
+      softDlBtnLabel: 'डाऊनलोड करा (.exe)',
+
+      // Dedicated /android/ Page
+      andHeroPill: 'ANDROID PRODUCTION • v1.0.3 (BUILD 7) • SHA-256 & RSA-4096',
+      andHeroTitle1: 'Home Grocery ',
+      andHeroTitleGrad: 'Android APK डाऊनलोड',
+      andHeroSub: 'Android 5.1 ते Android 15+ साठी फक्त 7.47 MB चे १००% ऑफलाइन, मोफत आणि जाहिरातमुक्त किराणा यादी व मासिक बजेट ॲप.',
 
       // FAQ
       faqBadge: 'नेहमी विचारले जाणारे प्रश्न',
@@ -204,7 +234,29 @@
       bugTrackHeading: 'तक्रार स्थिती तपासा',
       bugBtnSearch: 'तपासा',
       bugDirectEmailLabel: 'Contact Us:',
-      bugDirectContactLinkText: 'Contact Us Form उघडा ↗'
+      bugDirectContactLinkText: 'Contact Us Form उघडा ↗',
+      navHome: 'मुख्य पृष्ठ',
+      navKiranaGuide: 'किराणा गाइड',
+      androidHeroPill: 'अधिकृत Android रिलीज • v1.0.3 (Build 7)',
+      androidHeroTitle1: 'Android फोनसाठी सुरक्षित',
+      androidHeroTitleGrad: 'ऑफलाइन APK डाऊनलोड करा',
+      androidHeroDesc: 'Android 5.1 ते Android 15+ सर्व स्मार्टफोनवर चालणारे 7.47 MB चे हलके, १००% मोफत आणि जाहिरातमुक्त किराणा यादी व बजेट ॲप. क्रिप्टोग्राफिक AES-256-GCM व SHA-256 पडताळणीसह.',
+      androidSpecTitle: 'तांत्रिक तपशील (Specifications)',
+      androidInstallTitle: 'Android वर APK कसे इन्स्टॉल करावे? (३ सोप्या पायऱ्या)',
+      androidSecurityTitle: 'AES-256-GCM व RSA-4096 सुरक्षितता',
+      androidCrossTitle: 'Windows लॅपटॉप / PC आवृत्ती हवी का?',
+      swHeroPill: 'Windows डेस्कटॉप आवृत्ती • Win 7 SP1 ते Win 12',
+      swHeroTitle1: 'सर्व Windows आवृत्त्यांसाठी सुरक्षित',
+      swHeroTitleGrad: '.exe सॉफ्टवेअर डाऊनलोड करा',
+      swHeroDesc: 'Android ॲपसारखाच प्रीमियम अनुभव आता तुमच्या संगणकावर — सर्व ५ Windows प्रणाली (Win 10/11/12 व Win 7/8) साठी वेगळे स्वतंत्र .exe इन्स्टॉलर्स. AES-256-GCM + Windows DPAPI एन्क्रिप्शन आणि SHA-256 पडताळणीसह.',
+      swDetectedPrefix: 'तुमच्या संगणकासाठी सुचवलेली आवृत्ती:',
+      swDetectedQuickBtn: 'थेट सुचवलेले .exe डाऊनलोड करा',
+      swListBadge: 'सर्व ५ WINDOWS प्रणाली',
+      swListTitle: 'तुमची Windows प्रणाली निवडा व डाऊनलोड करा',
+      swListDesc: 'प्रत्येक Windows आवृत्तीसाठी तिचे नाव आणि समोरच थेट डाऊनलोड बटण दिले आहे — सर्व फायली AES-256-GCM / DPAPI एन्क्रिप्टेड व SHA-256 सत्यापित आहेत.',
+      swRecBadge: 'तुमच्या PC साठी योग्य (Auto-Detected)',
+      swDlBtnCta: '⬇️ Download .exe',
+      swCopyShaLabel: '📋 SHA-256 कॉपी करा'
     },
 
     en: {
@@ -214,19 +266,23 @@
       navFeatures: 'Features',
       navWorkflow: 'How It Works',
       navDownload: 'Download',
+      navAndroid: 'Android APK',
+      navSoftware: 'Windows (.exe)',
       navFaq: 'FAQ',
       navPrivacy: 'Privacy Policy',
       navCta: 'Get APK',
+      navCtaSoftware: 'Get Software',
       mobNavHome: '🏠 Home',
-      mobNavFeat: '⚡ Features',
-      mobNavDl: '📲 Download APK',
+      mobNavApk: '📲 Get APK',
+      mobNavSoft: '💻 Get Software',
 
       // Hero
       heroPill: '100% Free • Private • Zero Ads',
       heroTitle1: 'Household Grocery & Budget Management, ',
       heroTitleGrad: 'Reimagined with Simplicity.',
-      heroSubtitle: 'Home Grocery — The 100% offline, privacy-first mobile app for family grocery planning. Generate crisp Devanagari A4 PDF invoices, track monthly spending limits, and own your data.',
-      heroDownloadBtn: 'Download Official APK (v1.0.3)',
+      heroSubtitle: 'Home Grocery — The 100% offline, privacy-first mobile & PC app for family grocery planning. Generate crisp Devanagari A4 PDF invoices, track monthly spending limits, and own your data.',
+      heroDownloadBtn: 'Get APK (Android)',
+      heroSoftwareBtn: 'Get Software (Windows)',
       heroLearnBtn: 'Explore Features',
       heroMeta1: 'Android 5.1+ Compatible',
       heroMeta2: '7.47 MB Lightweight',
@@ -286,8 +342,16 @@
       step3Title: 'Shop & Export PDF Receipt',
       step3Desc: 'Check off items while shopping and generate an elegant A4 PDF receipt for your records.',
 
-      // Download Section
+      // Download Section & Portal Cards
       dlBadge: 'Official Distribution',
+      portalSectionTitle: 'Choose Your Platform — Android or Windows PC',
+      portalSectionDesc: 'Zero third-party stores. Open the dedicated verified portal for your Android phone or Windows PC.',
+      portalAndroidTitle: 'Android Phone (.apk)',
+      portalAndroidDesc: '7.47 MB lightweight, 100% offline grocery list & Devanagari A4 PDF app for Android 5.1+. Production signed (RSA-4096) with live SHA-256 verification.',
+      portalAndroidBtn: 'Get APK →',
+      portalWindowsTitle: 'Windows PC (.exe)',
+      portalWindowsDesc: 'Dedicated lightweight .exe installers for Windows 7 SP1, 8, 10, 11 & 12 (x64, 32-bit, ARM64). Protected with AES-256-GCM / DPAPI encryption & SHA-256 verification.',
+      portalWindowsBtn: 'Get Software →',
       platformAndroidTab: 'Android Phone (.apk)',
       platformWindowsTab: 'Windows PC (.exe) • Win 7–12',
       dlTitle: 'Download Home Grocery for Android',
@@ -298,6 +362,24 @@
       shaCopyBtn: 'Copy Hash',
       qrCaption: 'Scan with your mobile camera to download directly',
       qrDirectUrlLabel: 'Direct URL:',
+
+      // Dedicated /software/ Page
+      softHeroPill: 'WINDOWS DESKTOP • WIN 7 SP1 TO WIN 12 • AES-256 & SHA-256',
+      softHeroTitle1: 'Home Grocery ',
+      softHeroTitleGrad: 'Windows PC Software (.exe)',
+      softHeroSub: 'Pick the exact verified .exe installer for your Windows version and CPU below. Every build includes AES-256-GCM / Windows DPAPI encrypted local vault & live SHA-256 checksum verification.',
+      softListTitle: 'All Windows Editions & Direct Verified Downloads (AES-256 & SHA-256)',
+      softDetectedPrefix: 'Recommended build detected for your PC:',
+      softRecBadge: 'Recommended for Your PC',
+      softEncAesBadge: '🔒 AES-256-GCM / DPAPI Encrypted',
+      softEncShaBadge: '🛡️ SHA-256 Verified Checksum',
+      softDlBtnLabel: 'Download (.exe)',
+
+      // Dedicated /android/ Page
+      andHeroPill: 'ANDROID PRODUCTION • v1.0.3 (BUILD 7) • SHA-256 & RSA-4096',
+      andHeroTitle1: 'Home Grocery ',
+      andHeroTitleGrad: 'Android APK Download',
+      andHeroSub: '100% offline, free, and ad-free household kirana list & monthly budget app (7.47 MB) for Android 5.1 through Android 15+.',
 
       // FAQ
       faqBadge: 'Frequently Asked Questions',
@@ -382,7 +464,29 @@
       bugTrackHeading: 'Track Complaint / Bug Status',
       bugBtnSearch: 'Check',
       bugDirectEmailLabel: 'Contact Us:',
-      bugDirectContactLinkText: 'Open Contact Us ↗'
+      bugDirectContactLinkText: 'Open Contact Us ↗',
+      navHome: 'Home',
+      navKiranaGuide: 'Kirana Guide',
+      androidHeroPill: 'Official Android Release • v1.0.3 (Build 7)',
+      androidHeroTitle1: 'Download Official Secure',
+      androidHeroTitleGrad: 'Offline Android APK',
+      androidHeroDesc: 'Lightweight 7.47 MB offline-first kirana list and monthly family budget app for Android 5.1 through Android 15+. Protected with AES-256-GCM encryption, RSA-4096 signing, and SHA-256 verification.',
+      androidSpecTitle: 'Technical Specifications',
+      androidInstallTitle: 'How to Install APK on Android (3 Easy Steps)',
+      androidSecurityTitle: 'AES-256-GCM & RSA-4096 Security',
+      androidCrossTitle: 'Need Home Grocery on Windows PC / Laptop?',
+      swHeroPill: 'Windows Desktop Software • Win 7 SP1 to Win 12',
+      swHeroTitle1: 'Download Verified .exe Software for',
+      swHeroTitleGrad: 'All Windows Editions',
+      swHeroDesc: 'Full Android UI/UX parity on your PC — dedicated standalone .exe installers for Windows 10/11/12 & Windows 7/8 (64-bit, 32-bit, ARM64). Protected by AES-256-GCM + Windows DPAPI encryption & SHA-256 verification.',
+      swDetectedPrefix: 'Recommended build for your PC:',
+      swDetectedQuickBtn: 'Download Recommended .exe',
+      swListBadge: 'ALL 5 WINDOWS EDITIONS',
+      swListTitle: 'Choose Your Windows Edition & Download',
+      swListDesc: 'Every supported Windows version is listed below with its Download button right beside it — all installers are AES-256-GCM / DPAPI encrypted and SHA-256 verified.',
+      swRecBadge: 'Recommended for Your PC',
+      swDlBtnCta: '⬇️ Download .exe',
+      swCopyShaLabel: '📋 Copy SHA-256'
     }
   };
 
@@ -704,8 +808,8 @@
       label: 'Win 10/11/12 (64-bit)',
       osSupport: 'Windows 10 / 11 / 12 (64-bit x64)',
       filename: 'HomeGrocery-Setup-v1.0.3-x64.exe',
-      sizeBytes: 84375266,
-      expectedSha256: '7904E33A1FE25DAD63622FCA9C1CE20AF4A6F26123AABD74878C05975671E0AD',
+      sizeBytes: 84374977,
+      expectedSha256: '0A865019771454B2D563A0D76A5A0A390A6D2FA9C692B5B9327A1834DDCAE8E0',
       binaryAvailable: true
     },
     'win10-ia32': {
@@ -713,8 +817,8 @@
       label: 'Win 10/11 (32-bit x86)',
       osSupport: 'Windows 10 / 11 (32-bit x86 / Low RAM)',
       filename: 'HomeGrocery-Setup-v1.0.3-ia32.exe',
-      sizeBytes: 78747474,
-      expectedSha256: '92412B693DE7EC169AACF477ECABA5F302852215DBEF479F8368B67C6E16220E',
+      sizeBytes: 78747299,
+      expectedSha256: '97A73B43E2F91C4A1C8583982B543AABDB76413AF4DB9BC0022DFB6CE0A5D271',
       binaryAvailable: true
     },
     'win10-arm64': {
@@ -722,8 +826,8 @@
       label: 'Win 11/12 (ARM64)',
       osSupport: 'Windows 11 / 12 (ARM64 Snapdragon)',
       filename: 'HomeGrocery-Setup-v1.0.3-arm64.exe',
-      sizeBytes: 90602392,
-      expectedSha256: 'BBC137A8D409D9F7EB6B395937E7768571B18C948D3CA9D4359B6D535D4B2449',
+      sizeBytes: 90602173,
+      expectedSha256: '3B5B58591EFFD3281D7674F9536F7767930E3A7DF4D9419D101340737E615056',
       binaryAvailable: true
     },
     'win7-x64': {
@@ -731,8 +835,8 @@
       label: 'Windows 7 / 8 (64-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (64-bit Legacy LTS)',
       filename: 'HomeGrocery-Win7-Setup-v1.0.3-x64.exe',
-      sizeBytes: 71452834,
-      expectedSha256: 'BF156BF647AF7BC837699486BEDFD14C29C825DBC0D3275342A8CBC9040DF486',
+      sizeBytes: 71452562,
+      expectedSha256: '17D7483E3701EAEE144B78B5114D829BD2134CE9248652F40D4EA716EE5A98DA',
       binaryAvailable: true
     },
     'win7-ia32': {
@@ -740,8 +844,8 @@
       label: 'Windows 7 / 8 (32-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (32-bit Legacy LTS)',
       filename: 'HomeGrocery-Win7-Setup-v1.0.3-ia32.exe',
-      sizeBytes: 67581072,
-      expectedSha256: 'F42EAB17DA338839D2D081311ACC2264AFD9521D3931F879A7C603B4B1683385',
+      sizeBytes: 67580806,
+      expectedSha256: 'E14EA5460C0B78D95CE8312CDFE09BFA86F192D93312869E4DE134337691D0A3',
       binaryAvailable: true
     }
   };
@@ -761,8 +865,9 @@
     return 'win10-x64';
   }
 
+  const pageMode = (document.body && document.body.dataset && document.body.dataset.hgPage) || 'home';
   let currentWindowsVariant = detectClientWindowsVariant();
-  let currentPlatform = 'ANDROID';
+  let currentPlatform = pageMode === 'software' ? 'WINDOWS' : 'ANDROID';
   try {
     const params = new URLSearchParams(window.location.search);
     const urlOs = params.get('os');
@@ -813,18 +918,44 @@
 
   function renderWindowsVariantUi() {
     const bar = document.getElementById('windowsArchBar');
-    if (!bar) return;
-    bar.style.display = currentPlatform === 'WINDOWS' ? 'flex' : 'none';
+    if (bar) {
+      bar.style.display = currentPlatform === 'WINDOWS' ? 'flex' : 'none';
+      bar.querySelectorAll('[data-win-variant]').forEach((btn) => {
+        const id = btn.getAttribute('data-win-variant');
+        btn.classList.toggle('active', id === currentWindowsVariant);
+      });
+    }
+    const detected = detectClientWindowsVariant();
+    const detectedMeta = WINDOWS_VARIANTS_CATALOG[detected];
+    const activeMeta = WINDOWS_VARIANTS_CATALOG[currentWindowsVariant];
     const badge = document.getElementById('winDetectedBadge');
     if (badge) {
-      const detected = detectClientWindowsVariant();
-      const detectedMeta = WINDOWS_VARIANTS_CATALOG[detected];
-      const activeMeta = WINDOWS_VARIANTS_CATALOG[currentWindowsVariant];
       badge.textContent = (activeMeta && activeMeta.label) || (detectedMeta && detectedMeta.label) || 'Auto: 64-bit';
     }
-    bar.querySelectorAll('[data-win-variant]').forEach((btn) => {
-      const id = btn.getAttribute('data-win-variant');
-      btn.classList.toggle('active', id === currentWindowsVariant);
+    const detectedStripName = document.getElementById('winDetectedSysName');
+    if (detectedStripName && detectedMeta) {
+      detectedStripName.textContent = `${detectedMeta.osSupport} — ${detectedMeta.filename}`;
+    }
+    const detectedQuickBtn = document.getElementById('winDetectedQuickBtn');
+    if (detectedQuickBtn) {
+      detectedQuickBtn.setAttribute('data-win-download', detected);
+    }
+
+    document.querySelectorAll('.win-edition-row[data-win-variant]').forEach((row) => {
+      const vid = row.getAttribute('data-win-variant');
+      if (!vid || !WINDOWS_VARIANTS_CATALOG[vid]) return;
+      const meta = WINDOWS_VARIANTS_CATALOG[vid];
+      row.classList.toggle('is-recommended', vid === detected);
+      const fnameEl = row.querySelector('[data-win-filename]');
+      if (fnameEl) fnameEl.textContent = meta.filename;
+      const sizeEl = row.querySelector('[data-win-size]');
+      if (sizeEl && meta.sizeBytes > 0) {
+        sizeEl.textContent = `${(meta.sizeBytes / (1024 * 1024)).toFixed(1)} MB`;
+      }
+      const shaEl = row.querySelector('[data-win-sha]');
+      if (shaEl && meta.expectedSha256) {
+        shaEl.textContent = meta.expectedSha256;
+      }
     });
   }
 
@@ -1026,7 +1157,7 @@
         : (lockState.reasonEn || lockState.reasonMr);
     }
 
-    document.querySelectorAll('.download-trigger').forEach((el) => {
+    document.querySelectorAll('.download-trigger, [data-win-download]').forEach((el) => {
       if (isLocked) {
         el.classList.add('download-locked-btn');
         el.setAttribute('aria-disabled', 'true');
@@ -1153,7 +1284,7 @@
         OFFICIAL_RELEASE.buildNumber = Number(rel.buildNumber) || OFFICIAL_RELEASE.buildNumber;
         OFFICIAL_RELEASE.versionCode = Number(rel.versionCode);
         OFFICIAL_RELEASE.apkFilename = filename;
-        OFFICIAL_RELEASE.downloadUrl = `./${filename}`;
+        OFFICIAL_RELEASE.downloadUrl = `/${filename}`;
         OFFICIAL_RELEASE.sizeBytes = sizeBytes;
         if (/^[A-F0-9]{64}$/.test(cleanSha)) {
           OFFICIAL_RELEASE.expectedSha256 = cleanSha;
@@ -1414,6 +1545,39 @@
 
     // 7. Verified Downloader Modal & Triggers (Delegated + Direct)
     document.addEventListener('click', (e) => {
+      const copyShaBtn = e.target.closest('[data-copy-sha]');
+      if (copyShaBtn) {
+        e.preventDefault();
+        const vid = copyShaBtn.getAttribute('data-copy-sha');
+        const row = copyShaBtn.closest('.win-edition-row');
+        const shaNode = row ? row.querySelector('[data-win-sha]') : null;
+        const hash = (shaNode && shaNode.textContent.trim()) || (WINDOWS_VARIANTS_CATALOG[vid] && WINDOWS_VARIANTS_CATALOG[vid].expectedSha256) || '';
+        if (hash && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(hash).then(() => {
+            showToast(currentLang === 'mr' ? 'SHA-256 हॅश क्लिपबोर्डवर कॉपी केला!' : 'SHA-256 Checksum copied to clipboard!');
+          }).catch(() => {
+            showToast('SHA-256: ' + hash.slice(0, 16) + '...');
+          });
+        } else if (hash) {
+          showToast('SHA-256: ' + hash.slice(0, 16) + '...');
+        }
+        return;
+      }
+
+      const winDlBtn = e.target.closest('[data-win-download]');
+      if (winDlBtn) {
+        e.preventDefault();
+        const variantId = winDlBtn.getAttribute('data-win-download');
+        if (variantId && WINDOWS_VARIANTS_CATALOG[variantId]) {
+          currentWindowsVariant = variantId;
+          currentPlatform = 'WINDOWS';
+          renderWindowsVariantUi();
+          applyDynamicReleaseUi();
+        }
+        openDownloadModal();
+        return;
+      }
+
       const trigger = e.target.closest('.download-trigger');
       if (trigger) {
         e.preventDefault();
@@ -1445,6 +1609,12 @@
         return;
       }
 
+      if (e.target.closest('#bugModalCloseBtn')) {
+        e.preventDefault();
+        closeBugModal();
+        return;
+      }
+
       const bugModal = document.getElementById('bugReportModal');
       if (bugModal && e.target === bugModal) {
         e.preventDefault();
@@ -1471,19 +1641,18 @@
       bugForm.onsubmit = submitBugReportForm;
     }
 
-    // Automatically surface the video-matched Complaint & Bug Report popup on website open (skip for crawlers)
-    if (!isSearchCrawler) {
+    // Open Bug Report modal automatically ONLY when deep-linked to #report-bug
+    if (!isSearchCrawler && window.location.hash === '#report-bug') {
       try {
-        const autoDelayMs = window.location.hash === '#report-bug' ? 250 : 600;
         setTimeout(() => {
           const dlModal = document.getElementById('downloadModal');
           const bugModal = document.getElementById('bugReportModal');
           const dlOpen = dlModal && dlModal.style.display && dlModal.style.display !== 'none';
           const bugAlreadyOpen = bugModal && bugModal.style.display && bugModal.style.display !== 'none';
-          if (!dlOpen && !bugAlreadyOpen && window.location.hash !== '#download') {
+          if (!dlOpen && !bugAlreadyOpen) {
             openBugModal('intro');
           }
-        }, autoDelayMs);
+        }, 250);
       } catch (e) {}
     }
 
@@ -1511,7 +1680,7 @@
     buildNumber: 7,
     versionCode: 35,
     apkFilename: 'HomeGrocery-v1.0.3-build7.apk',
-    downloadUrl: './HomeGrocery-v1.0.3-build7.apk',
+    downloadUrl: '/HomeGrocery-v1.0.3-build7.apk',
     sizeBytes: 7833600,
     expectedSha256: '871FC961734DFD3A2811C43CF55D1D489F08D63A230A99D60ED3515CD7FABAF2'
   };
@@ -1520,10 +1689,10 @@
     versionName: '1.0.3',
     buildNumber: 1,
     versionCode: 1001,
-    filename: 'HomeGrocery-Setup-v1.0.3.exe',
-    sizeBytes: 0,
-    expectedSha256: '',
-    binaryAvailable: false
+    filename: 'HomeGrocery-Setup-v1.0.3-x64.exe',
+    sizeBytes: 84374977,
+    expectedSha256: '0A865019771454B2D563A0D76A5A0A390A6D2FA9C692B5B9327A1834DDCAE8E0',
+    binaryAvailable: true
   };
 
   function reportDownloadError(errorCode, httpStatus, message, messageMr) {
@@ -1734,7 +1903,7 @@
       }
 
       const contentLengthHeader = response.headers.get('content-length');
-      const fallbackBytes = isWin ? OFFICIAL_WINDOWS_RELEASE.sizeBytes : OFFICIAL_RELEASE.sizeBytes;
+      const fallbackBytes = isWin ? getActiveReleaseObj().sizeBytes : OFFICIAL_RELEASE.sizeBytes;
       const totalBytes = contentLengthHeader ? parseInt(contentLengthHeader, 10) : fallbackBytes;
       const reader = response.body ? response.body.getReader() : null;
 
@@ -1799,13 +1968,13 @@
         computedVal.innerText = computedHash;
       }
 
-      let expectedHash = (isWin ? OFFICIAL_WINDOWS_RELEASE.expectedSha256 : OFFICIAL_RELEASE.expectedSha256).toUpperCase();
+      let expectedHash = (isWin ? getActiveReleaseObj().expectedSha256 : OFFICIAL_RELEASE.expectedSha256).toUpperCase();
       if (expectedHash && computedHash !== expectedHash) {
         // Re-check latest manifest once before failing in case server auto-healed checksum
         try {
           if (isWin) {
             await syncWindowsStatusAndRelease();
-            expectedHash = (OFFICIAL_WINDOWS_RELEASE.expectedSha256 || '').toUpperCase();
+            expectedHash = (getActiveReleaseObj().expectedSha256 || '').toUpperCase();
           } else {
             await syncPublicRelease();
             expectedHash = (OFFICIAL_RELEASE.expectedSha256 || '').toUpperCase();
@@ -1831,7 +2000,7 @@
         const blobMime = isWin
           ? 'application/vnd.microsoft.portable-executable'
           : 'application/vnd.android.package-archive';
-        const outFilename = isWin ? OFFICIAL_WINDOWS_RELEASE.filename : OFFICIAL_RELEASE.apkFilename;
+        const outFilename = isWin ? getActiveReleaseObj().filename : OFFICIAL_RELEASE.apkFilename;
         const blob = new Blob([combinedBuffer], { type: blobMime });
         const objectUrl = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -2190,6 +2359,9 @@
       { selector: '.stat-card', stepMs: 70 },
       { selector: '.bento-card', stepMs: 85, wrap: 3 },
       { selector: '.step-card', stepMs: 100 },
+      { selector: '.portal-card', stepMs: 90 },
+      { selector: '.win-edition-row', stepMs: 75 },
+      { selector: '.topic-card', stepMs: 80, wrap: 3 },
       { selector: '.download-hub-card', stepMs: 0 },
       { selector: '.faq-item', stepMs: 55 },
       { selector: '.footer-top > div', stepMs: 70 }

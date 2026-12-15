@@ -135,7 +135,7 @@
             "price": "0",
             "priceCurrency": "INR"
           },
-          "url": "https://homegrocery.online/android-apk/",
+          "url": "https://homegrocery.online/android/",
           "downloadUrl": "https://home-grocery-api.onrender.com/api/download/latest",
           "softwareVersion": "1.0.3 (Build 7)",
           "fileSize": "7.47MB",
@@ -157,10 +157,10 @@
             "price": "0",
             "priceCurrency": "INR"
           },
-          "url": "https://homegrocery.online/windows-software/",
+          "url": "https://homegrocery.online/software/",
           "downloadUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest",
           "softwareVersion": "1.0.3 (Build 1)",
-          "fileSize": "157MB",
+          "fileSize": "80.5MB",
           "author": {
             "@type": "Person",
             "name": "Santosh Koli"
@@ -257,7 +257,7 @@
     <!-- AuraMail Theme Stylesheet -->
     <link rel="stylesheet" href="./assets/auramail.css" />
   </head>
-  <body>
+  <body data-hg-page="home">
     <!-- Background Cosmic Aura Mesh (AuraMail Signature) -->
     <div class="aura-bg-container" aria-hidden="true">
       <div class="aura-glow-primary"></div>
@@ -337,7 +337,8 @@
         <nav class="nav-links" aria-label="Primary Navigation">
           <a href="#features" data-i18n="navFeatures">वैशिष्ट्ये</a>
           <a href="#workflow" data-i18n="navWorkflow">कसे कार्य करते</a>
-          <a href="#download" data-i18n="navDownload">डाऊनलोड</a>
+          <a href="./android/" data-i18n="navAndroid">Android APK</a>
+          <a href="./software/" data-i18n="navSoftware">Windows (.exe)</a>
           <a href="#faq" data-i18n="navFaq">प्रश्नोत्तरे</a>
           <a href="#report-bug" class="report-bug-trigger" data-i18n="navReportBug">तक्रार / बग</a>
           <a href="./privacy/" data-i18n="navPrivacy">गोपनीयता धोरण</a>
@@ -350,14 +351,12 @@
             <span class="lang-text">मराठी</span>
           </button>
 
-          <!-- Desktop CTA -->
-          <a href="#download" class="shimmer-btn download-trigger" style="padding: 9px 18px; font-size: 0.88rem;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span data-i18n="navCta">APK मिळवा</span>
+          <!-- Desktop CTAs: Redirect cleanly to /android/ and /software/ -->
+          <a href="./android/" class="shimmer-btn" style="padding: 9px 16px; font-size: 0.86rem;">
+            <span data-i18n="navCta">Get APK</span>
+          </a>
+          <a href="./software/" class="shimmer-btn shimmer-btn-software" style="padding: 9px 16px; font-size: 0.86rem;">
+            <span data-i18n="navCtaSoftware">Get Software</span>
           </a>
 
           <!-- Mobile Hamburger 3-Bar Button -->
@@ -373,12 +372,16 @@
       <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-label="Mobile Navigation">
         <a href="#features" data-i18n="navFeatures">वैशिष्ट्ये</a>
         <a href="#workflow" data-i18n="navWorkflow">कसे कार्य करते</a>
-        <a href="#download" class="download-trigger" data-i18n="navDownload">डाऊनलोड</a>
+        <a href="./android/" data-i18n="navAndroid">Android APK</a>
+        <a href="./software/" data-i18n="navSoftware">Windows (.exe)</a>
         <a href="#faq" data-i18n="navFaq">प्रश्नोत्तरे</a>
         <a href="#report-bug" class="report-bug-trigger" data-i18n="navReportBug">तक्रार / बग</a>
         <a href="./privacy/" data-i18n="navPrivacy">गोपनीयता धोरण</a>
-        <a href="#download" class="shimmer-btn download-trigger" style="margin-top: 12px; text-align: center;">
-          <span data-i18n="heroDownloadBtn">थेट APK डाऊनलोड करा (v1.0.3)</span>
+        <a href="./android/" class="shimmer-btn" style="margin-top: 8px; text-align: center;">
+          <span data-i18n="heroDownloadBtn">Get APK (Android)</span>
+        </a>
+        <a href="./software/" class="shimmer-btn shimmer-btn-software" style="text-align: center;">
+          <span data-i18n="heroSoftwareBtn">Get Software (Windows)</span>
         </a>
       </div>
     </header>
@@ -402,18 +405,26 @@
           </p>
 
           <div class="hero-cta-group">
-            <a href="#download" class="shimmer-btn download-trigger" id="heroDownloadBtn">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
+            <a href="./android/" class="shimmer-btn" id="heroDownloadBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
               </svg>
-              <span data-i18n="heroDownloadBtn">थेट APK डाऊनलोड करा (v1.0.3)</span>
+              <span data-i18n="heroDownloadBtn">Get APK (Android)</span>
+            </a>
+
+            <a href="./software/" class="shimmer-btn shimmer-btn-software" id="heroSoftwareBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              <span data-i18n="heroSoftwareBtn">Get Software (Windows)</span>
             </a>
 
             <a href="#features" class="btn-glass">
               <span data-i18n="heroLearnBtn">वैशिष्ट्ये पहा</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
@@ -664,9 +675,14 @@
                   अवघ्या 8 MB पेक्षा कमी आकारात उपलब्ध. जुन्या किंवा बजेट Android फोनवरही 60fps वर स्मूथ चालते.
                 </p>
               </div>
-              <a href="#download" class="shimmer-btn">
-                <span data-i18n="heroDownloadBtn">थेट APK डाऊनलोड करा (v1.0.3)</span>
-              </a>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="./android/" class="shimmer-btn">
+                  <span data-i18n="navCta">Get APK</span>
+                </a>
+                <a href="./software/" class="shimmer-btn shimmer-btn-software">
+                  <span data-i18n="navCtaSoftware">Get Software</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -708,171 +724,78 @@
         </div>
       </section>
 
-      <!-- 5. VERIFIED DOWNLOAD GATEWAY SECTION -->
+      <!-- 5. PLATFORM PORTAL CARDS (Redirects cleanly to /android/ and /software/) -->
       <section class="download-section" id="download">
         <div class="container">
-          <div class="download-hub-card">
-            <div class="download-left">
-              <!-- Platform Switcher: Android APK vs Windows PC (.exe) -->
-              <div class="platform-switcher" role="tablist" aria-label="Download Platform">
-                <button
-                  type="button"
-                  id="platformTabAndroid"
-                  class="platform-tab active"
-                  role="tab"
-                  aria-selected="true"
-                  onclick="window.HomeGroceryAura ? window.HomeGroceryAura.selectPlatform('ANDROID') : null"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                  </svg>
-                  <span data-i18n="platformAndroidTab">Android फोन (.apk)</span>
-                </button>
-                <button
-                  type="button"
-                  id="platformTabWindows"
-                  class="platform-tab"
-                  role="tab"
-                  aria-selected="false"
-                  onclick="window.HomeGroceryAura ? window.HomeGroceryAura.selectPlatform('WINDOWS') : null"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                    <line x1="8" y1="21" x2="16" y2="21"></line>
-                    <line x1="12" y1="17" x2="12" y2="21"></line>
-                  </svg>
-                  <span data-i18n="platformWindowsTab">Windows PC (.exe) • Win 7–12</span>
-                </button>
-              </div>
+          <div class="section-header" style="margin-bottom: 42px;">
+            <div class="section-pill" data-i18n="dlBadge">अधिकृत प्रकाशन</div>
+            <h2 class="section-title" data-i18n="portalSectionTitle">तुमचे उपकरण निवडा — Android किंवा Windows PC</h2>
+            <p class="section-desc" data-i18n="portalSectionDesc">
+              कोणतीही तृतीय-पक्ष लिंक नाही. आपल्या डिव्हाइससाठी समर्पित आणि सुरक्षित डाऊनलोड पेज उघडा.
+            </p>
+          </div>
 
-              <!-- Windows Architecture & Legacy Compatibility Picker (Shown when Windows tab active) -->
-              <div id="windowsArchBar" class="win-arch-bar" style="display: none;">
-                <div class="win-arch-head">
-                  <span class="win-arch-label" data-i18n="winArchTitle">संगणक प्रणाली निवडा (OS / CPU Architecture)</span>
-                  <span id="winDetectedBadge" class="win-arch-badge win-detected-badge">Auto: 64-bit</span>
-                </div>
-                <div class="win-arch-pills" role="group" aria-label="Windows Build Variant">
-                  <button type="button" class="win-arch-pill active" data-win-variant="win10-x64" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.selectWindowsVariant('win10-x64') : null">
-                    Win 10/11/12 (64-bit)
-                  </button>
-                  <button type="button" class="win-arch-pill" data-win-variant="win10-ia32" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.selectWindowsVariant('win10-ia32') : null">
-                    Win 10/11 (32-bit x86)
-                  </button>
-                  <button type="button" class="win-arch-pill" data-win-variant="win10-arm64" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.selectWindowsVariant('win10-arm64') : null">
-                    Win 11/12 (ARM64)
-                  </button>
-                  <button type="button" class="win-arch-pill" data-win-variant="win7-x64" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.selectWindowsVariant('win7-x64') : null">
-                    Windows 7 / 8 (64-bit)
-                  </button>
-                  <button type="button" class="win-arch-pill" data-win-variant="win7-ia32" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.selectWindowsVariant('win7-ia32') : null">
-                    Windows 7 / 8 (32-bit)
-                  </button>
-                </div>
-              </div>
-
-              <div class="release-badge-row">
-                <span class="channel-pill">STABLE PRODUCTION</span>
-                <span class="version-pill" id="releaseVersionBadge">v1.0.3 (Build 7)</span>
-                <span class="channel-pill" id="releaseCodeBadge" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; border-color: rgba(59, 130, 246, 0.3);">versionCode 35</span>
-              </div>
-
-              <h2 class="download-title" data-i18n="dlTitle">आताच Android साठी डाऊनलोड करा</h2>
-              <p class="download-desc" data-i18n="dlDesc">
-                अधिकृत क्रिप्टोग्राफिक SHA-256 पडताळणीसह थेट सुरक्षित APK डाऊनलोड करा. तृतीय-पक्ष ॲप स्टोअरवर अवलंबून राहण्याची गरज नाही.
-              </p>
-
-              <div id="downloadLockBanner" class="dl-lock-banner" style="display: none;" role="alert">
-                <div class="dl-lock-banner-icon" aria-hidden="true">🔒</div>
-                <div>
-                  <div class="dl-lock-banner-title" id="downloadLockBannerTitle">डाऊनलोड प्रवेश तात्पुरता बंद आहे (Downloads Locked)</div>
-                  <div class="dl-lock-banner-reason" id="downloadLockBannerReason">देखभालीसाठी डाउनलोड तात्पुरते बंद आहेत.</div>
-                </div>
-              </div>
-
-              <div>
-                <button id="primaryDownloadBtn" class="shimmer-btn download-trigger" style="padding: 16px 32px; font-size: 1.05rem; cursor: pointer; border: none;">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="7 10 12 15 17 10"></polyline>
-                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                  </svg>
-                  <span id="primaryDownloadBtnText" data-i18n="dlBtnText">अधिकृत APK डाऊनलोड करा (v1.0.3 Build 7)</span>
-                </button>
-                <div id="primaryDownloadBtnSub" style="margin-top: 8px; font-size: 0.82rem; color: #94a3b8;" data-i18n="dlBtnSub">
-                  आकार: 7.47 MB • Android 5.1+
-                </div>
-              </div>
-
-              <!-- Cryptographic SHA-256 Box -->
-              <div class="sha-box">
-                <div class="sha-header">
-                  <span class="sha-title" data-i18n="shaTitle">अधिकृत SHA-256 क्रिप्टोग्राफिक चेकसम</span>
-                  <button id="shaCopyBtn" class="sha-copy-btn" aria-label="Copy SHA-256 Checksum">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          <div class="portal-grid">
+            <!-- Portal Card 1: Android APK (/android/) -->
+            <article class="portal-card portal-card-android">
+              <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="portal-card-head">
+                  <div class="portal-icon-badge" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                      <line x1="12" y1="18" x2="12.01" y2="18"></line>
                     </svg>
-                    <span data-i18n="shaCopyBtn">हॅश कॉपी करा</span>
-                  </button>
+                  </div>
+                  <div class="release-badge-row">
+                    <span class="channel-pill">ANDROID 5.1+</span>
+                    <span class="version-pill">v1.0.3 (Build 7)</span>
+                  </div>
                 </div>
-                <div class="sha-hash-code" id="shaHashCode">871FC961734DFD3A2811C43CF55D1D489F08D63A230A99D60ED3515CD7FABAF2</div>
+                <h3 class="portal-card-title" data-i18n="portalAndroidTitle">Android फोन (.apk)</h3>
+                <p class="portal-card-desc" data-i18n="portalAndroidDesc">
+                  Android 5.1+ स्मार्टफोनसाठी 7.47 MB चे हलके, १००% ऑफलाइन किराणा यादी व देवनागरी A4 PDF ॲप. RSA-4096 सहीसह व SHA-256 पडताळणीसह.
+                </p>
+                <div class="portal-security-pills">
+                  <span class="enc-chip">🔒 AES-256-GCM Encrypted</span>
+                  <span class="enc-chip enc-chip-cyan">🛡️ SHA-256 Verified</span>
+                  <span class="enc-chip enc-chip-indigo">RSA-4096 Signed</span>
+                </div>
               </div>
-            </div>
+              <a href="./android/" class="shimmer-btn" style="width: 100%; justify-content: center;">
+                <span data-i18n="portalAndroidBtn">Get APK →</span>
+              </a>
+            </article>
 
-            <!-- Download QR Card -->
-            <div class="download-qr-card">
-              <div class="qr-box">
-                <!-- SVG Vector QR Code pointing directly to APK -->
-                <svg viewBox="0 0 100 100" fill="#070b14">
-                  <!-- Outer frame corners -->
-                  <rect x="5" y="5" width="28" height="28" fill="#070b14" rx="4"/>
-                  <rect x="9" y="9" width="20" height="20" fill="#ffffff" rx="2"/>
-                  <rect x="13" y="13" width="12" height="12" fill="#070b14" rx="1"/>
-
-                  <rect x="67" y="5" width="28" height="28" fill="#070b14" rx="4"/>
-                  <rect x="71" y="9" width="20" height="20" fill="#ffffff" rx="2"/>
-                  <rect x="75" y="13" width="12" height="12" fill="#070b14" rx="1"/>
-
-                  <rect x="5" y="67" width="28" height="28" fill="#070b14" rx="4"/>
-                  <rect x="9" y="71" width="20" height="20" fill="#ffffff" rx="2"/>
-                  <rect x="13" y="75" width="12" height="12" fill="#070b14" rx="1"/>
-
-                  <!-- Data bit pattern -->
-                  <rect x="42" y="10" width="6" height="6" fill="#070b14"/>
-                  <rect x="52" y="10" width="6" height="6" fill="#070b14"/>
-                  <rect x="42" y="22" width="6" height="6" fill="#070b14"/>
-                  <rect x="52" y="22" width="6" height="6" fill="#070b14"/>
-                  
-                  <rect x="10" y="42" width="6" height="6" fill="#070b14"/>
-                  <rect x="22" y="42" width="6" height="6" fill="#070b14"/>
-                  <rect x="10" y="52" width="6" height="6" fill="#070b14"/>
-                  <rect x="22" y="52" width="6" height="6" fill="#070b14"/>
-
-                  <rect x="38" y="38" width="24" height="24" fill="#06b6d4" rx="4"/>
-                  <rect x="44" y="44" width="12" height="12" fill="#ffffff" rx="2"/>
-
-                  <rect x="72" y="42" width="6" height="6" fill="#070b14"/>
-                  <rect x="82" y="42" width="6" height="6" fill="#070b14"/>
-                  <rect x="72" y="52" width="6" height="6" fill="#070b14"/>
-                  <rect x="82" y="52" width="6" height="6" fill="#070b14"/>
-
-                  <rect x="42" y="72" width="6" height="6" fill="#070b14"/>
-                  <rect x="52" y="72" width="6" height="6" fill="#070b14"/>
-                  <rect x="42" y="82" width="6" height="6" fill="#070b14"/>
-                  <rect x="52" y="82" width="6" height="6" fill="#070b14"/>
-
-                  <rect x="70" y="70" width="8" height="8" fill="#070b14"/>
-                  <rect x="84" y="70" width="8" height="8" fill="#070b14"/>
-                  <rect x="70" y="84" width="8" height="8" fill="#070b14"/>
-                  <rect x="84" y="84" width="8" height="8" fill="#070b14"/>
-                </svg>
+            <!-- Portal Card 2: Windows Software (/software/) -->
+            <article class="portal-card portal-card-windows">
+              <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="portal-card-head">
+                  <div class="portal-icon-badge" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                      <line x1="8" y1="21" x2="16" y2="21"></line>
+                      <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                  </div>
+                  <div class="release-badge-row">
+                    <span class="channel-pill">WIN 7 SP1 – WIN 12</span>
+                    <span class="version-pill">5 Dedicated Builds</span>
+                  </div>
+                </div>
+                <h3 class="portal-card-title" data-i18n="portalWindowsTitle">Windows PC (.exe)</h3>
+                <p class="portal-card-desc" data-i18n="portalWindowsDesc">
+                  Windows 7 SP1, 8, 10, 11 आणि 12 (64-bit, 32-bit, ARM64) साठी स्वतंत्र .exe इन्स्टॉलर्स. AES-256-GCM / DPAPI एन्क्रिप्शन आणि SHA-256 पडताळणीसह.
+                </p>
+                <div class="portal-security-pills">
+                  <span class="enc-chip">🔒 AES-256-GCM / DPAPI</span>
+                  <span class="enc-chip enc-chip-cyan">🛡️ SHA-256 Verified</span>
+                  <span class="enc-chip enc-chip-indigo">Win 7 LTS + Win 10–12</span>
+                </div>
               </div>
-              <div class="qr-caption" data-i18n="qrCaption">कॅमेऱ्याने स्कॅन करून थेट मोबाईलवर डाऊनलोड करा</div>
-              <div style="font-size: 0.76rem; color: #64748b;">
-                <span data-i18n="qrDirectUrlLabel">थेट URL:</span> <code>homegrocery.online</code>
-              </div>
-            </div>
+              <a href="./software/" class="shimmer-btn shimmer-btn-software" style="width: 100%; justify-content: center;">
+                <span data-i18n="portalWindowsBtn">Get Software →</span>
+              </a>
+            </article>
           </div>
         </div>
       </section>
@@ -983,8 +906,8 @@
     <!-- Mobile Bottom 3-Bar Floating Navigation Dock (Vivo & Mobile Perspective) -->
     <nav class="mobile-bottom-bar" aria-label="Mobile Quick Navigation">
       <a href="#hero" data-i18n="mobNavHome">🏠 मुख्य</a>
-      <a href="#features" data-i18n="mobNavFeat">⚡ वैशिष्ट्ये</a>
-      <a href="#download" class="active-cta download-trigger" data-i18n="mobNavDl">📲 डाऊनलोड APK</a>
+      <a href="./android/" class="active-cta" data-i18n="mobNavApk">📲 Get APK</a>
+      <a href="./software/" data-i18n="mobNavSoft">💻 Get Software</a>
     </nav>
 
     <!-- 7. UNIFIED AURAMAIL FOOTER -->
@@ -1006,9 +929,8 @@
             <ul class="footer-links">
               <li><a href="#features" data-i18n="navFeatures">वैशिष्ट्ये</a></li>
               <li><a href="#workflow" data-i18n="navWorkflow">कसे कार्य करते</a></li>
-              <li><a href="#download" data-i18n="navDownload">डाऊनलोड</a></li>
-              <li><a href="./android-apk/" data-i18n="footerAndroidGuide">Android APK मार्गदर्शक</a></li>
-              <li><a href="./windows-software/" data-i18n="footerWindowsGuide">Windows PC (.exe)</a></li>
+              <li><a href="./android/" data-i18n="navCta">Get APK</a></li>
+              <li><a href="./software/" data-i18n="navCtaSoftware">Get Software</a></li>
               <li><a href="./kirana-list-guide/" data-i18n="footerKiranaGuide">किराणा यादी व बजेट गाइड</a></li>
               <li><a href="#faq" data-i18n="navFaq">प्रश्नोत्तरे</a></li>
               <li><a href="#report-bug" class="report-bug-trigger" data-i18n="navReportBug">तक्रार व बग नोंदवा</a></li>
@@ -1343,11 +1265,8 @@
         <h2>Home Grocery — घरगुती किराणा यादी</h2>
         <p>संपूर्ण परस्परसंवादी अनुभवासाठी कृपया JavaScript सक्षम करा किंवा थेट सुरक्षित गेटवेद्वारे डाऊनलोड करा:</p>
         <p style="margin-top: 16px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-          <a href="https://home-grocery-api.onrender.com/api/download/latest" rel="nofollow noopener" style="color: #06b6d4; font-weight: bold; text-decoration: underline;">
-            Android APK डाऊनलोड करा (v1.0.3 Build 7 • 7.47 MB)
-          </a>
-          <a href="./android-apk/" style="color: #93c5fd; font-weight: bold; text-decoration: underline;">Android APK Guide</a>
-          <a href="./windows-software/" style="color: #93c5fd; font-weight: bold; text-decoration: underline;">Windows PC (.exe)</a>
+          <a href="./android/" style="color: #06b6d4; font-weight: bold; text-decoration: underline;">Get APK (Android)</a>
+          <a href="./software/" style="color: #93c5fd; font-weight: bold; text-decoration: underline;">Get Software (Windows PC .exe)</a>
           <a href="./kirana-list-guide/" style="color: #93c5fd; font-weight: bold; text-decoration: underline;">किराणा यादी व बजेट गाइड</a>
         </p>
       </div>
