@@ -704,8 +704,8 @@
       label: 'Win 10/11/12 (64-bit)',
       osSupport: 'Windows 10 / 11 / 12 (64-bit x64)',
       filename: 'HomeGrocery-Setup-v1.0.3-x64.exe',
-      sizeBytes: 85804685,
-      expectedSha256: 'F72282E7946951C769C4CDB99BA23DC3E1B4BD70929EF043A292BDE506DA2B5E',
+      sizeBytes: 84375266,
+      expectedSha256: '7904E33A1FE25DAD63622FCA9C1CE20AF4A6F26123AABD74878C05975671E0AD',
       binaryAvailable: true
     },
     'win10-ia32': {
@@ -713,8 +713,8 @@
       label: 'Win 10/11 (32-bit x86)',
       osSupport: 'Windows 10 / 11 (32-bit x86 / Low RAM)',
       filename: 'HomeGrocery-Setup-v1.0.3-ia32.exe',
-      sizeBytes: 80177089,
-      expectedSha256: '5904A4A0961679EB624C1F4E3E491CBED1EAC3F479841AB87F2E13BF10ADE3D6',
+      sizeBytes: 78747474,
+      expectedSha256: '92412B693DE7EC169AACF477ECABA5F302852215DBEF479F8368B67C6E16220E',
       binaryAvailable: true
     },
     'win10-arm64': {
@@ -722,8 +722,8 @@
       label: 'Win 11/12 (ARM64)',
       osSupport: 'Windows 11 / 12 (ARM64 Snapdragon)',
       filename: 'HomeGrocery-Setup-v1.0.3-arm64.exe',
-      sizeBytes: 92032080,
-      expectedSha256: 'EC0900D9CD6667EBEB77B0F52453D85AA2EDDD07D8AD45738A49E5572D813F5B',
+      sizeBytes: 90602392,
+      expectedSha256: 'BBC137A8D409D9F7EB6B395937E7768571B18C948D3CA9D4359B6D535D4B2449',
       binaryAvailable: true
     },
     'win7-x64': {
@@ -731,8 +731,8 @@
       label: 'Windows 7 / 8 (64-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (64-bit Legacy LTS)',
       filename: 'HomeGrocery-Win7-Setup-v1.0.3-x64.exe',
-      sizeBytes: 72882289,
-      expectedSha256: '429431E426A383908C5080D607433A548B1466FB49A4B387C56FEA4D274DDF08',
+      sizeBytes: 71452834,
+      expectedSha256: 'BF156BF647AF7BC837699486BEDFD14C29C825DBC0D3275342A8CBC9040DF486',
       binaryAvailable: true
     },
     'win7-ia32': {
@@ -740,8 +740,8 @@
       label: 'Windows 7 / 8 (32-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (32-bit Legacy LTS)',
       filename: 'HomeGrocery-Win7-Setup-v1.0.3-ia32.exe',
-      sizeBytes: 69010432,
-      expectedSha256: '3269BA0F97128411252A45E186FA8425A2DC6FE9BF730A7F254FED3D957B73BE',
+      sizeBytes: 67581072,
+      expectedSha256: 'F42EAB17DA338839D2D081311ACC2264AFD9521D3931F879A7C603B4B1683385',
       binaryAvailable: true
     }
   };
