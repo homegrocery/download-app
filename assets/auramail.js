@@ -1705,6 +1705,7 @@
   // COMPLAINT & BUG REPORT WINDOW CONTROLLER (SYNCED TO ERP)
   // ========================================================
   let lastCreatedBugTicket = '';
+  let bugCloseTimer = null;
 
   function showBugView(viewName) {
     const views = {
@@ -1714,7 +1715,16 @@
       track: document.getElementById('bugTrackView')
     };
     Object.entries(views).forEach(([key, el]) => {
-      if (el) el.style.display = key === viewName ? 'block' : 'none';
+      if (!el) return;
+      if (key === viewName) {
+        el.style.display = 'block';
+        el.classList.remove('bug-view-active');
+        void el.offsetWidth;
+        el.classList.add('bug-view-active');
+      } else {
+        el.style.display = 'none';
+        el.classList.remove('bug-view-active');
+      }
     });
     if (viewName === 'form') {
       const platEl = document.getElementById('bugPlatformInput');
@@ -1741,17 +1751,43 @@
   function openBugModal(initialView = 'intro') {
     const modal = document.getElementById('bugReportModal');
     if (!modal) return;
+    if (bugCloseTimer) {
+      clearTimeout(bugCloseTimer);
+      bugCloseTimer = null;
+    }
     showBugView(initialView);
+    modal.classList.remove('is-closing', 'is-open');
     modal.style.display = 'flex';
+    void modal.offsetWidth;
+    modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
   }
 
   function closeBugModal() {
     const modal = document.getElementById('bugReportModal');
-    if (modal) {
-      modal.style.display = 'none';
+    if (!modal) {
+      document.body.style.overflow = '';
+      return;
     }
-    document.body.style.overflow = '';
+    if (bugCloseTimer) {
+      clearTimeout(bugCloseTimer);
+      bugCloseTimer = null;
+    }
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || modal.style.display === 'none') {
+      modal.classList.remove('is-open', 'is-closing');
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+      return;
+    }
+    modal.classList.remove('is-open');
+    modal.classList.add('is-closing');
+    bugCloseTimer = setTimeout(() => {
+      modal.style.display = 'none';
+      modal.classList.remove('is-closing');
+      document.body.style.overflow = '';
+      bugCloseTimer = null;
+    }, 220);
   }
 
   async function submitBugReportForm(e) {
