@@ -127,10 +127,17 @@
       faq3A: 'वरील डाऊनलोड बटणावर क्लिक करा. फाईल डाऊनलोड झाल्यावर तिच्यावर टॅप करा. जर फोनने "Unknown Sources" परवानगी विचारली, तर "Allow from this source" चालू करा आणि Install वर क्लिक करा.',
       faq4Q: 'माझा किराणा डेटा सुरक्षित आहे का?',
       faq4A: 'होय, तुमचा संपूर्ण डेटा तुमच्या फोनमध्येच स्थानिकरित्या सुरक्षित साठवला जातो. आम्ही तुमचा कोणताही वैयक्तिक डेटा गोळा करत नाही.',
+      faq5Q: 'Windows 7, 10, 11 किंवा 12 साठी PC सॉफ्टवेअर उपलब्ध आहे का?',
+      faq5A: 'होय! डाऊनलोड विभागात Windows PC (.exe) टॅब निवडून तुम्ही Windows 7 SP1, 8, 10, 11 आणि 12 साठी अधिकृत डेस्कटॉप सॉफ्टवेअर मोफत डाऊनलोड करू शकता.',
+      faq6Q: 'मराठी देवनागरी A4 PDF पावती कशी मिळेल?',
+      faq6A: 'ॲपमध्ये किराणा यादी व खर्च नोंदवल्यानंतर एका क्लिकवर सुंदर मराठी देवनागरी A4 PDF पावती तयार होते, जी तुम्ही प्रिंट किंवा WhatsApp वर शेअर करू शकता.',
 
       // Footer
       footerDesc: 'महाराष्ट्रातील कुटुंबांसाठी बनवलेली अधिकृत व विश्वासार्ह किराणा आणि बजेट व्यवस्थापन प्रणाली.',
       footerCol1: 'उत्पादन',
+      footerAndroidGuide: 'Android APK मार्गदर्शक',
+      footerWindowsGuide: 'Windows PC (.exe)',
+      footerKiranaGuide: 'किराणा यादी व बजेट गाइड',
       footerCol2: 'सुरक्षा व कायदेशीर',
       footerCol3: 'विकसक',
       footerDev: 'संतोष कोळी (Santosh Koli)',
@@ -297,10 +304,17 @@
       faq3A: 'Click the download button above. Once downloaded, tap the notification. If prompted to allow Unknown Sources, toggle "Allow from this source" and tap Install.',
       faq4Q: 'Is my grocery and financial data private?',
       faq4A: 'Absolutely. All data remains exclusively on your device. We do not operate tracking servers or harvest personal info.',
+      faq5Q: 'Is Home Grocery available for Windows PC (Windows 7, 10, 11 & 12)?',
+      faq5A: 'Yes! Select the Windows PC (.exe) tab in the Download section to get the official desktop software for Windows 7 SP1, 8, 10, 11, and 12 free of cost.',
+      faq6Q: 'How do I generate a Marathi Devanagari A4 PDF bill/receipt?',
+      faq6A: 'After recording your grocery items and prices, tap Generate A4 PDF inside the app to export a clean Devanagari Marathi receipt ready for print or WhatsApp sharing.',
 
       // Footer
       footerDesc: 'The official and trusted household grocery list and budget management app for families.',
       footerCol1: 'Product',
+      footerAndroidGuide: 'Android APK Guide',
+      footerWindowsGuide: 'Windows PC (.exe)',
+      footerKiranaGuide: 'Kirana List & Budget Guide',
       footerCol2: 'Security & Legal',
       footerCol3: 'Author',
       footerDev: 'Santosh Koli',
@@ -705,8 +719,12 @@
     return `${(target.sizeBytes / (1024 * 1024)).toFixed(2)} MB`;
   }
 
+  let auraMotionInitialized = false;
+
   function selectPlatform(platform) {
-    currentPlatform = String(platform || 'ANDROID').toUpperCase() === 'WINDOWS' ? 'WINDOWS' : 'ANDROID';
+    const nextPlatform = String(platform || 'ANDROID').toUpperCase() === 'WINDOWS' ? 'WINDOWS' : 'ANDROID';
+    const platformChanged = auraMotionInitialized && currentPlatform !== nextPlatform;
+    currentPlatform = nextPlatform;
     const tabAndroid = document.getElementById('platformTabAndroid');
     const tabWindows = document.getElementById('platformTabWindows');
     if (tabAndroid) {
@@ -716,6 +734,14 @@
     if (tabWindows) {
       tabWindows.classList.toggle('active', currentPlatform === 'WINDOWS');
       tabWindows.setAttribute('aria-selected', currentPlatform === 'WINDOWS' ? 'true' : 'false');
+    }
+    if (platformChanged) {
+      const dlLeft = document.querySelector('#download .download-left');
+      if (dlLeft) {
+        dlLeft.classList.remove('is-platform-switching');
+        void dlLeft.offsetWidth;
+        dlLeft.classList.add('is-platform-switching');
+      }
     }
     applyDynamicReleaseUi();
     renderDownloadLockState();
@@ -1286,6 +1312,9 @@
         }
       };
     }
+
+    // 7. Website-wide Progressive Scroll Choreography & Interactive Motion
+    initWebsiteMotionChoreography();
   }
 
   // ========================================================
@@ -1895,6 +1924,181 @@
       `;
     } catch (e) {
       resultBox.textContent = isMr ? 'स्थिती तपासताना अडचण आली.' : 'Failed to fetch status right now.';
+    }
+  }
+
+  // ========================================================
+  // WEBSITE-WIDE KINETIC MOTION & SCROLL CHOREOGRAPHY
+  // ========================================================
+  function initWebsiteMotionChoreography() {
+    if (auraMotionInitialized) return;
+    auraMotionInitialized = true;
+
+    const root = document.documentElement;
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion) {
+      root.classList.add('aura-motion');
+    }
+
+    // 1. Top Scroll-Progress Rail + Sticky Nav Sync + Active Chapter Highlight
+    let progressBar = document.querySelector('.aura-scroll-progress');
+    if (!progressBar && document.body) {
+      progressBar = document.createElement('div');
+      progressBar.className = 'aura-scroll-progress';
+      progressBar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(progressBar);
+    }
+
+    const siteNav = document.querySelector('.site-nav');
+    const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+    const trackedSections = navAnchors
+      .map((link) => {
+        const href = link.getAttribute('href');
+        const section = href && href.length > 1 ? document.querySelector(href) : null;
+        return section ? { link, section } : null;
+      })
+      .filter(Boolean);
+
+    let scrollRafPending = false;
+    function updateScrollChrome() {
+      scrollRafPending = false;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const docHeight = Math.max(1, (document.documentElement.scrollHeight || 0) - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, scrollY / docHeight));
+
+      if (progressBar) {
+        progressBar.style.setProperty('--scroll-progress', ratio.toFixed(4));
+        progressBar.classList.toggle('is-active', scrollY > 4);
+      }
+      if (siteNav) {
+        siteNav.classList.toggle('is-scrolled', scrollY > 24);
+      }
+
+      if (trackedSections.length) {
+        const pivotY = scrollY + Math.min(260, window.innerHeight * 0.35);
+        let activeEntry = null;
+        trackedSections.forEach((entry) => {
+          if (entry.section.offsetTop <= pivotY) {
+            activeEntry = entry;
+          }
+        });
+        trackedSections.forEach((entry) => {
+          entry.link.classList.toggle('is-section-active', entry === activeEntry);
+        });
+      }
+    }
+
+    function scheduleScrollUpdate() {
+      if (!scrollRafPending) {
+        scrollRafPending = true;
+        window.requestAnimationFrame(updateScrollChrome);
+      }
+    }
+
+    window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+    window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
+    updateScrollChrome();
+
+    // 2. Progressive Scroll-Reveal with Tilted-Settle Cadence
+    const revealGroups = [
+      { selector: '.section-header', stepMs: 0 },
+      { selector: '.stat-card', stepMs: 70 },
+      { selector: '.bento-card', stepMs: 85, wrap: 3 },
+      { selector: '.step-card', stepMs: 100 },
+      { selector: '.download-hub-card', stepMs: 0 },
+      { selector: '.faq-item', stepMs: 55 },
+      { selector: '.footer-top > div', stepMs: 70 }
+    ];
+
+    const pendingTargets = [];
+    function revealElement(el) {
+      if (!el || el.classList.contains('aura-reveal-in')) return;
+      el.classList.remove('aura-reveal-pending');
+      el.classList.add('aura-reveal-in');
+    }
+
+    if (!reducedMotion && 'IntersectionObserver' in window) {
+      revealGroups.forEach(({ selector, stepMs, wrap }) => {
+        const nodes = document.querySelectorAll(selector);
+        nodes.forEach((el, idx) => {
+          const rect = el.getBoundingClientRect();
+          const alreadyVisible = rect.top < window.innerHeight * 0.96;
+          if (alreadyVisible) {
+            el.classList.add('aura-reveal-in');
+            return;
+          }
+          const slot = wrap ? (idx % wrap) : idx;
+          el.style.setProperty('--reveal-delay', `${slot * stepMs}ms`);
+          el.classList.add('aura-reveal-pending');
+          pendingTargets.push(el);
+        });
+      });
+
+      if (pendingTargets.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+                revealElement(entry.target);
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+        );
+        pendingTargets.forEach((el) => observer.observe(el));
+
+        // Safety flush on scroll/hash jumps so nothing stays pending
+        function flushVisiblePending() {
+          for (let i = pendingTargets.length - 1; i >= 0; i--) {
+            const target = pendingTargets[i];
+            if (!target || target.classList.contains('aura-reveal-in')) {
+              pendingTargets.splice(i, 1);
+              continue;
+            }
+            const rect = target.getBoundingClientRect();
+            if (rect.top < window.innerHeight + 60) {
+              revealElement(target);
+              observer.unobserve(target);
+              pendingTargets.splice(i, 1);
+            }
+          }
+        }
+        window.addEventListener('scroll', flushVisiblePending, { passive: true });
+        window.addEventListener('hashchange', () => setTimeout(flushVisiblePending, 60));
+      }
+    }
+
+    // 3. Desktop Interactive 3D Phone Tilt & Bento Cursor Spotlight
+    const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!reducedMotion && canHover) {
+      const mockupWrapper = document.querySelector('.mockup-wrapper');
+      const phoneFrame = document.querySelector('.phone-frame');
+      if (mockupWrapper && phoneFrame) {
+        phoneFrame.classList.add('is-ambient');
+        mockupWrapper.addEventListener('pointermove', (e) => {
+          const rect = mockupWrapper.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const relX = ((e.clientX - rect.left) / rect.width) - 0.5;
+          const relY = ((e.clientY - rect.top) / rect.height) - 0.5;
+          const rotateY = (relX * 11).toFixed(2);
+          const rotateX = (2.5 - relY * 9).toFixed(2);
+          phoneFrame.style.setProperty('--phone-rx', `${rotateX}deg`);
+          phoneFrame.style.setProperty('--phone-ry', `${rotateY}deg`);
+        });
+        mockupWrapper.addEventListener('pointerleave', () => {
+          phoneFrame.style.setProperty('--phone-rx', '3deg');
+          phoneFrame.style.setProperty('--phone-ry', '0deg');
+        });
+      }
+
+      document.querySelectorAll('.bento-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--spot-x', `${(e.clientX - rect.left).toFixed(1)}px`);
+          card.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(1)}px`);
+        });
+      });
     }
   }
 

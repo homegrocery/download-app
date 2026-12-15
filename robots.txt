@@ -9,7 +9,16 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-# AI Crawlers & LLM Indexers (ChatGPT, Gemini, Claude, Perplexity)
+User-agent: msnbot
+Allow: /
+
+User-agent: BingPreview
+Allow: /
+
+# AI Crawlers & LLM Grounding Indexers
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
@@ -44,5 +53,6 @@ Allow: /
 User-agent: LinkedInBot
 Allow: /
 
-# Canonical Sitemap & LLM summary
+# Canonical Sitemap
 Sitemap: https://homegrocery.online/sitemap.xml
+Host: https://homegrocery.online

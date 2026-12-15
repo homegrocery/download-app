@@ -2794,3 +2794,454 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ======================================================== */
+/* WEBSITE-WIDE KINETIC RE-ANIMATION & SCROLL CHOREOGRAPHY  */
+/* Inspired by tactile 3D tilt-to-settle & interactive motion*/
+/* Pure progressive motion layer (Zero layout/copy changes) */
+/* ======================================================== */
+
+/* 1. Top Scroll-Progress Rail + Navbar Scroll Polish */
+.aura-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1105;
+  pointer-events: none;
+  background: linear-gradient(90deg, #3b82f6 0%, #06b6d4 45%, #8b5cf6 85%, #67e8f9 100%);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.65);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.aura-scroll-progress.is-active {
+  opacity: 1;
+}
+
+.site-nav.is-scrolled {
+  background: rgba(5, 9, 18, 0.92);
+  border-bottom-color: rgba(56, 189, 248, 0.22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.nav-links a {
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #8b5cf6);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-links a:hover::after,
+.nav-links a.is-section-active::after {
+  transform: scaleX(1);
+}
+
+.nav-links a.is-section-active {
+  color: var(--accent-cyan-light);
+}
+
+/* 2. Ambient Cosmic Aura Mesh Drift */
+html.aura-motion .aura-glow-primary {
+  animation: auraDriftPrimary 18s ease-in-out infinite;
+}
+
+html.aura-motion .aura-glow-secondary {
+  animation: auraDriftSecondary 22s ease-in-out infinite;
+}
+
+html.aura-motion .aura-glow-tertiary {
+  animation: auraDriftTertiary 20s ease-in-out infinite;
+}
+
+@keyframes auraDriftPrimary {
+  0%, 100% {
+    transform: translateX(-50%) translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translateX(-50%) translate3d(0, 22px, 0) scale(1.06);
+  }
+}
+
+@keyframes auraDriftSecondary {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, -22px, 0) scale(1.07);
+  }
+}
+
+@keyframes auraDriftTertiary {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(26px, -18px, 0) scale(1.05);
+  }
+}
+
+/* 3. Fast Hero Kinetic Entrance (completes <= 550ms before modal/announcements) */
+html.aura-motion .hero-pill {
+  animation: auraHeroRise 0.45s cubic-bezier(0.22, 1.15, 0.36, 1) 0.02s backwards;
+}
+
+html.aura-motion .hero-title {
+  animation: auraHeroRise 0.52s cubic-bezier(0.22, 1.12, 0.36, 1) 0.08s backwards;
+}
+
+html.aura-motion .gradient-text-aura {
+  background-size: 200% auto;
+  animation: auraGradientFlow 7s ease-in-out infinite;
+}
+
+html.aura-motion .hero-subtitle {
+  animation: auraHeroRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.14s backwards;
+}
+
+html.aura-motion .hero-cta-group {
+  animation: auraHeroRise 0.5s cubic-bezier(0.22, 1.12, 0.36, 1) 0.2s backwards;
+}
+
+html.aura-motion .hero-meta-badges {
+  animation: auraHeroRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.26s backwards;
+}
+
+html.aura-motion .hero-meta-item {
+  transition: transform 0.25s cubic-bezier(0.22, 1.3, 0.36, 1), color 0.2s ease;
+}
+
+html.aura-motion .hero-meta-item:hover {
+  transform: translateY(-2px);
+  color: var(--text-primary);
+}
+
+html.aura-motion .mockup-wrapper {
+  animation: auraMockupRise 0.62s cubic-bezier(0.22, 1.1, 0.36, 1) 0.22s backwards;
+}
+
+@keyframes auraHeroRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.97);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes auraGradientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes auraMockupRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* 4. Interactive 3D Phone Showcase + Internal App UI Motion */
+@media (min-width: 768px) {
+  html.aura-motion .phone-frame {
+    transform: perspective(1000px) rotateX(var(--phone-rx, 3deg)) rotateY(var(--phone-ry, 0deg)) translateY(var(--phone-ty, 0px));
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    will-change: transform;
+  }
+
+  html.aura-motion .phone-frame.is-ambient {
+    animation: auraPhoneFloat 6.5s ease-in-out infinite;
+  }
+
+  html.aura-motion .phone-frame:hover {
+    animation: none;
+    transform: perspective(1000px) rotateX(var(--phone-rx, 0deg)) rotateY(var(--phone-ry, 0deg)) translateY(-6px);
+  }
+}
+
+@keyframes auraPhoneFloat {
+  0%, 100% {
+    transform: perspective(1000px) rotateX(3deg) rotateY(-1deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(1000px) rotateX(1deg) rotateY(1.2deg) translateY(-7px);
+  }
+}
+
+html.aura-motion .budget-bar-fill {
+  transform-origin: left center;
+  animation: auraBudgetFill 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards;
+}
+
+@keyframes auraBudgetFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+html.aura-motion .mockup-item {
+  animation: auraHeroRise 0.45s cubic-bezier(0.22, 1.15, 0.36, 1) backwards;
+}
+
+html.aura-motion .mockup-item:nth-child(1) { animation-delay: 0.36s; }
+html.aura-motion .mockup-item:nth-child(2) { animation-delay: 0.43s; }
+html.aura-motion .mockup-item:nth-child(3) { animation-delay: 0.5s; }
+html.aura-motion .mockup-item:nth-child(4) { animation-delay: 0.57s; }
+
+html.aura-motion .mockup-item:hover {
+  transform: translateX(4px);
+}
+
+html.aura-motion .mockup-item:hover .item-check-box {
+  transform: scale(1.14) rotate(-6deg);
+  transition: transform 0.24s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+/* 5. Progressive Scroll-Reveal & Video-Style Tilted-Settle Choreography */
+html.aura-motion .aura-reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 28px), 0) rotate(var(--reveal-tilt, 0deg)) scale(var(--reveal-scale, 0.96));
+  will-change: transform, opacity;
+}
+
+html.aura-motion .aura-reveal-in {
+  animation: auraCardSettle 0.68s cubic-bezier(0.22, 1.16, 0.36, 1) var(--reveal-delay, 0ms) both;
+}
+
+@keyframes auraCardSettle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-y, 28px), 0) rotate(var(--reveal-tilt, 0deg)) scale(var(--reveal-scale, 0.96));
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) rotate(calc(var(--reveal-tilt, 0deg) * -0.18)) scale(1.012);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+/* Alternating subtle tilt for Bento & Stats (video polaroid settle signature) */
+.bento-card:nth-child(odd) {
+  --reveal-tilt: -1.4deg;
+  --reveal-y: 34px;
+}
+
+.bento-card:nth-child(even) {
+  --reveal-tilt: 1.4deg;
+  --reveal-y: 34px;
+}
+
+.stat-card:nth-child(odd) {
+  --reveal-tilt: -1.6deg;
+  --reveal-y: 26px;
+}
+
+.stat-card:nth-child(even) {
+  --reveal-tilt: 1.6deg;
+  --reveal-y: 26px;
+}
+
+.step-card:nth-child(1) { --reveal-tilt: -1.3deg; --reveal-y: 30px; }
+.step-card:nth-child(2) { --reveal-tilt: 0deg; --reveal-y: 34px; }
+.step-card:nth-child(3) { --reveal-tilt: 1.3deg; --reveal-y: 30px; }
+
+/* Cursor-reactive Spotlight Glow on Bento Cards */
+.bento-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(56, 189, 248, 0.14),
+    rgba(139, 92, 246, 0.06) 40%,
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.bento-card:hover::before {
+  opacity: 1;
+}
+
+.bento-icon-box {
+  transition: transform 0.35s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bento-card:hover .bento-icon-box {
+  transform: translateY(-3px) scale(1.08) rotate(-4deg);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 8px 20px rgba(6, 182, 212, 0.25);
+}
+
+/* Workflow Step Pulse Ring + Animated Desktop Flow Connector */
+.step-number {
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.step-card:hover .step-number {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.step-number::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  opacity: 0;
+  animation: auraStepPulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+.step-card:nth-child(2) .step-number::after { animation-delay: 0.7s; }
+.step-card:nth-child(3) .step-number::after { animation-delay: 1.4s; }
+
+@keyframes auraStepPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  70%, 100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+/* 6. Download Hub Kinetic Platform Switch + QR Floating Lift */
+.download-left.is-platform-switching {
+  animation: auraPlatformSwap 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes auraPlatformSwap {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(0, 10px, 0) scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.download-qr-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1.2, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.download-qr-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55), 0 0 24px rgba(6, 182, 212, 0.16);
+}
+
+.qr-box {
+  transition: transform 0.35s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+.download-qr-card:hover .qr-box {
+  transform: scale(1.035);
+}
+
+/* Consistent Spring Pop Polish for Cryptographic Download Modal */
+.dl-modal-card {
+  animation: dlWindowPopIn 0.46s cubic-bezier(0.22, 1.24, 0.36, 1);
+}
+
+@keyframes dlWindowPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 7. FAQ Elastic Chevron + Active Aura Glow */
+.faq-chevron {
+  transition: transform 0.34s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.faq-item {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faq-item.active {
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 20px rgba(6, 182, 212, 0.1);
+}
+
+.footer-links a {
+  display: inline-block;
+  transition: color var(--transition-fast), transform 0.22s cubic-bezier(0.22, 1.3, 0.36, 1);
+}
+
+.footer-links a:hover {
+  transform: translateX(3px);
+}
+
+/* 8. Full Accessibility & Reduced Motion Guard */
+@media (prefers-reduced-motion: reduce) {
+  .aura-scroll-progress,
+  html.aura-motion .aura-glow-primary,
+  html.aura-motion .aura-glow-secondary,
+  html.aura-motion .aura-glow-tertiary,
+  html.aura-motion .hero-pill,
+  html.aura-motion .hero-title,
+  html.aura-motion .gradient-text-aura,
+  html.aura-motion .hero-subtitle,
+  html.aura-motion .hero-cta-group,
+  html.aura-motion .hero-meta-badges,
+  html.aura-motion .mockup-wrapper,
+  html.aura-motion .phone-frame,
+  html.aura-motion .budget-bar-fill,
+  html.aura-motion .mockup-item,
+  html.aura-motion .aura-reveal-pending,
+  html.aura-motion .aura-reveal-in,
+  .step-number::after,
+  .download-left.is-platform-switching,
+  .dl-modal-card {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}

@@ -1,4 +1,4 @@
-name: Deploy Public Website and Build 6 APK to GitHub Pages
+name: Deploy Public Website to GitHub Pages
 
 on:
   push:
@@ -40,30 +40,20 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Notify Bing IndexNow of Deployment
+      - name: Wait for CDN propagation & Notify Bing IndexNow
         run: |
-          curl -s -i -X POST -H "Content-Type: application/json; charset=utf-8" \
-            -d '{
-              "host": "homegrocery.online",
-              "key": "175fed07c749484a8e3c341a2fa1de1e",
-              "keyLocation": "https://homegrocery.online/175fed07c749484a8e3c341a2fa1de1e.txt",
-              "urlList": [
-                "https://homegrocery.online/",
-                "https://homegrocery.online/privacy/",
-                "https://homegrocery.online/sitemap.xml",
-                "https://homegrocery.online/llms.txt"
-              ]
-            }' https://api.indexnow.org/indexnow || true
-
-          curl -s -i -X POST -H "Content-Type: application/json; charset=utf-8" \
-            -d '{
-              "host": "homegrocery.online",
-              "key": "175fed07c749484a8e3c341a2fa1de1e",
-              "keyLocation": "https://homegrocery.online/175fed07c749484a8e3c341a2fa1de1e.txt",
-              "urlList": [
-                "https://homegrocery.online/",
-                "https://homegrocery.online/privacy/",
-                "https://homegrocery.online/sitemap.xml",
-                "https://homegrocery.online/llms.txt"
-              ]
-            }' https://www.bing.com/indexnow || true
+          sleep 10
+          PAYLOAD='{
+            "host": "homegrocery.online",
+            "key": "175fed07c749484a8e3c341a2fa1de1e",
+            "keyLocation": "https://homegrocery.online/175fed07c749484a8e3c341a2fa1de1e.txt",
+            "urlList": [
+              "https://homegrocery.online/",
+              "https://homegrocery.online/android-apk/",
+              "https://homegrocery.online/windows-software/",
+              "https://homegrocery.online/kirana-list-guide/",
+              "https://homegrocery.online/privacy/"
+            ]
+          }'
+          curl -s -i -X POST -H "Content-Type: application/json; charset=utf-8" -d "$PAYLOAD" https://api.indexnow.org/indexnow || true
+          curl -s -i -X POST -H "Content-Type: application/json; charset=utf-8" -d "$PAYLOAD" https://www.bing.com/indexnow || true

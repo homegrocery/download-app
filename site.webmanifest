@@ -6,16 +6,22 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#172554",
-  "theme_color": "#172554",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
   "lang": "mr-IN",
   "categories": ["shopping", "productivity", "utilities"],
   "icons": [
     {
-      "src": "./brand/home-grocery-logo.png",
-      "sizes": "192x192 512x512",
+      "src": "./brand/home-grocery-logo-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
+    },
+    {
+      "src": "./brand/home-grocery-og.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "./grocery-icon.svg",
