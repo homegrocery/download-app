@@ -11,6 +11,11 @@
 (function () {
   'use strict';
 
+  // Detect search engine / social inspection crawlers so background API polling,
+  // SSE streams, and auto-opening modals do not trigger robots.txt blocks or obstruct indexing
+  const isSearchCrawler = Boolean(window.__hgIsSearchCrawler) ||
+    /googlebot|google-inspectiontool|adsbot-google|apis-google|mediapartners-google|storebot-google|bingbot|bingpreview|msnbot|applebot|duckduckbot|baiduspider|yandexbot|slurp|oai-searchbot|gptbot|chatgpt-user|claudebot|perplexitybot|twitterbot|facebookexternalhit|whatsapp|telegrambot|linkedinbot/i.test((navigator && navigator.userAgent) || '');
+
   // State: Default strictly to Marathi ('mr')
   let currentLang = 'mr';
   try {
@@ -172,6 +177,7 @@
 
       // Footer & Contact Us
       footerContactUs: 'Contact Us (संपर्क करा)',
+      winArchTitle: 'संगणक प्रणाली निवडा (OS / CPU Architecture)',
 
       // Complaint & Bug Report Window
       navReportBug: 'तक्रार / बग',
@@ -349,6 +355,7 @@
 
       // Footer & Contact Us
       footerContactUs: 'Contact Us',
+      winArchTitle: 'Select Windows OS & CPU Architecture',
 
       // Complaint & Bug Report Window
       navReportBug: 'Report Bug',
@@ -691,11 +698,80 @@
     }
   }
 
+  const WINDOWS_VARIANTS_CATALOG = {
+    'win10-x64': {
+      variantId: 'win10-x64',
+      label: 'Win 10/11/12 (64-bit)',
+      osSupport: 'Windows 10 / 11 / 12 (64-bit x64)',
+      filename: 'HomeGrocery-Setup-v1.0.3-x64.exe',
+      sizeBytes: 85804685,
+      expectedSha256: 'F72282E7946951C769C4CDB99BA23DC3E1B4BD70929EF043A292BDE506DA2B5E',
+      binaryAvailable: true
+    },
+    'win10-ia32': {
+      variantId: 'win10-ia32',
+      label: 'Win 10/11 (32-bit x86)',
+      osSupport: 'Windows 10 / 11 (32-bit x86 / Low RAM)',
+      filename: 'HomeGrocery-Setup-v1.0.3-ia32.exe',
+      sizeBytes: 80177089,
+      expectedSha256: '5904A4A0961679EB624C1F4E3E491CBED1EAC3F479841AB87F2E13BF10ADE3D6',
+      binaryAvailable: true
+    },
+    'win10-arm64': {
+      variantId: 'win10-arm64',
+      label: 'Win 11/12 (ARM64)',
+      osSupport: 'Windows 11 / 12 (ARM64 Snapdragon)',
+      filename: 'HomeGrocery-Setup-v1.0.3-arm64.exe',
+      sizeBytes: 92032080,
+      expectedSha256: 'EC0900D9CD6667EBEB77B0F52453D85AA2EDDD07D8AD45738A49E5572D813F5B',
+      binaryAvailable: true
+    },
+    'win7-x64': {
+      variantId: 'win7-x64',
+      label: 'Windows 7 / 8 (64-bit)',
+      osSupport: 'Windows 7 SP1 / 8 / 8.1 (64-bit Legacy LTS)',
+      filename: 'HomeGrocery-Win7-Setup-v1.0.3-x64.exe',
+      sizeBytes: 72882289,
+      expectedSha256: '429431E426A383908C5080D607433A548B1466FB49A4B387C56FEA4D274DDF08',
+      binaryAvailable: true
+    },
+    'win7-ia32': {
+      variantId: 'win7-ia32',
+      label: 'Windows 7 / 8 (32-bit)',
+      osSupport: 'Windows 7 SP1 / 8 / 8.1 (32-bit Legacy LTS)',
+      filename: 'HomeGrocery-Win7-Setup-v1.0.3-ia32.exe',
+      sizeBytes: 69010432,
+      expectedSha256: '3269BA0F97128411252A45E186FA8425A2DC6FE9BF730A7F254FED3D957B73BE',
+      binaryAvailable: true
+    }
+  };
+
+  function detectClientWindowsVariant() {
+    try {
+      const ua = navigator.userAgent || '';
+      const isWin7Or8 = /Windows NT 6\.[123]/i.test(ua);
+      const isArm = /ARM64|aarch64/i.test(ua);
+      const is64Bit = /WOW64|Win64|x64|amd64/i.test(ua);
+      if (isWin7Or8) {
+        return is64Bit ? 'win7-x64' : 'win7-ia32';
+      }
+      if (isArm) return 'win10-arm64';
+      if (/Windows NT/i.test(ua) && !is64Bit) return 'win10-ia32';
+    } catch (e) {}
+    return 'win10-x64';
+  }
+
+  let currentWindowsVariant = detectClientWindowsVariant();
   let currentPlatform = 'ANDROID';
   try {
-    const urlOs = new URLSearchParams(window.location.search).get('os');
+    const params = new URLSearchParams(window.location.search);
+    const urlOs = params.get('os');
     if (urlOs && urlOs.toUpperCase() === 'WINDOWS') {
       currentPlatform = 'WINDOWS';
+    }
+    const urlArch = params.get('arch');
+    if (urlArch && WINDOWS_VARIANTS_CATALOG[urlArch]) {
+      currentWindowsVariant = urlArch;
     }
   } catch (e) {}
 
@@ -710,8 +786,56 @@
     return downloadLockState;
   }
 
+  let windowsManifestSynced = false;
+  let hasServerVariantMatrix = false;
+
   function getActiveReleaseObj() {
-    return currentPlatform === 'WINDOWS' ? OFFICIAL_WINDOWS_RELEASE : OFFICIAL_RELEASE;
+    if (currentPlatform === 'WINDOWS') {
+      const vMeta = WINDOWS_VARIANTS_CATALOG[currentWindowsVariant];
+      if (vMeta && (!windowsManifestSynced || !hasServerVariantMatrix || vMeta.serverAvailable)) {
+        if (windowsManifestSynced && !hasServerVariantMatrix && OFFICIAL_WINDOWS_RELEASE.expectedSha256) {
+          return OFFICIAL_WINDOWS_RELEASE;
+        }
+        return {
+          ...OFFICIAL_WINDOWS_RELEASE,
+          variantId: vMeta.variantId,
+          osSupport: vMeta.osSupport,
+          filename: vMeta.filename || OFFICIAL_WINDOWS_RELEASE.filename,
+          sizeBytes: vMeta.sizeBytes || OFFICIAL_WINDOWS_RELEASE.sizeBytes,
+          expectedSha256: vMeta.expectedSha256 || OFFICIAL_WINDOWS_RELEASE.expectedSha256,
+          binaryAvailable: vMeta.binaryAvailable !== false
+        };
+      }
+      return OFFICIAL_WINDOWS_RELEASE;
+    }
+    return OFFICIAL_RELEASE;
+  }
+
+  function renderWindowsVariantUi() {
+    const bar = document.getElementById('windowsArchBar');
+    if (!bar) return;
+    bar.style.display = currentPlatform === 'WINDOWS' ? 'flex' : 'none';
+    const badge = document.getElementById('winDetectedBadge');
+    if (badge) {
+      const detected = detectClientWindowsVariant();
+      const detectedMeta = WINDOWS_VARIANTS_CATALOG[detected];
+      const activeMeta = WINDOWS_VARIANTS_CATALOG[currentWindowsVariant];
+      badge.textContent = (activeMeta && activeMeta.label) || (detectedMeta && detectedMeta.label) || 'Auto: 64-bit';
+    }
+    bar.querySelectorAll('[data-win-variant]').forEach((btn) => {
+      const id = btn.getAttribute('data-win-variant');
+      btn.classList.toggle('active', id === currentWindowsVariant);
+    });
+  }
+
+  function selectWindowsVariant(variantId) {
+    if (!WINDOWS_VARIANTS_CATALOG[variantId]) return;
+    currentWindowsVariant = variantId;
+    renderWindowsVariantUi();
+    applyDynamicReleaseUi();
+    if (currentPlatform === 'WINDOWS') {
+      syncWindowsStatusAndRelease();
+    }
   }
 
   function getDynamicSizeMb(releaseObj) {
@@ -743,6 +867,7 @@
         dlLeft.classList.add('is-platform-switching');
       }
     }
+    renderWindowsVariantUi();
     applyDynamicReleaseUi();
     renderDownloadLockState();
     if (currentPlatform === 'WINDOWS') {
@@ -802,9 +927,11 @@
     const dlBtnSub = document.getElementById('primaryDownloadBtnSub');
     if (dlBtnSub) {
       if (isWin) {
+        const osSupportText = rel.osSupport || 'Windows 7 SP1 / 8 / 10 / 11 / 12 (x64, x86, ARM64)';
+        const fname = rel.filename || 'HomeGrocery-Setup-v1.0.3-x64.exe';
         dlBtnSub.textContent = isMr
-          ? `आकार: ${mb} • Windows 7 SP1 / 8 / 10 / 11 / 12 (x64 & x86)`
-          : `Size: ${mb} • Windows 7 SP1 / 8 / 10 / 11 / 12 (x64 & x86)`;
+          ? `आकार: ${mb} • ${osSupportText} • ${fname}`
+          : `Size: ${mb} • ${osSupportText} • ${fname}`;
       } else {
         dlBtnSub.textContent = isMr
           ? `आकार: ${mb} • Android 5.1+`
@@ -943,12 +1070,13 @@
     return null;
   }
 
-  async function syncWindowsStatusAndRelease() {
+  async function syncWindowsStatusAndRelease(skipLockFetch = false) {
     const apiBase = getApiBaseUrl();
     try {
+      const archParam = encodeURIComponent(currentWindowsVariant || 'win10-x64');
       const [statusRes, metaRes] = await Promise.all([
-        fetch(`${apiBase}/api/download/status?_t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
-        fetch(`${apiBase}/api/updates/windows/check?currentCode=0&_t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
+        skipLockFetch ? Promise.resolve(null) : fetch(`${apiBase}/api/download/status?_t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
+        fetch(`${apiBase}/api/updates/windows/check?currentCode=0&arch=${archParam}&_t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
       ]);
       if (statusRes && statusRes.ok) {
         const sJson = await statusRes.json().catch(() => null);
@@ -966,6 +1094,7 @@
         const mJson = await metaRes.json().catch(() => null);
         const mData = (mJson && mJson.data) ? mJson.data : mJson;
         if (mData && mData.latestVersion) {
+          windowsManifestSynced = true;
           const cleanSha = String(mData.sha256 || '').trim().toUpperCase();
           OFFICIAL_WINDOWS_RELEASE.versionName = String(mData.latestVersion);
           OFFICIAL_WINDOWS_RELEASE.buildNumber = Number(mData.latestBuild) || OFFICIAL_WINDOWS_RELEASE.buildNumber;
@@ -976,9 +1105,29 @@
           if (/^[A-F0-9]{64}$/.test(cleanSha)) {
             OFFICIAL_WINDOWS_RELEASE.expectedSha256 = cleanSha;
           }
+          if (mData.variants && typeof mData.variants === 'object') {
+            const availEntries = Object.values(mData.variants).filter((v) => v && v.available);
+            hasServerVariantMatrix = availEntries.length > 0;
+            Object.entries(mData.variants).forEach(([vid, vInfo]) => {
+              if (WINDOWS_VARIANTS_CATALOG[vid]) {
+                WINDOWS_VARIANTS_CATALOG[vid].serverAvailable = Boolean(vInfo && vInfo.available);
+                if (vInfo && vInfo.available) {
+                  if (vInfo.filename) WINDOWS_VARIANTS_CATALOG[vid].filename = vInfo.filename;
+                  if (Number(vInfo.sizeBytes) > 0) WINDOWS_VARIANTS_CATALOG[vid].sizeBytes = Number(vInfo.sizeBytes);
+                  if (/^[a-fA-F0-9]{64}$/.test(String(vInfo.sha256 || ''))) {
+                    WINDOWS_VARIANTS_CATALOG[vid].expectedSha256 = String(vInfo.sha256).toUpperCase();
+                  }
+                  WINDOWS_VARIANTS_CATALOG[vid].binaryAvailable = true;
+                }
+              }
+            });
+          } else {
+            hasServerVariantMatrix = false;
+          }
         }
       }
       if (currentPlatform === 'WINDOWS') {
+        renderWindowsVariantUi();
         applyDynamicReleaseUi();
         renderDownloadLockState();
       }
@@ -1016,14 +1165,34 @@
     }
   }
 
+  function connectAnnouncementsEventSource() {
+    if (!('EventSource' in window) || announcementsEventSource) return;
+    try {
+      announcementsEventSource = new EventSource(`${getApiBaseUrl()}/api/public/website/events`);
+      announcementsEventSource.addEventListener('change', () => {
+        syncPublicAnnouncements();
+        syncContactFormConfig();
+        syncDownloadLockStatus();
+        syncPublicRelease();
+      });
+    } catch (e) {}
+  }
+
   function startAnnouncementsRealtimeSync() {
     renderAnnouncementsBar();
     applyContactFormUi();
+    if (isSearchCrawler) {
+      return;
+    }
     syncPublicAnnouncements();
     syncContactFormConfig();
     syncDownloadLockStatus();
     syncPublicRelease();
-    syncWindowsStatusAndRelease();
+    if (currentPlatform === 'WINDOWS') {
+      syncWindowsStatusAndRelease(true);
+    } else {
+      setTimeout(() => syncWindowsStatusAndRelease(true), 1200);
+    }
 
     if (announcementsPollTimer) {
       clearInterval(announcementsPollTimer);
@@ -1033,7 +1202,7 @@
       syncContactFormConfig();
       syncDownloadLockStatus();
       syncPublicRelease();
-      syncWindowsStatusAndRelease();
+      syncWindowsStatusAndRelease(true);
     }, 10000);
 
     document.addEventListener('visibilitychange', () => {
@@ -1051,17 +1220,29 @@
       syncPublicRelease();
     });
 
-    if ('EventSource' in window && !announcementsEventSource) {
-      try {
-        announcementsEventSource = new EventSource(`${getApiBaseUrl()}/api/public/website/events`);
-        announcementsEventSource.addEventListener('change', () => {
-          syncPublicAnnouncements();
-          syncContactFormConfig();
-          syncDownloadLockStatus();
-          syncPublicRelease();
-        });
-      } catch (e) {}
+    // Defer persistent SSE stream past initial crawler render window, activate on interaction or 9s idle, and close on unload
+    let sseStarted = false;
+    function activateSseOnce() {
+      if (sseStarted) return;
+      sseStarted = true;
+      ['pointerdown', 'keydown', 'scroll'].forEach((evt) => {
+        window.removeEventListener(evt, activateSseOnce, { passive: true });
+      });
+      connectAnnouncementsEventSource();
     }
+    ['pointerdown', 'keydown', 'scroll'].forEach((evt) => {
+      window.addEventListener(evt, activateSseOnce, { passive: true, once: true });
+    });
+    setTimeout(activateSseOnce, 9000);
+
+    const closeSse = () => {
+      if (announcementsEventSource) {
+        try { announcementsEventSource.close(); } catch (e) {}
+        announcementsEventSource = null;
+      }
+    };
+    window.addEventListener('pagehide', closeSse);
+    window.addEventListener('beforeunload', closeSse);
   }
 
   // Language Apply Engine
@@ -1290,19 +1471,21 @@
       bugForm.onsubmit = submitBugReportForm;
     }
 
-    // Automatically surface the video-matched Complaint & Bug Report popup on website open
-    try {
-      const autoDelayMs = window.location.hash === '#report-bug' ? 250 : 600;
-      setTimeout(() => {
-        const dlModal = document.getElementById('downloadModal');
-        const bugModal = document.getElementById('bugReportModal');
-        const dlOpen = dlModal && dlModal.style.display && dlModal.style.display !== 'none';
-        const bugAlreadyOpen = bugModal && bugModal.style.display && bugModal.style.display !== 'none';
-        if (!dlOpen && !bugAlreadyOpen && window.location.hash !== '#download') {
-          openBugModal('intro');
-        }
-      }, autoDelayMs);
-    } catch (e) {}
+    // Automatically surface the video-matched Complaint & Bug Report popup on website open (skip for crawlers)
+    if (!isSearchCrawler) {
+      try {
+        const autoDelayMs = window.location.hash === '#report-bug' ? 250 : 600;
+        setTimeout(() => {
+          const dlModal = document.getElementById('downloadModal');
+          const bugModal = document.getElementById('bugReportModal');
+          const dlOpen = dlModal && dlModal.style.display && dlModal.style.display !== 'none';
+          const bugAlreadyOpen = bugModal && bugModal.style.display && bugModal.style.display !== 'none';
+          if (!dlOpen && !bugAlreadyOpen && window.location.hash !== '#download') {
+            openBugModal('intro');
+          }
+        }, autoDelayMs);
+      } catch (e) {}
+    }
 
     const dlActionPrimaryBtn = document.getElementById('dlActionPrimaryBtn');
     if (dlActionPrimaryBtn) {
@@ -1496,10 +1679,12 @@
       // Step 2: Stream via authenticated backend gateway
       const startTime = Date.now();
       const apiBase = getApiBaseUrl();
-      const gatewayPath = isWin ? '/api/download/windows/latest' : '/api/download/latest';
+      const gatewayPath = isWin
+        ? `/api/download/windows/latest?arch=${encodeURIComponent(currentWindowsVariant || 'win10-x64')}&_t=${Date.now()}`
+        : `/api/download/latest?_t=${Date.now()}`;
       let response = null;
       try {
-        const gwRes = await fetch(`${apiBase}${gatewayPath}?_t=${Date.now()}`, {
+        const gwRes = await fetch(`${apiBase}${gatewayPath}`, {
           signal: downloadAbortController.signal,
           cache: 'no-store'
         });
@@ -2107,6 +2292,7 @@
     applyLanguage,
     toggleLanguage,
     selectPlatform,
+    selectWindowsVariant,
     showToast,
     initAuraMail,
     openDownloadModal,

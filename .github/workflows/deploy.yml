@@ -42,7 +42,7 @@ jobs:
 
       - name: Wait for CDN propagation & Notify Bing IndexNow
         run: |
-          sleep 10
+          sleep 25
           PAYLOAD='{
             "host": "homegrocery.online",
             "key": "175fed07c749484a8e3c341a2fa1de1e",

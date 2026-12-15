@@ -90,7 +90,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Background Cosmic Aura Mesh */
+/* Background Cosmic Aura Mesh (GPU-optimized for Win7/Laptop & Modern Desktop) */
 .aura-bg-container {
   position: fixed;
   top: 0;
@@ -100,6 +100,7 @@ body {
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+  contain: layout style paint;
 }
 
 .aura-glow-primary {
@@ -107,10 +108,10 @@ body {
   top: -20%;
   left: 50%;
   transform: translateX(-50%);
-  width: 1000px;
-  height: 650px;
-  background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.22) 0%, rgba(6, 182, 212, 0.12) 40%, rgba(139, 92, 246, 0.05) 65%, transparent 75%);
-  filter: blur(70px);
+  width: 960px;
+  height: 600px;
+  background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.2) 0%, rgba(6, 182, 212, 0.11) 42%, rgba(139, 92, 246, 0.04) 65%, transparent 75%);
+  filter: blur(48px);
   will-change: transform;
 }
 
@@ -118,20 +119,20 @@ body {
   position: absolute;
   top: 40%;
   right: -10%;
-  width: 700px;
-  height: 700px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.14) 0%, rgba(59, 130, 246, 0.06) 50%, transparent 70%);
-  filter: blur(85px);
+  width: 640px;
+  height: 640px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, rgba(59, 130, 246, 0.05) 50%, transparent 70%);
+  filter: blur(54px);
 }
 
 .aura-glow-tertiary {
   position: absolute;
   bottom: -15%;
   left: -5%;
-  width: 800px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, rgba(37, 99, 235, 0.05) 55%, transparent 75%);
-  filter: blur(80px);
+  width: 720px;
+  height: 560px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, rgba(37, 99, 235, 0.04) 55%, transparent 75%);
+  filter: blur(52px);
 }
 
 /* Subtle Micro Grid Texture */
@@ -2247,17 +2248,25 @@ body {
 /* 2. Laptop Perspective (1024px to 1439px) */
 @media (min-width: 1024px) and (max-width: 1439px) {
   .container {
-    max-width: 1060px;
+    max-width: 1080px;
     padding: 0 24px;
+  }
+  .hero-section {
+    padding: 52px 0 44px 0;
   }
   .hero-title {
     font-size: 2.85rem;
   }
   .hero-subtitle {
     font-size: 1.05rem;
+    margin-bottom: 26px;
   }
   .phone-frame {
     width: 360px;
+  }
+  .download-hub-card {
+    padding: 36px 38px;
+    gap: 30px;
   }
 }
 
@@ -3244,4 +3253,73 @@ html.aura-motion .aura-reveal-in {
     opacity: 1 !important;
     filter: none !important;
   }
+}
+
+/* Windows Architecture & OS Variant Picker */
+.win-arch-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.win-arch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.win-arch-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.win-detected-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+
+.win-arch-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.win-arch-pill {
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(30, 41, 59, 0.55);
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  font-family: inherit;
+}
+
+.win-arch-pill:hover {
+  background: rgba(51, 65, 85, 0.78);
+  color: #ffffff;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.win-arch-pill.active {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.26), rgba(37, 99, 235, 0.32));
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 3px 12px rgba(14, 165, 233, 0.2);
 }

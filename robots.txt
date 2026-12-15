@@ -55,4 +55,3 @@ Allow: /
 
 # Canonical Sitemap
 Sitemap: https://homegrocery.online/sitemap.xml
-Host: https://homegrocery.online

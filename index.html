@@ -30,6 +30,10 @@
     <script>
       (function () {
         try {
+          var ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+          var isCrawler = /googlebot|google-inspectiontool|adsbot-google|apis-google|mediapartners-google|storebot-google|bingbot|bingpreview|msnbot|applebot|duckduckbot|baiduspider|yandexbot|slurp|oai-searchbot|gptbot|chatgpt-user|claudebot|perplexitybot|twitterbot|facebookexternalhit|whatsapp|telegrambot|linkedinbot/i.test(ua);
+          window.__hgIsSearchCrawler = isCrawler;
+
           var host = location.hostname;
           var apiBase = 'https://home-grocery-api.onrender.com';
           if (host === 'localhost' || host === '127.0.0.1') {
@@ -39,7 +43,7 @@
             }
           }
           window.__hgApiBase = apiBase;
-          if (typeof fetch === 'function') {
+          if (!isCrawler && typeof fetch === 'function') {
             window.__hgActivityPreloadPromise = fetch(apiBase + '/api/public/activity', { cache: 'no-cache' }).catch(function () { return null; });
             window.__hgContactFormPreloadPromise = fetch(apiBase + '/api/public/contact-form-config', { cache: 'no-cache' }).catch(function () { return null; });
           }
@@ -245,10 +249,10 @@
     }
     </script>
 
-    <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+    <!-- Google Fonts: Inter & Noto Sans Devanagari (Optimized 3-weight set for fast Googlebot & Win7 render) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
 
     <!-- AuraMail Theme Stylesheet -->
     <link rel="stylesheet" href="./assets/auramail.css" />
@@ -740,6 +744,31 @@
                   </svg>
                   <span data-i18n="platformWindowsTab">Windows PC (.exe) • Win 7–12</span>
                 </button>
+              </div>
+
+              <!-- Windows Architecture & Legacy Compatibility Picker (Shown when Windows tab active) -->
+              <div id="windowsArchBar" class="win-arch-bar" style="display: none;">
+                <div class="win-arch-head">
+                  <span class="win-arch-label" data-i18n="winArchTitle">संगणक प्रणाली निवडा (OS / CPU Architecture)</span>
+                  <span id="winDetectedBadge" class="win-arch-badge win-detected-badge">Auto: 64-bit</span>
+                </div>
+                <div class="win-arch-pills" role="group" aria-label="Windows Build Variant">
+                  <button type="button" class="win-arch-pill active" data-win-variant="win10-x64" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.selectWindowsVariant('win10-x64') : null">
+                    Win 10/11/12 (64-bit)
+                  </button>
+                  <button type="button" class="win-arch-pill" data-win-variant="win10-ia32" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.selectWindowsVariant('win10-ia32') : null">
+                    Win 10/11 (32-bit x86)
+                  </button>
+                  <button type="button" class="win-arch-pill" data-win-variant="win10-arm64" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.selectWindowsVariant('win10-arm64') : null">
+                    Win 11/12 (ARM64)
+                  </button>
+                  <button type="button" class="win-arch-pill" data-win-variant="win7-x64" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.selectWindowsVariant('win7-x64') : null">
+                    Windows 7 / 8 (64-bit)
+                  </button>
+                  <button type="button" class="win-arch-pill" data-win-variant="win7-ia32" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.selectWindowsVariant('win7-ia32') : null">
+                    Windows 7 / 8 (32-bit)
+                  </button>
+                </div>
               </div>
 
               <div class="release-badge-row">
@@ -1314,7 +1343,7 @@
         <h2>Home Grocery — घरगुती किराणा यादी</h2>
         <p>संपूर्ण परस्परसंवादी अनुभवासाठी कृपया JavaScript सक्षम करा किंवा थेट सुरक्षित गेटवेद्वारे डाऊनलोड करा:</p>
         <p style="margin-top: 16px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-          <a href="https://home-grocery-api.onrender.com/api/download/latest" style="color: #06b6d4; font-weight: bold; text-decoration: underline;">
+          <a href="https://home-grocery-api.onrender.com/api/download/latest" rel="nofollow noopener" style="color: #06b6d4; font-weight: bold; text-decoration: underline;">
             Android APK डाऊनलोड करा (v1.0.3 Build 7 • 7.47 MB)
           </a>
           <a href="./android-apk/" style="color: #93c5fd; font-weight: bold; text-decoration: underline;">Android APK Guide</a>
