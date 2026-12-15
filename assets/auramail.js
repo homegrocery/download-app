@@ -565,23 +565,14 @@
   let announcementsEventSource = null;
   let lastAnnouncementsEtag = null;
   let lastRealtimeSyncAt = 0;
-  let bugAutoShownInTab = false;
-  const BUG_POPUP_SESSION_KEY = 'hg_bug_auto_shown_v1';
+  let bugAutoShownInPage = false;
 
   function hasShownAutoBugPopup() {
-    if (bugAutoShownInTab) return true;
-    try {
-      return sessionStorage.getItem(BUG_POPUP_SESSION_KEY) === '1';
-    } catch (e) {
-      return false;
-    }
+    return bugAutoShownInPage;
   }
 
   function markAutoBugPopupShown() {
-    bugAutoShownInTab = true;
-    try {
-      sessionStorage.setItem(BUG_POPUP_SESSION_KEY, '1');
-    } catch (e) {}
+    bugAutoShownInPage = true;
   }
 
   let contactFormConfig = {
@@ -1782,7 +1773,7 @@
       bugForm.onsubmit = submitBugReportForm;
     }
 
-    // Deep-linked #report-bug opens immediately; normal visits show Bug Report window once after 30s
+    // Deep-linked #report-bug opens immediately; normal visits show Bug Report window once per page visit after 3s
     if (!isSearchCrawler) {
       try {
         if (window.location.hash === '#report-bug') {
@@ -1795,18 +1786,18 @@
               openBugModal('intro');
             }
           }, 250);
-        } else if (!hasShownAutoBugPopup() && window.location.hash !== '#download') {
+        } else if (!hasShownAutoBugPopup()) {
           setTimeout(() => {
             if (hasShownAutoBugPopup()) return;
             const dlModal = document.getElementById('downloadModal');
             const bugModal = document.getElementById('bugReportModal');
             const dlOpen = dlModal && dlModal.style.display && dlModal.style.display !== 'none';
             const bugAlreadyOpen = bugModal && bugModal.style.display && bugModal.style.display !== 'none';
-            if (!dlOpen && !bugAlreadyOpen && !isDownloadRunning && window.location.hash !== '#download') {
+            if (!dlOpen && !bugAlreadyOpen && !isDownloadRunning) {
               markAutoBugPopupShown();
               openBugModal('intro');
             }
-          }, 30000);
+          }, 3000);
         }
       } catch (e) {}
     }
