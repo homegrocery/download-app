@@ -363,12 +363,9 @@
             <span class="lang-text">मराठी</span>
           </button>
 
-          <!-- Desktop CTAs: Redirect cleanly to /android/ and /software/ -->
-          <a href="./android/" class="shimmer-btn" style="padding: 9px 16px; font-size: 0.86rem;">
-            <span data-i18n="navCta">Get APK</span>
-          </a>
-          <a href="./software/" class="shimmer-btn shimmer-btn-software" style="padding: 9px 16px; font-size: 0.86rem;">
-            <span data-i18n="navCtaSoftware">Get Software</span>
+          <!-- Desktop CTA: Scrolls cleanly to #download portal section -->
+          <a href="#download" class="shimmer-btn" style="padding: 9px 18px; font-size: 0.88rem;">
+            <span data-i18n="navCta">डाऊनलोड</span>
           </a>
 
           <!-- Mobile Hamburger 3-Bar Button -->
@@ -389,11 +386,8 @@
         <a href="#faq" data-i18n="navFaq">प्रश्नोत्तरे</a>
         <a href="#report-bug" class="report-bug-trigger" data-i18n="navReportBug">तक्रार / बग</a>
         <a href="./privacy/" data-i18n="navPrivacy">गोपनीयता धोरण</a>
-        <a href="./android/" class="shimmer-btn" style="margin-top: 8px; text-align: center;">
-          <span data-i18n="heroDownloadBtn">Get APK (Android)</span>
-        </a>
-        <a href="./software/" class="shimmer-btn shimmer-btn-software" style="text-align: center;">
-          <span data-i18n="heroSoftwareBtn">Get Software (Windows)</span>
+        <a href="#download" class="shimmer-btn" style="margin-top: 8px; text-align: center;">
+          <span data-i18n="navCta">डाऊनलोड</span>
         </a>
       </div>
     </header>
@@ -417,21 +411,13 @@
           </p>
 
           <div class="hero-cta-group">
-            <a href="./android/" class="shimmer-btn" id="heroDownloadBtn">
+            <a href="#download" class="shimmer-btn" id="heroDownloadBtn">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span data-i18n="heroDownloadBtn">Get APK (Android)</span>
-            </a>
-
-            <a href="./software/" class="shimmer-btn shimmer-btn-software" id="heroSoftwareBtn">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                <line x1="8" y1="21" x2="16" y2="21"></line>
-                <line x1="12" y1="17" x2="12" y2="21"></line>
-              </svg>
-              <span data-i18n="heroSoftwareBtn">Get Software (Windows)</span>
+              <span data-i18n="heroDownloadBtn">डाऊनलोड (Android / Windows)</span>
             </a>
 
             <a href="#features" class="btn-glass">
@@ -918,8 +904,8 @@
     <!-- Mobile Bottom 3-Bar Floating Navigation Dock (Vivo & Mobile Perspective) -->
     <nav class="mobile-bottom-bar" aria-label="Mobile Quick Navigation">
       <a href="#hero" data-i18n="mobNavHome">🏠 मुख्य</a>
-      <a href="./android/" class="active-cta" data-i18n="mobNavApk">📲 Get APK</a>
-      <a href="./software/" data-i18n="mobNavSoft">💻 Get Software</a>
+      <a href="#features" data-i18n="mobNavFeat">✨ वैशिष्ट्ये</a>
+      <a href="#download" class="active-cta" data-i18n="mobNavDl">⬇️ डाऊनलोड</a>
     </nav>
 
     <!-- 7. UNIFIED AURAMAIL FOOTER -->
