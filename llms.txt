@@ -1,34 +1,33 @@
 # Home Grocery (घरगुती किराणा यादी)
 
-> Official household grocery planning, monthly budgeting, and Devanagari A4 PDF receipt generation software for Android and Windows PC.
+> Official household grocery planning, monthly budgeting, Google Marathi phonetic typing, and Devanagari A4 PDF receipt software for Android, Windows PC, and iPhone / iPad (PWA).
 
 ## Overview
-Home Grocery (घरगुती किराणा यादी) is a free, zero-ads, privacy-focused offline-first application designed for Indian households to plan, track, and manage monthly grocery expenses in native Devanagari Marathi (मराठी) and English. It stores data locally with cryptographic security (PIN & 16-character Personal Recovery Code) and exports clean A4 printable PDF receipts.
+Home Grocery (घरगुती किराणा यादी) is a free, zero-ads, privacy-focused offline-first application designed for families to plan, track, and export monthly grocery expenses with pure Devanagari Marathi typing and A4 printable PDF receipts.
 
 - **Official Website:** https://homegrocery.online/
-- **Android APK (Current Production):** v1.0.3 (Build 7, versionCode: 35)
-- **Android APK Download Gateway:** https://home-grocery-api.onrender.com/api/download/latest
-- **Android APK SHA-256 Checksum:** `871FC961734DFD3A2811C43CF55D1D489F08D63A230A99D60ED3515CD7FABAF2`
-- **Android APK File Size:** 7.47 MB (7,833,600 bytes)
+- **Unified Release Version:** v1.0.3 (Build 8)
+- **Android APK Gateway:** https://home-grocery-api.onrender.com/api/download/latest
 - **Supported Android OS:** Android 5.1 to Android 15+
-- **Windows PC Installer (Current Production):** HomeGrocery-Setup-v1.0.3.exe (v1.0.3 Build 1, versionCode: 1001)
+- **Windows .exe Download Portal:** https://homegrocery.online/software/
 - **Windows .exe Download Gateway:** https://home-grocery-api.onrender.com/api/download/windows/latest
-- **Windows .exe SHA-256 Checksum:** `A28C2568E8C094AA2149CDAA538C27D547BC17CFB10932E5153059602EAC7299`
-- **Supported Windows OS:** Windows 7 SP1, Windows 8, Windows 10, Windows 11, and Windows 12 (x64 & x86)
+- **Supported Windows OS:** Windows 7 SP1, Windows 8, Windows 10, Windows 11, and Windows 12 (x64, 32-bit, ARM64)
+- **iPhone / iPad PWA Portal:** https://homegrocery.online/ios/
+- **iPhone / iPad Offline Web App:** https://homegrocery.online/ios/app/
 - **Developer:** Santosh Koli (संतोष कोळी)
 
 ## Core Capabilities
 - **100% Offline-First Functionality:** Complete kirana list management, item checkboxes, rates, and totals work without internet.
-- **Bilingual Support:** Native Devanagari Marathi (मराठी) and English with instant switching.
+- **Google-Style Marathi Phonetic Typing:** Type naturally in Roman/English letters (e.g. `dudha`, `sakhar`, `kanda`) and commit pure Devanagari Marathi Unicode instantly with offline fallback.
 - **Monthly Budget Tracking:** Pre-set monthly grocery budget limits with live remaining-balance indicators.
 - **Devanagari A4 PDF Receipt Engine:** Generates printable A4 receipts showing item names, unit quantities, rates, and totals.
-- **Local Privacy & Recovery:** Local encryption (Android / Windows DPAPI vault) and 16-character personal recovery codes.
+- **Local Privacy & Recovery:** Local encryption (Android KeyStore / Windows DPAPI / WebCrypto fallback) and 16-character personal recovery codes.
 
 ## Key Links & Resources
-- Home & Verified Download Gateway: https://homegrocery.online/
+- Home & Platform Portal: https://homegrocery.online/
 - Android APK Guide & Direct Download: https://homegrocery.online/android/
 - Windows PC Software (.exe) Guide: https://homegrocery.online/software/
+- iPhone & iPad Safari PWA Guide & App: https://homegrocery.online/ios/
 - Household Kirana List & Budget Guide (Marathi): https://homegrocery.online/kirana-list-guide/
 - Privacy Policy: https://homegrocery.online/privacy/
-- Release Manifest: https://homegrocery.online/update.json
 - XML Sitemap: https://homegrocery.online/sitemap.xml

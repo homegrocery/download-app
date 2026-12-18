@@ -1,0 +1,38 @@
+{
+  "name": "घरगुती किराणा यादी — Home Grocery",
+  "short_name": "किराणा यादी",
+  "description": "स्मार्ट व १००% ऑफलाइन मराठी किराणा यादी व मासिक बजेट अ‍ॅप (iPhone / iPad PWA)",
+  "id": "/ios/app/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#172554",
+  "theme_color": "#172554",
+  "lang": "mr-IN",
+  "categories": [
+    "shopping",
+    "productivity",
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "./brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./brand/home-grocery-logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./brand/home-grocery-og.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

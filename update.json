@@ -1,14 +1,14 @@
 {
   "version": "1.0.3",
-  "versionCode": 35,
-  "build": 7,
+  "versionCode": 36,
+  "build": 8,
   "packageId": "com.homegrocery.app",
-  "isMandatory": true,
-  "minSupportedBuild": 5,
-  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.3-build7.apk",
-  "apkSize": 7833600,
-  "sha256": "871FC961734DFD3A2811C43CF55D1D489F08D63A230A99D60ED3515CD7FABAF2",
-  "releaseNotes": "Home Grocery v1.0.3 (Build 7) Production Release - Synced PIN validation across recovery and login, cold-start resilience, and production security enhancements",
-  "releaseNotesMr": "घरगुती किराणा यादी v1.0.3 (Build 7) अधिकृत उत्पादन आवृत्ती - अद्ययावत पिन सुरक्षा, जलद सर्व्हर कनेक्शन आणि अधिकृत उत्पादन आवृत्ती",
-  "publishedAt": "2026-12-03T18:15:00.000Z"
+  "isMandatory": false,
+  "minSupportedBuild": 1,
+  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.3-build8.apk",
+  "apkSize": 7921231,
+  "sha256": "D9D04AB6B1AA97C5821B8573A403D5AEFCC5F6142607F6675EC3FBF9560ABF92",
+  "releaseNotes": "Home Grocery v1.0.3 (Build 8) Production Release - Google Marathi phonetic typing, pure Marathi interface, synced multi-platform upgrades, and icon/PWA enhancements",
+  "releaseNotesMr": "घरगुती किराणा यादी v1.0.3 (Build 8) अधिकृत उत्पादन आवृत्ती - Google मराठी टायपिंग, संपूर्ण मराठी इंटरफेस, अद्ययावत सुरक्षा आणि सर्व प्लॅटफॉर्मवर सिंक केलेली आवृत्ती",
+  "publishedAt": "2026-12-16T05:54:20.000Z"
 }

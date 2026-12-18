@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="mr" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Get iPhone / iOS PWA — Home Grocery (v1.0.3 Build 8) | घरगुती किराणा यादी</title>
+    <meta name="title" content="Get iPhone / iOS PWA — Home Grocery (v1.0.3 Build 8) | घरगुती किराणा यादी" />
+    <meta name="description" content="Install Home Grocery (घरगुती किराणा यादी) free on iPhone &amp; iPad via Safari Progressive Web App (PWA) v1.0.3 (Build 8). 100% offline Marathi kirana list, Google Marathi typing, monthly budget, and A4 PDF receipts." />
+    <meta name="keywords" content="Home Grocery iPhone, Home Grocery iOS PWA, घरगुती किराणा यादी iPhone, Kirana List App iOS Safari, Marathi Grocery PWA App, Santosh Koli" />
+    <meta name="author" content="Santosh Koli" />
+    <meta name="publisher" content="Santosh Koli" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="msvalidate.01" content="175fed07c749484a8e3c341a2fa1de1e" />
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+    <script>
+      if (location.protocol === 'http:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+      }
+    </script>
+    <link rel="canonical" href="https://homegrocery.online/ios/" />
+    <link rel="alternate" hreflang="mr-IN" href="https://homegrocery.online/ios/" />
+    <link rel="alternate" hreflang="en-IN" href="https://homegrocery.online/ios/" />
+    <link rel="alternate" hreflang="x-default" href="https://homegrocery.online/ios/" />
+    <link rel="preconnect" href="https://home-grocery-api.onrender.com" crossorigin />
+    <link rel="dns-prefetch" href="https://home-grocery-api.onrender.com" />
+    <script>
+      (function () {
+        try {
+          var ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+          var isCrawler = /googlebot|google-inspectiontool|adsbot-google|apis-google|mediapartners-google|storebot-google|bingbot|bingpreview|msnbot|applebot|duckduckbot|baiduspider|yandexbot|slurp|oai-searchbot|gptbot|chatgpt-user|claudebot|perplexitybot|twitterbot|facebookexternalhit|whatsapp|telegrambot|linkedinbot/i.test(ua);
+          window.__hgIsSearchCrawler = isCrawler;
+
+          var host = location.hostname;
+          var primaryBase = 'https://home-grocery-api.onrender.com';
+          var endpoints = [primaryBase];
+          var apiBase = primaryBase;
+          if (host === 'localhost' || host === '127.0.0.1') {
+            var override = new URLSearchParams(location.search).get('api');
+            if (override && /^https?:\/\//i.test(override)) {
+              apiBase = override.replace(/\/+$/, '');
+              endpoints = [apiBase];
+            }
+          } else {
+            try {
+              var remembered = sessionStorage.getItem('hg_active_api_base');
+              if (remembered && endpoints.indexOf(remembered) !== -1) apiBase = remembered;
+            } catch (e) {}
+          }
+          window.__hgApiEndpoints = endpoints;
+          window.__hgApiBase = apiBase;
+          if (!isCrawler && typeof fetch === 'function') {
+            window.__hgActivityPreloadPromise = fetch(apiBase + '/api/public/activity', { cache: 'no-cache' }).catch(function () { return null; });
+            window.__hgContactFormPreloadPromise = fetch(apiBase + '/api/public/contact-form-config', { cache: 'no-cache' }).catch(function () { return null; });
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Open Graph / WhatsApp / Telegram Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://homegrocery.online/ios/" />
+    <meta property="og:site_name" content="Home Grocery (घरगुती किराणा यादी)" />
+    <meta property="og:title" content="Get iPhone / iOS PWA — Home Grocery (v1.0.3 Build 8) | घरगुती किराणा यादी" />
+    <meta property="og:description" content="Launch &amp; install Home Grocery on iPhone &amp; iPad as an offline Progressive Web App (PWA) with Google Marathi typing and A4 PDF receipts." />
+    <meta property="og:image" content="https://homegrocery.online/brand/home-grocery-og.png" />
+    <meta property="og:image:secure_url" content="https://homegrocery.online/brand/home-grocery-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Home Grocery Logo (घरगुती किराणा यादी)" />
+    <meta property="og:locale" content="mr_IN" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <!-- Twitter / X Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://homegrocery.online/ios/" />
+    <meta name="twitter:title" content="Home Grocery iPhone / iOS PWA (v1.0.3 Build 8)" />
+    <meta name="twitter:description" content="Install Home Grocery on iPhone &amp; iPad via Safari Add to Home Screen. 100% offline Marathi kirana list &amp; budget tracker." />
+    <meta name="twitter:image" content="https://homegrocery.online/brand/home-grocery-og.png" />
+
+    <!-- Favicon & iPhone Home Screen Icons -->
+    <meta name="theme-color" content="#070b14" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="घरगुती किराणा" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../brand/home-grocery-logo-192.png" />
+    <link rel="icon" type="image/svg+xml" href="../grocery-icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../brand/apple-touch-icon.png" />
+    <link rel="manifest" href="./app/manifest.webmanifest" />
+
+    <!-- Structured Data (WebApplication + Breadcrumb) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Home Grocery — घरगुती किराणा यादी iPhone / iOS PWA",
+          "operatingSystem": "iOS 14+, iPadOS 14+, Safari",
+          "applicationCategory": "LifestyleApplication",
+          "softwareVersion": "1.0.3 (Build 8)",
+          "url": "https://homegrocery.online/ios/",
+          "installUrl": "https://homegrocery.online/ios/app/",
+          "author": { "@type": "Person", "name": "Santosh Koli" },
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://homegrocery.online/" },
+            { "@type": "ListItem", "position": 2, "name": "iPhone / iOS PWA", "item": "https://homegrocery.online/ios/" }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Google Fonts (Non-blocking for instant First Paint) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Shared AuraMail Theme Stylesheet -->
+    <link rel="stylesheet" href="../assets/auramail.css?v=20261216a" />
+  </head>
+  <body data-hg-page="ios">
+    <!-- Background Cosmic Aura Mesh -->
+    <div class="aura-bg-container" aria-hidden="true">
+      <div class="aura-glow-primary"></div>
+      <div class="aura-glow-secondary"></div>
+      <div class="aura-glow-tertiary"></div>
+      <div class="aura-grid-texture"></div>
+    </div>
+
+    <!-- Live Announcements Marquee -->
+    <div id="liveAnnouncementBar" class="announcement-bar" role="region" aria-label="Announcement" style="display: none;">
+      <div class="announcement-badge-fixed">
+        <span class="pulse-dot"></span>
+        <span data-i18n="announcementBadge">ताज्या घडामोडी</span>
+      </div>
+      <div class="announcement-track-wrapper">
+        <div class="announcement-fade-left"></div>
+        <div class="announcement-fade-right"></div>
+        <div id="announcementMarqueeTrack" class="announcement-marquee-track"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('hg_announcements_cache');
+          if (!raw) return;
+          var list = JSON.parse(raw);
+          if (!Array.isArray(list) || list.length === 0) return;
+          var bar = document.getElementById('liveAnnouncementBar');
+          var track = document.getElementById('announcementMarqueeTrack');
+          if (!bar || !track) return;
+          var lang = localStorage.getItem('hg_lang') === 'en' ? 'en' : 'mr';
+          var valid = list.filter(function (item) {
+            if (!item) return false;
+            var t = lang === 'mr' ? (item.titleMr || item.title_mr || item.title || item.titleEn) : (item.title || item.titleEn || item.titleMr || item.title_mr);
+            var c = lang === 'mr' ? (item.contentMr || item.content_mr || item.content || item.contentEn) : (item.content || item.contentEn || item.contentMr || item.content_mr);
+            return Boolean(t || c);
+          });
+          if (valid.length === 0) return;
+          var items = valid.length === 1 ? valid.concat(valid, valid, valid) : (valid.length === 2 ? valid.concat(valid, valid) : valid.concat(valid));
+          var frag = document.createDocumentFragment();
+          items.forEach(function (item) {
+            var row = document.createElement('div');
+            row.className = 'marquee-item';
+            var pill = document.createElement('span');
+            pill.className = 'marquee-pill';
+            pill.textContent = String(item.category || 'NOTICE').toUpperCase();
+            row.appendChild(pill);
+            var t = lang === 'mr' ? (item.titleMr || item.title_mr || item.title || item.titleEn || '') : (item.title || item.titleEn || item.titleMr || item.title_mr || '');
+            var c = lang === 'mr' ? (item.contentMr || item.content_mr || item.content || item.contentEn || '') : (item.content || item.contentEn || item.contentMr || item.content_mr || '');
+            var txt = document.createElement('span');
+            txt.textContent = (c && t) ? (t + ' — ' + c) : (t || c);
+            row.appendChild(txt);
+            var star = document.createElement('span');
+            star.className = 'marquee-star';
+            star.setAttribute('aria-hidden', 'true');
+            star.textContent = '✦';
+            row.appendChild(star);
+            frag.appendChild(row);
+          });
+          track.innerHTML = '';
+          var sp = Number(localStorage.getItem('hg_announcement_speed_sec'));
+          if (sp >= 6 && sp <= 90) track.style.setProperty('--announcement-duration', Math.round(sp) + 's');
+          track.appendChild(frag);
+          bar.style.display = 'flex';
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Sticky Glass Navbar -->
+    <header class="site-nav" role="banner">
+      <div class="container">
+        <a href="../" class="nav-brand" aria-label="Home Grocery Home">
+          <div class="brand-icon-wrapper">
+            <img src="../brand/home-grocery-logo-192.png" alt="Home Grocery Logo" width="42" height="42" />
+          </div>
+          <span>Home Grocery</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="../" data-i18n="navHome">मुख्य पृष्ठ</a>
+          <a href="../android/" data-i18n="navAndroid">Android APK</a>
+          <a href="../software/" data-i18n="navSoftware">Windows (.exe)</a>
+          <a href="./" style="color: var(--text-white); font-weight: 700;" data-i18n="navIos">iPhone (PWA)</a>
+          <a href="../kirana-list-guide/" data-i18n="navKiranaGuide">किराणा गाइड</a>
+          <a href="#report-bug" class="report-bug-trigger" data-i18n="navReportBug">तक्रार / बग</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="langToggleBtn" class="lang-toggle-btn" aria-label="Switch Language">
+            <span class="lang-badge">MR</span>
+            <span class="lang-text">मराठी</span>
+          </button>
+
+          <a href="./app/" class="shimmer-btn shimmer-btn-ios" style="padding: 9px 18px; font-size: 0.88rem;">
+            <span data-i18n="iosNavLaunch">ॲप उघडा</span>
+          </a>
+
+          <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer">
+            <span class="bar-line"></span>
+            <span class="bar-line"></span>
+            <span class="bar-line"></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-label="Mobile Navigation">
+        <a href="../" data-i18n="navHome">मुख्य पृष्ठ</a>
+        <a href="../android/" data-i18n="navAndroid">Android APK</a>
+        <a href="../software/" data-i18n="navSoftware">Windows (.exe)</a>
+        <a href="./" data-i18n="navIos">iPhone (PWA)</a>
+        <a href="../kirana-list-guide/" data-i18n="navKiranaGuide">किराणा गाइड</a>
+        <a href="#report-bug" class="report-bug-trigger" data-i18n="navReportBug">तक्रार / बग</a>
+        <a href="../privacy/" data-i18n="navPrivacy">गोपनीयता धोरण</a>
+        <a href="./app/" class="shimmer-btn shimmer-btn-ios" style="margin-top: 8px; text-align: center;">
+          <span data-i18n="iosLaunchBtn">🚀 iPhone ॲप उघडा (PWA)</span>
+        </a>
+      </div>
+    </header>
+
+    <main role="main">
+      <!-- 1. DEDICATED IPHONE / IOS PWA HERO -->
+      <section class="topic-hero">
+        <div class="container">
+          <div style="margin-bottom: 18px;">
+            <a href="../" class="ios-back-pill">
+              <span>←</span>
+              <span data-i18n="iosBackBtn">मुख्य वेबसाइटवर परत जा (Back)</span>
+            </a>
+          </div>
+
+          <div class="hero-pill" style="margin: 0 auto 20px;">
+            <span class="hero-pill-dot"></span>
+            <span data-i18n="iosHeroPill">iPhone व iPad PWA • v1.0.3 (Build 8) • App Store शिवाय</span>
+          </div>
+
+          <h1 class="hero-title" style="max-width: 840px; margin: 0 auto 18px;">
+            <span data-i18n="iosHeroTitle1">iPhone आणि iPad साठी</span><br />
+            <span class="gradient-text" data-i18n="iosHeroTitleGrad">ऑफलाइन Home Grocery PWA</span>
+          </h1>
+
+          <p class="hero-subtitle" style="max-width: 740px; margin: 0 auto 26px;" data-i18n="iosHeroDesc">
+            कोणत्याही App Store डाउनलोडशिवाय तुमच्या iPhone वर थेट Safari मधून 'Add to Home Screen' करा आणि Android व Windows सारखाच संपूर्ण मराठी किराणा यादी, Google मराठी टायपिंग, मासिक बजेट आणि A4 PDF अनुभव घ्या.
+          </p>
+
+          <div class="hero-cta-group" style="justify-content: center; margin-bottom: 22px;">
+            <a href="./app/" id="launchIosPwaBtn" class="shimmer-btn shimmer-btn-ios" style="padding: 15px 30px; font-size: 1.02rem;">
+              <span data-i18n="iosLaunchBtn">🚀 iPhone ॲप उघडा (PWA)</span>
+            </a>
+
+            <a href="#install-guide" class="btn-glass">
+              <span data-i18n="iosHowToBtn">📲 Home Screen वर कसे जोडावे?</span>
+            </a>
+          </div>
+
+          <div class="portal-security-pills" style="justify-content: center;">
+            <span class="enc-chip">🍎 iOS 14+ &amp; iPadOS Ready</span>
+            <span class="enc-chip enc-chip-cyan">⚡ 100% Offline Service Worker</span>
+            <span class="enc-chip enc-chip-indigo">🔒 WebCrypto &amp; AES-256 Backup</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. IPHONE PWA LAUNCH CARD & SAFARI INSTALL GUIDE -->
+      <section class="download-section" id="install-guide" style="padding-top: 12px;">
+        <div class="container">
+          <div class="download-hub-card">
+            <div class="download-left">
+              <div class="release-badge-row">
+                <span class="channel-pill">IPHONE / IPAD PWA</span>
+                <span class="version-pill" id="iosPwaVersionBadge">v1.0.3 (Build 8)</span>
+                <span class="channel-pill" id="iosPwaStatusBadge" style="background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35);">
+                  OFFLINE READY
+                </span>
+              </div>
+
+              <h2 class="download-title" data-i18n="iosHubTitle">iPhone वर Home Grocery कसे वापरावे?</h2>
+              <p class="download-desc" data-i18n="iosHubDesc">
+                खालील 'Launch iPhone App' बटण दाबा — उघडलेल्या ॲपमध्ये तुम्ही थेट Google मराठी टायपिंगसह किराणा यादी बनवू शकता, PDF सेव्ह करू शकता आणि हवे तेव्हा '← परत' बटणाने मागे येऊ शकता.
+              </p>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                <a href="./app/" class="shimmer-btn shimmer-btn-ios" style="padding: 15px 28px; font-size: 1rem;">
+                  <span data-i18n="iosLaunchBtn">🚀 iPhone ॲप उघडा (PWA)</span>
+                </a>
+                <button type="button" id="iosCopyShareBtn" class="sha-copy-btn" style="padding: 12px 18px; font-size: 0.88rem;">
+                  <span data-i18n="iosShareBtn">🔗 Safari लिंक कॉपी / शेअर करा</span>
+                </button>
+                <a href="../" class="ios-back-pill" style="padding: 11px 18px;">
+                  <span>←</span>
+                  <span data-i18n="iosBackShort">परत जा (Back)</span>
+                </a>
+              </div>
+
+              <div class="sha-box" style="margin-top: 8px;">
+                <div class="sha-header">
+                  <span class="sha-title">PWA Live Endpoint &amp; Offline Shell</span>
+                </div>
+                <div class="sha-hash-code">https://homegrocery.online/ios/app/ • v1.0.3 (Build 8)</div>
+              </div>
+            </div>
+
+            <!-- iOS Safari Scan / Quick Access Card -->
+            <div class="download-qr-card">
+              <div class="qr-box">
+                <svg viewBox="0 0 100 100" fill="#070b14" aria-label="Home Grocery iPhone PWA Icon">
+                  <rect x="10" y="10" width="80" height="80" rx="18" fill="#172554"/>
+                  <rect x="24" y="22" width="52" height="56" rx="10" fill="#ffffff"/>
+                  <path d="M36 44 L50 31 L64 44 V66 H36 Z" fill="#06b6d4"/>
+                  <rect x="44" y="51" width="12" height="15" rx="2" fill="#172554"/>
+                  <circle cx="50" cy="72" r="3" fill="#64748b"/>
+                </svg>
+              </div>
+              <div class="qr-caption" data-i18n="iosQrCaption">Safari ब्राउझरमध्ये उघडा आणि Home Screen वर जोडा</div>
+              <div style="font-size: 0.76rem; color: #64748b;">
+                <span data-i18n="qrDirectUrlLabel">थेट URL:</span> <code>homegrocery.online/ios/app/</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-STEP IPHONE INSTALL GUIDE & FEATURES GRID -->
+          <div class="topic-grid">
+            <article class="topic-card">
+              <h2 data-i18n="iosInstallTitle">📲 Safari मध्ये Add to Home Screen (३ पायऱ्या)</h2>
+              <ol>
+                <li>iPhone वर हा पेज किंवा <strong>Open iPhone App</strong> <strong>Safari</strong> ब्राउझरमध्ये उघडा.</li>
+                <li>खालच्या किंवा वरच्या बारमधील <strong>Share (□↑)</strong> आयकॉनवर टॅप करा आणि खाली स्क्रोल करून <strong>"Add to Home Screen"</strong> निवडा.</li>
+                <li>उजव्या कोपऱ्यातील <strong>"Add"</strong> दाबा — आता तुमच्या iPhone होम स्क्रीनवर Home Grocery चा आयकॉन येईल आणि ॲप १००% ऑफलाइन चालेल!</li>
+              </ol>
+            </article>
+
+            <article class="topic-card">
+              <h2>⌨️ Google मराठी टायपिंग व संपूर्ण मराठी अनुभव</h2>
+              <p>iPhone PWA मध्येही Android APK आणि Windows प्रमाणेच सर्व सुविधा उपलब्ध आहेत:</p>
+              <ul>
+                <li>✨ इंग्रजीत उच्चार लिहा (उदा. <code>dudha</code>, <code>sakhar</code>) → Space दाबताच आपोआप मराठी शब्द!</li>
+                <li>📶 इंटरनेट नसतानाही यादी तयार करणे, टिक करणे आणि बजेट पाहणे अखंड सुरू राहते</li>
+                <li>🔁 Live PWA Auto-Update — नवीन अपडेट आल्यावर एका टॅपमध्ये अद्ययावत होते</li>
+              </ul>
+            </article>
+
+            <article class="topic-card">
+              <h2>🧾 A4 PDF पावती आणि सुरक्षित बॅकअप</h2>
+              <ul>
+                <li>📄 iPhone Share Sheet द्वारे थेट WhatsApp वर A4 देवनागरी PDF पाठवा किंवा AirPrint ने प्रिंट काढा</li>
+                <li>🔒 WebCrypto ECDSA डिव्हाइस सुरक्षा आणि AES-256-GCM <code>.hgb</code> एन्क्रिप्टेड बॅकअप</li>
+                <li>🔙 ॲपच्या हेडर आणि मेनूमध्ये कधीही वेबसाइटवर परत येण्यासाठी <strong>← परत</strong> बटण</li>
+              </ul>
+            </article>
+
+            <article class="topic-card">
+              <h2>🔄 इतर प्लॅटफॉर्म हवेत का?</h2>
+              <p>Android स्मार्टफोन किंवा Windows 7–12 संगणकासाठी अधिकृत आवृत्ती निवडण्यासाठी खाली जा:</p>
+              <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px;">
+                <a href="../android/" class="shimmer-btn" style="padding: 10px 18px; font-size: 0.86rem;">
+                  <span data-i18n="portalAndroidBtn">Get APK →</span>
+                </a>
+                <a href="../software/" class="shimmer-btn shimmer-btn-software" style="padding: 10px 18px; font-size: 0.86rem;">
+                  <span data-i18n="portalWindowsBtn">Get Software →</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand-col">
+            <a href="../" class="nav-brand">
+              <div class="brand-icon-wrapper">
+                <img src="../brand/home-grocery-logo-192.png" alt="Home Grocery Logo" width="42" height="42" />
+              </div>
+              <span>Home Grocery</span>
+            </a>
+            <p class="footer-desc" data-i18n="footerDesc">
+              कुटुंबाच्या दैनंदिन किराणा खर्चाचे अचूक नियोजन आणि डिजिटल नोंदी ठेवण्यासाठी अधिकृत व विश्वासार्ह भारतीय ॲप.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title" data-i18n="footerCol1">उत्पादन</h3>
+            <ul class="footer-links">
+              <li><a href="../" data-i18n="navHome">मुख्य पृष्ठ</a></li>
+              <li><a href="../android/" data-i18n="footerAndroidGuide">Android APK गाइड</a></li>
+              <li><a href="../software/" data-i18n="footerWindowsGuide">Windows PC (.exe)</a></li>
+              <li><a href="./" data-i18n="footerIosGuide">iPhone / iOS (PWA)</a></li>
+              <li><a href="../kirana-list-guide/" data-i18n="footerKiranaGuide">किराणा यादी व बजेट गाइड</a></li>
+              <li><a href="#report-bug" class="report-bug-trigger" data-i18n="navReportBug">तक्रार व बग नोंदवा</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title" data-i18n="footerCol2">सुरक्षा व कायदेशीर</h3>
+            <ul class="footer-links">
+              <li><a href="../privacy/" data-i18n="navPrivacy">गोपनीयता धोरण</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title" data-i18n="footerCol3">सपोर्ट व संपर्क</h3>
+            <ul class="footer-links">
+              <li style="color: #cbd5e1; font-weight: 600;" data-i18n="footerDev">संतोष कोळी (Santosh Koli)</li>
+              <li>
+                <a href="#report-bug" id="supportMailLink" rel="noopener noreferrer" style="color: var(--accent-cyan-light); white-space: nowrap; font-size: 0.86rem; text-decoration: underline; display: inline-flex; align-items: center; gap: 6px;">
+                  <span>📩</span> <span data-i18n="footerContactUs">Contact Us (संपर्क करा)</span> <span style="font-size: 0.75rem;">↗</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 Home Grocery (घरगुती किराणा यादी). Developed by Santosh Koli. <span data-i18n="footerRights">सर्व हक्क राखीव.</span></p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- COMPLAINT & BUG REPORT WINDOW MODAL -->
+    <div id="bugReportModal" class="bug-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bugModalTitle" style="display: none;">
+      <div class="bug-modal-card">
+        <button type="button" id="bugModalCloseBtn" class="bug-close-btn" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.closeBugModal() : null" aria-label="Close Bug Report Window">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <div id="bugIntroView" class="bug-view">
+          <div class="bug-header-row">
+            <span class="bug-alert-icon" aria-hidden="true">🚨</span>
+            <h3 id="bugModalTitle" class="bug-modal-title" data-i18n="bugIntroTitle">बग / व्हाईट स्क्रीन / तक्रार नोंदवा</h3>
+          </div>
+          <p class="bug-intro-text" data-i18n="bugIntroLine1">
+            जर डाऊनलोड लिंक काम करत नसेल, ॲपमध्ये व्हाईट स्क्रीन किंवा त्रुटी येत असेल, किंवा iPhone / Windows / Android बग असल्यास,
+          </p>
+          <p class="bug-intro-text" data-i18n="bugIntroLine2">
+            खालील बटणावरून थेट तक्रार नोंदवा — <strong>Administrator</strong> कडे तुमचा अहवाल तात्काळ पोहोचेल!
+          </p>
+          <p class="bug-team-highlight" data-i18n="bugTeamHighlight">संतोष कोळी व टीम लवकरात लवकर दुरुस्ती करेल! 🔥</p>
+          <div class="bug-cta-stack">
+            <button type="button" id="bugOpenFormBtn" class="bug-btn-red" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.showBugView('form') : null">
+              <span aria-hidden="true">🚨</span>
+              <span data-i18n="bugBtnReportNow">Report Problem Now • तक्रार नोंदवा</span>
+            </button>
+            <button type="button" id="bugOpenTrackBtn" class="bug-btn-blue" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.showBugView('track') : null">
+              <span aria-hidden="true">🔍</span>
+              <span data-i18n="bugBtnTrackStatus">Track Complaint Status / Support</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="bugFormView" class="bug-view" style="display: none;">
+          <div class="bug-form-top">
+            <button type="button" class="bug-back-pill" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.showBugView('intro') : null">
+              ← <span data-i18n="bugBtnBack">मागे</span>
+            </button>
+            <h3 class="bug-form-heading" data-i18n="bugFormHeading">समस्या / बग तपशील भरा</h3>
+          </div>
+          <form id="bugReportForm" class="bug-form-body">
+            <div class="bug-form-grid">
+              <div class="bug-field">
+                <label for="bugPlatformInput" data-i18n="bugLblPlatform">प्लॅटफॉर्म (App / PC)</label>
+                <select id="bugPlatformInput" class="bug-input">
+                  <option value="ANDROID">Android App (.apk)</option>
+                  <option value="WINDOWS">Windows PC Software (.exe)</option>
+                  <option value="WEBSITE" selected>iPhone PWA / Website</option>
+                </select>
+              </div>
+              <div class="bug-field">
+                <label for="bugCategoryInput" data-i18n="bugLblCategory">समस्येचा प्रकार</label>
+                <select id="bugCategoryInput" class="bug-input">
+                  <option value="BROKEN_LINK">Dead Link / Download Error</option>
+                  <option value="WHITE_SCREEN">White Screen / App Crash</option>
+                  <option value="APP_BUG">App Bug / Feature Issue</option>
+                  <option value="WINDOWS_BUG">Windows (.exe) Software Bug</option>
+                  <option value="LOGIN_PIN">Login / PIN / Recovery Issue</option>
+                  <option value="PDF_BACKUP">PDF Receipt / Backup Issue</option>
+                  <option value="COMPLAINT">General Complaint / Feedback</option>
+                </select>
+              </div>
+            </div>
+            <div class="bug-form-grid">
+              <div class="bug-field">
+                <label for="bugNameInput" data-i18n="bugLblName">तुमचे नाव (पर्यायी)</label>
+                <input type="text" id="bugNameInput" class="bug-input" maxlength="80" placeholder="e.g. Rahul Patil" />
+              </div>
+              <div class="bug-field">
+                <label for="bugContactInput" data-i18n="bugLblContact">मोबाईल क्र. किंवा ईमेल (पर्यायी)</label>
+                <input type="text" id="bugContactInput" class="bug-input" maxlength="100" placeholder="98XXXXXXXX / email@example.com" />
+              </div>
+            </div>
+            <div class="bug-field">
+              <label for="bugVersionInput" data-i18n="bugLblDevice">आवृत्ती / डिव्हाइस (ऐच्छिक)</label>
+              <input type="text" id="bugVersionInput" class="bug-input" maxlength="80" placeholder="e.g. iPhone Safari PWA v1.0.3 (Build 8)" />
+            </div>
+            <div class="bug-field">
+              <label for="bugSubjectInput" data-i18n="bugLblSubject">समस्येचा विषय *</label>
+              <input type="text" id="bugSubjectInput" class="bug-input" required minlength="3" maxlength="160" placeholder="Short summary of the bug or complaint" />
+            </div>
+            <div class="bug-field">
+              <label for="bugDescInput" data-i18n="bugLblDesc">सविस्तर तक्रार / बग वर्णन *</label>
+              <textarea id="bugDescInput" class="bug-input bug-textarea" rows="3" required minlength="5" maxlength="2000" placeholder="Describe what happened cleanly so we can fix it fast..."></textarea>
+            </div>
+            <div id="bugFormErrorBox" class="bug-error-box" style="display: none;"></div>
+            <button type="submit" id="bugSubmitBtn" class="bug-btn-red" style="width: 100%; justify-content: center;">
+              <span aria-hidden="true">📤</span>
+              <span id="bugSubmitBtnText" data-i18n="bugBtnSubmit">तक्रार / बग पाठवा (Send to Administrator)</span>
+            </button>
+          </form>
+        </div>
+
+        <div id="bugSuccessView" class="bug-view bug-success-card" style="display: none;">
+          <div class="bug-success-badge">✅</div>
+          <h3 class="bug-modal-title" data-i18n="bugSuccessTitle">अहवाल यशस्वीरित्या नोंदवला!</h3>
+          <p class="bug-intro-text" id="bugSuccessDesc" data-i18n="bugSuccessDesc">तुमची तक्रार थेट Administrator कडे पोहोचली आहे.</p>
+          <div class="bug-ticket-box">
+            <span class="bug-ticket-label" data-i18n="bugTicketIdLabel">तुमचा तक्रार क्रमांक:</span>
+            <strong id="bugCreatedTicketNumber" class="bug-ticket-code">BUG-000000</strong>
+          </div>
+          <div class="bug-cta-stack">
+            <button type="button" class="bug-btn-blue" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.showBugView('track') : null">
+              <span data-i18n="bugBtnCheckThisTicket">या तक्रारीची स्थिती तपासा</span>
+            </button>
+            <button type="button" class="bug-back-pill" style="margin: 0 auto;" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.closeBugModal() : null" data-i18n="dlBtnDone">पूर्ण झाले</button>
+          </div>
+        </div>
+
+        <div id="bugTrackView" class="bug-view" style="display: none;">
+          <div class="bug-form-top">
+            <button type="button" class="bug-back-pill" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.showBugView('intro') : null">
+              ← <span data-i18n="bugBtnBack">मागे</span>
+            </button>
+            <h3 class="bug-form-heading" data-i18n="bugTrackHeading">तक्रार स्थिती तपासा</h3>
+          </div>
+          <div class="bug-form-body">
+            <div class="bug-track-row">
+              <input type="text" id="bugTrackInput" class="bug-input" placeholder="e.g. BUG-123456" />
+              <button type="button" id="bugTrackSearchBtn" class="bug-btn-blue" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.lookupBugTicket() : null" style="padding: 10px 18px; width: auto; flex-shrink: 0;">
+                <span data-i18n="bugBtnSearch">तपासा</span>
+              </button>
+            </div>
+            <div id="bugTrackResultBox" class="bug-track-result" style="display: none;"></div>
+            <div class="bug-direct-contact">
+              <span data-i18n="bugDirectEmailLabel">Contact Us:</span>
+              <a id="bugTrackContactLink" href="#report-bug" rel="noopener noreferrer" data-i18n="bugDirectContactLinkText">Contact Us Form उघडा ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../assets/auramail.js?v=20261216a" defer></script>
+  </body>
+</html>

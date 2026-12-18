@@ -88,9 +88,10 @@
     <meta name="theme-color" content="#070b14" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico" />
     <link rel="icon" type="image/png" sizes="192x192" href="../brand/home-grocery-logo-192.png" />
     <link rel="icon" type="image/svg+xml" href="../grocery-icon.svg" />
-    <link rel="apple-touch-icon" href="../brand/home-grocery-logo-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../brand/apple-touch-icon.png" />
 
     <!-- Structured Data (SoftwareApplication + Breadcrumb) -->
     <script type="application/ld+json">
@@ -126,7 +127,7 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" /></noscript>
 
     <!-- Shared AuraMail Theme Stylesheet -->
-    <link rel="stylesheet" href="../assets/auramail.css?v=20261215e" />
+    <link rel="stylesheet" href="../assets/auramail.css?v=20261216a" />
   </head>
   <body data-hg-page="software">
     <!-- Background Cosmic Aura Mesh -->
@@ -211,6 +212,7 @@
           <a href="../" data-i18n="navHome">मुख्य पृष्ठ</a>
           <a href="../android/" data-i18n="navAndroid">Android APK</a>
           <a href="./" style="color: var(--text-white); font-weight: 700;" data-i18n="navSoftware">Windows (.exe)</a>
+          <a href="../ios/" data-i18n="navIos">iPhone (PWA)</a>
           <a href="../kirana-list-guide/" data-i18n="navKiranaGuide">किराणा गाइड</a>
           <a href="#report-bug" class="report-bug-trigger" data-i18n="navReportBug">तक्रार / बग</a>
           <a href="../privacy/" data-i18n="navPrivacy">गोपनीयता धोरण</a>
@@ -238,6 +240,7 @@
         <a href="../" data-i18n="navHome">मुख्य पृष्ठ</a>
         <a href="../android/" data-i18n="navAndroid">Android APK</a>
         <a href="./" data-i18n="navSoftware">Windows (.exe)</a>
+        <a href="../ios/" data-i18n="navIos">iPhone (PWA)</a>
         <a href="../kirana-list-guide/" data-i18n="navKiranaGuide">किराणा गाइड</a>
         <a href="#report-bug" class="report-bug-trigger" data-i18n="navReportBug">तक्रार / बग</a>
         <a href="../privacy/" data-i18n="navPrivacy">गोपनीयता धोरण</a>
@@ -299,7 +302,7 @@
             </button>
           </div>
 
-          <!-- Download Lock Alert Banner (Synchronized Live with Admin ERP) -->
+          <!-- Download Lock Alert Banner -->
           <div id="downloadLockBanner" class="dl-lock-banner" style="display: none; margin-bottom: 22px;" role="alert">
             <div class="dl-lock-banner-icon" aria-hidden="true">🔒</div>
             <div>
@@ -320,8 +323,8 @@
                 </div>
                 <div class="win-edition-meta">
                   <code data-win-filename>HomeGrocery-Setup-v1.0.3-x64.exe</code>
-                  <span>• <strong data-win-size>80.5 MB</strong></span>
-                  <span>• v1.0.3 (Build 1) • Modern 64-bit PCs &amp; Laptops</span>
+                  <span>• <strong data-win-size>81.48 MB</strong></span>
+                  <span>• v1.0.3 (Build 8) • Modern 64-bit PCs &amp; Laptops</span>
                 </div>
                 <div class="win-edition-badges">
                   <span class="enc-chip">🔒 AES-256-GCM / DPAPI Encrypted</span>
@@ -330,7 +333,7 @@
                 </div>
                 <div class="win-edition-sha-row">
                   <span class="win-edition-sha-label">SHA-256:</span>
-                  <code class="win-edition-sha-val" data-win-sha>0A865019771454B2D563A0D76A5A0A390A6D2FA9C692B5B9327A1834DDCAE8E0</code>
+                  <code class="win-edition-sha-val" data-win-sha>3FD64121947F2117B32DFC12F974993A34965A71202359CFFF3C10FDE9A18874</code>
                   <button type="button" class="sha-copy-btn" data-copy-sha="win10-x64" data-i18n="swCopyShaLabel">📋 SHA-256 कॉपी करा</button>
                 </div>
               </div>
@@ -350,8 +353,8 @@
                 </div>
                 <div class="win-edition-meta">
                   <code data-win-filename>HomeGrocery-Setup-v1.0.3-ia32.exe</code>
-                  <span>• <strong data-win-size>75.1 MB</strong></span>
-                  <span>• v1.0.3 (Build 1) • 2GB–4GB RAM 32-bit Windows Systems</span>
+                  <span>• <strong data-win-size>76.12 MB</strong></span>
+                  <span>• v1.0.3 (Build 8) • 2GB–4GB RAM 32-bit Windows Systems</span>
                 </div>
                 <div class="win-edition-badges">
                   <span class="enc-chip">🔒 AES-256-GCM / DPAPI Encrypted</span>
@@ -360,7 +363,7 @@
                 </div>
                 <div class="win-edition-sha-row">
                   <span class="win-edition-sha-label">SHA-256:</span>
-                  <code class="win-edition-sha-val" data-win-sha>97A73B43E2F91C4A1C8583982B543AABDB76413AF4DB9BC0022DFB6CE0A5D271</code>
+                  <code class="win-edition-sha-val" data-win-sha>EEF178C5538E16CA8ABEF4E7B78B2965DECA4F34F283B05C15866C956DC6C125</code>
                   <button type="button" class="sha-copy-btn" data-copy-sha="win10-ia32" data-i18n="swCopyShaLabel">📋 SHA-256 कॉपी करा</button>
                 </div>
               </div>
@@ -380,8 +383,8 @@
                 </div>
                 <div class="win-edition-meta">
                   <code data-win-filename>HomeGrocery-Setup-v1.0.3-arm64.exe</code>
-                  <span>• <strong data-win-size>86.4 MB</strong></span>
-                  <span>• v1.0.3 (Build 1) • Native ARM64 Copilot+ &amp; Surface Laptops</span>
+                  <span>• <strong data-win-size>87.35 MB</strong></span>
+                  <span>• v1.0.3 (Build 8) • Native ARM64 Copilot+ &amp; Surface Laptops</span>
                 </div>
                 <div class="win-edition-badges">
                   <span class="enc-chip">🔒 AES-256-GCM / DPAPI Encrypted</span>
@@ -390,7 +393,7 @@
                 </div>
                 <div class="win-edition-sha-row">
                   <span class="win-edition-sha-label">SHA-256:</span>
-                  <code class="win-edition-sha-val" data-win-sha>3B5B58591EFFD3281D7674F9536F7767930E3A7DF4D9419D101340737E615056</code>
+                  <code class="win-edition-sha-val" data-win-sha>E2367B16B4872061D71A35ECA62C3A8F645E385CA119D38A401C7FDEB9DF5C92</code>
                   <button type="button" class="sha-copy-btn" data-copy-sha="win10-arm64" data-i18n="swCopyShaLabel">📋 SHA-256 कॉपी करा</button>
                 </div>
               </div>
@@ -410,8 +413,8 @@
                 </div>
                 <div class="win-edition-meta">
                   <code data-win-filename>HomeGrocery-Win7-Setup-v1.0.3-x64.exe</code>
-                  <span>• <strong data-win-size>68.1 MB</strong></span>
-                  <span>• v1.0.3 (Build 1) • Built specifically for Windows 7 SP1 &amp; 8.x 64-bit PCs</span>
+                  <span>• <strong data-win-size>69.21 MB</strong></span>
+                  <span>• v1.0.3 (Build 8) • Built specifically for Windows 7 SP1 &amp; 8.x 64-bit PCs</span>
                 </div>
                 <div class="win-edition-badges">
                   <span class="enc-chip">🔒 AES-256-GCM / DPAPI Encrypted</span>
@@ -420,7 +423,7 @@
                 </div>
                 <div class="win-edition-sha-row">
                   <span class="win-edition-sha-label">SHA-256:</span>
-                  <code class="win-edition-sha-val" data-win-sha>17D7483E3701EAEE144B78B5114D829BD2134CE9248652F40D4EA716EE5A98DA</code>
+                  <code class="win-edition-sha-val" data-win-sha>6A0EFECC5D7BB6FD1DA4BBAA387A0CB3C203A3364C944254EEDA5F4622BDDF72</code>
                   <button type="button" class="sha-copy-btn" data-copy-sha="win7-x64" data-i18n="swCopyShaLabel">📋 SHA-256 कॉपी करा</button>
                 </div>
               </div>
@@ -440,8 +443,8 @@
                 </div>
                 <div class="win-edition-meta">
                   <code data-win-filename>HomeGrocery-Win7-Setup-v1.0.3-ia32.exe</code>
-                  <span>• <strong data-win-size>64.5 MB</strong></span>
-                  <span>• v1.0.3 (Build 1) • Older 32-bit Dual-Core / 2GB RAM Win 7 Laptops</span>
+                  <span>• <strong data-win-size>65.58 MB</strong></span>
+                  <span>• v1.0.3 (Build 8) • Older 32-bit Dual-Core / 2GB RAM Win 7 Laptops</span>
                 </div>
                 <div class="win-edition-badges">
                   <span class="enc-chip">🔒 AES-256-GCM / DPAPI Encrypted</span>
@@ -450,7 +453,7 @@
                 </div>
                 <div class="win-edition-sha-row">
                   <span class="win-edition-sha-label">SHA-256:</span>
-                  <code class="win-edition-sha-val" data-win-sha>E14EA5460C0B78D95CE8312CDFE09BFA86F192D93312869E4DE134337691D0A3</code>
+                  <code class="win-edition-sha-val" data-win-sha>99E91917D94720DB85045C3639375D85C1C5FD4EBD5097A7443CF8E21EA3EA12</code>
                   <button type="button" class="sha-copy-btn" data-copy-sha="win7-ia32" data-i18n="swCopyShaLabel">📋 SHA-256 कॉपी करा</button>
                 </div>
               </div>
@@ -486,11 +489,14 @@
             </article>
 
             <article class="topic-card">
-              <h2>📱 Looking for Android Phone APK?</h2>
-              <p>Use the exact same Home Grocery kirana list, Marathi A4 PDF receipts, and budget tracking on Android 5.1 through Android 15+.</p>
-              <div style="margin-top: 18px;">
+              <h2>📱 Looking for Android Phone or iPhone?</h2>
+              <p>Use the exact same Home Grocery kirana list, Marathi A4 PDF receipts, and budget tracking on Android 5.1+ (.apk) or iPhone / iPad Safari (PWA).</p>
+              <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px;">
                 <a href="../android/" class="shimmer-btn">
                   <span data-i18n="portalAndroidBtn">Get APK →</span>
+                </a>
+                <a href="../ios/" class="shimmer-btn shimmer-btn-ios">
+                  <span data-i18n="portalIosBtn">Open iPhone App →</span>
                 </a>
               </div>
             </article>
@@ -561,6 +567,7 @@
               <li><a href="../" data-i18n="navHome">मुख्य पृष्ठ</a></li>
               <li><a href="../android/" data-i18n="footerAndroidGuide">Android APK गाइड</a></li>
               <li><a href="./" data-i18n="footerWindowsGuide">Windows PC (.exe) सॉफ्टवेअर</a></li>
+              <li><a href="../ios/" data-i18n="footerIosGuide">iPhone / iPad PWA</a></li>
               <li><a href="../kirana-list-guide/" data-i18n="footerKiranaGuide">किराणा यादी व बजेट गाइड</a></li>
               <li><a href="#report-bug" class="report-bug-trigger" data-i18n="navReportBug">तक्रार व बग नोंदवा</a></li>
             </ul>
@@ -600,7 +607,7 @@
             <div class="dl-pulse-dot"></div>
             <div class="dl-header-titles">
               <h3 id="dlModalTitle" class="dl-modal-title" data-i18n="dlModalTitle">अधिकृत उत्पादन डाऊनलोडर</h3>
-              <span class="dl-modal-sub" id="dlModalSub" data-i18n="dlModalSub">Windows .exe क्रिप्टोग्राफिक पडताळणी • v1.0.3 (Build 1)</span>
+              <span class="dl-modal-sub" id="dlModalSub" data-i18n="dlModalSub">Windows .exe क्रिप्टोग्राफिक पडताळणी • v1.0.3 (Build 8)</span>
             </div>
           </div>
           <button id="dlModalCloseBtn" class="dl-close-btn" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.closeDownloadModal() : null" aria-label="Close Downloader Window">
@@ -614,11 +621,11 @@
         <div class="dl-meta-pill-box">
           <div class="dl-meta-item">
             <span class="dl-meta-label" data-i18n="dlMetaVer">आवृत्ती:</span>
-            <span class="dl-meta-val" id="dlModalVersionVal">v1.0.3 (Build 1)</span>
+            <span class="dl-meta-val" id="dlModalVersionVal">v1.0.3 (Build 8)</span>
           </div>
           <div class="dl-meta-item">
             <span class="dl-meta-label" data-i18n="dlMetaCode">versionCode:</span>
-            <span class="dl-meta-val" id="dlModalCodeVal">1001</span>
+            <span class="dl-meta-val" id="dlModalCodeVal">1008</span>
           </div>
           <div class="dl-meta-item">
             <span class="dl-meta-label" data-i18n="dlMetaChannel">चॅनेल:</span>
@@ -626,7 +633,7 @@
           </div>
           <div class="dl-meta-item">
             <span class="dl-meta-label" data-i18n="dlMetaSize">आकार:</span>
-            <span class="dl-meta-val" id="dlModalSizeVal">80.47 MB</span>
+            <span class="dl-meta-val" id="dlModalSizeVal">81.48 MB</span>
           </div>
         </div>
 
@@ -675,7 +682,7 @@
             </div>
           </div>
           <div class="dl-progress-footer">
-            <span id="dlBytesText" class="dl-bytes-text">0 MB / 80.47 MB</span>
+            <span id="dlBytesText" class="dl-bytes-text">0 MB / 81.48 MB</span>
             <span id="dlSpeedText" class="dl-speed-text">-- KB/s</span>
           </div>
         </div>
@@ -683,7 +690,7 @@
         <div class="dl-checksum-card">
           <div class="dl-cs-row">
             <span class="dl-cs-label" data-i18n="dlExpectedHashLabel">अधिकृत SHA-256 (अपेक्षित):</span>
-            <span class="dl-cs-hash font-mono" id="dlModalExpectedHash">0A865019771454B2D563A0D76A5A0A390A6D2FA9C692B5B9327A1834DDCAE8E0</span>
+            <span class="dl-cs-hash font-mono" id="dlModalExpectedHash">3FD64121947F2117B32DFC12F974993A34965A71202359CFFF3C10FDE9A18874</span>
           </div>
           <div class="dl-cs-row" id="dlComputedHashRow" style="display: none;">
             <span class="dl-cs-label" data-i18n="dlComputedHashLabel">मोजलेला SHA-256 (गणित):</span>
@@ -851,11 +858,11 @@
 
     <noscript>
       <div style="background-color: #070b14; color: #ffffff; padding: 40px; text-align: center; border-top: 1px solid #1e293b;">
-        <h2>Home Grocery Windows Software (.exe) v1.0.3 (Build 1)</h2>
+        <h2>Home Grocery Windows Software (.exe) v1.0.3 (Build 8)</h2>
         <p>Win 10/11/12 (64-bit), Win 10/11 (32-bit), Win 11/12 (ARM64), Windows 7/8 (64-bit &amp; 32-bit)</p>
       </div>
     </noscript>
 
-    <script src="../assets/auramail.js?v=20261215f" defer></script>
+    <script src="../assets/auramail.js?v=20261216a" defer></script>
   </body>
 </html>

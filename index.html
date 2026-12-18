@@ -89,9 +89,10 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
     <link rel="icon" type="image/png" sizes="192x192" href="./brand/home-grocery-logo-192.png" />
     <link rel="icon" type="image/svg+xml" href="./grocery-icon.svg" />
-    <link rel="apple-touch-icon" href="./brand/home-grocery-logo-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./brand/apple-touch-icon.png" />
     <link rel="manifest" href="./site.webmanifest" />
 
     <!-- Schema.org Structured Data (Synchronized with Live Android + Windows Releases & Visible FAQs) -->
@@ -148,8 +149,8 @@
           },
           "url": "https://homegrocery.online/android/",
           "downloadUrl": "https://home-grocery-api.onrender.com/api/download/latest",
-          "softwareVersion": "1.0.3 (Build 7)",
-          "fileSize": "7.47MB",
+          "softwareVersion": "1.0.3 (Build 8)",
+          "fileSize": "7.55MB",
           "author": {
             "@type": "Person",
             "name": "Santosh Koli"
@@ -170,13 +171,34 @@
           },
           "url": "https://homegrocery.online/software/",
           "downloadUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest",
-          "softwareVersion": "1.0.3 (Build 1)",
-          "fileSize": "80.5MB",
+          "softwareVersion": "1.0.3 (Build 8)",
+          "fileSize": "81.48MB",
           "author": {
             "@type": "Person",
             "name": "Santosh Koli"
           },
           "description": "Official Home Grocery Windows .exe desktop software for Windows 7 SP1 through Windows 12 with offline local vault and Marathi A4 PDF receipt export."
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Home Grocery (iPhone & iPad Safari PWA)",
+          "alternateName": "घरगुती किराणा यादी iPhone वेब ॲप",
+          "operatingSystem": "iOS 15+, iPadOS 15+, Safari",
+          "applicationCategory": "ProductivityApplication",
+          "browserRequirements": "Requires Safari or Chrome on iOS/iPadOS",
+          "inLanguage": ["mr"],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+          },
+          "url": "https://homegrocery.online/ios/",
+          "softwareVersion": "1.0.3 (Build 8)",
+          "author": {
+            "@type": "Person",
+            "name": "Santosh Koli"
+          },
+          "description": "Installable Home Grocery iPhone & iPad PWA with instant Google Marathi phonetic typing, offline kirana checklist storage, and A4 PDF receipts."
         },
         {
           "@type": "HowTo",
@@ -267,7 +289,7 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" /></noscript>
 
     <!-- AuraMail Theme Stylesheet -->
-    <link rel="stylesheet" href="./assets/auramail.css?v=20261215e" />
+    <link rel="stylesheet" href="./assets/auramail.css?v=20261216a" />
   </head>
   <body data-hg-page="home">
     <!-- Background Cosmic Aura Mesh (AuraMail Signature) -->
@@ -353,6 +375,7 @@
           <a href="#workflow" data-i18n="navWorkflow">कसे कार्य करते</a>
           <a href="./android/" data-i18n="navAndroid">Android APK</a>
           <a href="./software/" data-i18n="navSoftware">Windows (.exe)</a>
+          <a href="./ios/" data-i18n="navIos">iPhone (PWA)</a>
           <a href="#faq" data-i18n="navFaq">प्रश्नोत्तरे</a>
           <a href="#report-bug" class="report-bug-trigger" data-i18n="navReportBug">तक्रार / बग</a>
           <a href="./privacy/" data-i18n="navPrivacy">गोपनीयता धोरण</a>
@@ -385,6 +408,7 @@
         <a href="#workflow" data-i18n="navWorkflow">कसे कार्य करते</a>
         <a href="./android/" data-i18n="navAndroid">Android APK</a>
         <a href="./software/" data-i18n="navSoftware">Windows (.exe)</a>
+        <a href="./ios/" data-i18n="navIos">iPhone (PWA)</a>
         <a href="#faq" data-i18n="navFaq">प्रश्नोत्तरे</a>
         <a href="#report-bug" class="report-bug-trigger" data-i18n="navReportBug">तक्रार / बग</a>
         <a href="./privacy/" data-i18n="navPrivacy">गोपनीयता धोरण</a>
@@ -419,7 +443,7 @@
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span data-i18n="heroDownloadBtn">डाऊनलोड (Android / Windows)</span>
+              <span data-i18n="heroDownloadBtn">डाऊनलोड (Android / Windows / iPhone)</span>
             </a>
 
             <a href="#features" class="btn-glass">
@@ -443,7 +467,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
               </svg>
-              <span data-i18n="heroMeta2">7.47 MB लाईटवेट</span>
+              <span data-i18n="heroMeta2">7.55 MB लाईटवेट</span>
             </div>
             <div class="hero-meta-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -729,7 +753,7 @@
         <div class="container">
           <div class="section-header" style="margin-bottom: 42px;">
             <div class="section-pill" data-i18n="dlBadge">अधिकृत प्रकाशन</div>
-            <h2 class="section-title" data-i18n="portalSectionTitle">तुमचे उपकरण निवडा — Android किंवा Windows PC</h2>
+            <h2 class="section-title" data-i18n="portalSectionTitle">तुमचे उपकरण निवडा — Android, Windows PC किंवा iPhone</h2>
             <p class="section-desc" data-i18n="portalSectionDesc">
               कोणतीही तृतीय-पक्ष लिंक नाही. आपल्या डिव्हाइससाठी समर्पित आणि सुरक्षित डाऊनलोड पेज उघडा.
             </p>
@@ -748,12 +772,12 @@
                   </div>
                   <div class="release-badge-row">
                     <span class="channel-pill">ANDROID 5.1+</span>
-                    <span class="version-pill">v1.0.3 (Build 7)</span>
+                    <span class="version-pill">v1.0.3 (Build 8)</span>
                   </div>
                 </div>
                 <h3 class="portal-card-title" data-i18n="portalAndroidTitle">Android फोन (.apk)</h3>
                 <p class="portal-card-desc" data-i18n="portalAndroidDesc">
-                  Android 5.1+ स्मार्टफोनसाठी 7.47 MB चे हलके, १००% ऑफलाइन किराणा यादी व देवनागरी A4 PDF ॲप. RSA-4096 सहीसह व SHA-256 पडताळणीसह.
+                  Android 5.1+ स्मार्टफोनसाठी 7.55 MB चे हलके, १००% ऑफलाइन किराणा यादी व देवनागरी A4 PDF ॲप. RSA-4096 सहीसह व SHA-256 पडताळणीसह.
                 </p>
                 <div class="portal-security-pills">
                   <span class="enc-chip">🔒 AES-256-GCM Encrypted</span>
@@ -779,7 +803,7 @@
                   </div>
                   <div class="release-badge-row">
                     <span class="channel-pill">WIN 7 SP1 – WIN 12</span>
-                    <span class="version-pill">5 Dedicated Builds</span>
+                    <span class="version-pill">5 Builds • Build 8</span>
                   </div>
                 </div>
                 <h3 class="portal-card-title" data-i18n="portalWindowsTitle">Windows PC (.exe)</h3>
@@ -794,6 +818,36 @@
               </div>
               <a href="./software/" class="shimmer-btn shimmer-btn-software" style="width: 100%; justify-content: center;">
                 <span data-i18n="portalWindowsBtn">Get Software →</span>
+              </a>
+            </article>
+
+            <!-- Portal Card 3: iPhone & iPad Safari PWA (/ios/) -->
+            <article class="portal-card portal-card-ios">
+              <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="portal-card-head">
+                  <div class="portal-icon-badge" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="6" y="2" width="12" height="20" rx="3" ry="3"></rect>
+                      <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                    </svg>
+                  </div>
+                  <div class="release-badge-row">
+                    <span class="channel-pill">IOS 15+ • IPADOS</span>
+                    <span class="version-pill">v1.0.3 (Build 8)</span>
+                  </div>
+                </div>
+                <h3 class="portal-card-title" data-i18n="portalIosTitle">iPhone / iPad (PWA ॲप)</h3>
+                <p class="portal-card-desc" data-i18n="portalIosDesc">
+                  iPhone व iPad Safari वर कोणताही App Store शुल्क न देता थेट Home Screen वर स्थापित होणारे ऑफलाइन PWA ॲप — Google मराठी टायपिंग आणि परत (Back) नेव्हिगेशनसह.
+                </p>
+                <div class="portal-security-pills">
+                  <span class="enc-chip">🔒 WebCrypto AES-256</span>
+                  <span class="enc-chip enc-chip-cyan">📲 Add to Home Screen</span>
+                  <span class="enc-chip enc-chip-indigo">Offline Safari PWA</span>
+                </div>
+              </div>
+              <a href="./ios/" class="shimmer-btn shimmer-btn-ios" style="width: 100%; justify-content: center;">
+                <span data-i18n="portalIosBtn">Open iPhone App →</span>
               </a>
             </article>
           </div>
@@ -931,6 +985,7 @@
               <li><a href="#workflow" data-i18n="navWorkflow">कसे कार्य करते</a></li>
               <li><a href="./android/" data-i18n="navCta">Get APK</a></li>
               <li><a href="./software/" data-i18n="navCtaSoftware">Get Software</a></li>
+              <li><a href="./ios/" data-i18n="footerIosGuide">iPhone / iPad PWA</a></li>
               <li><a href="./kirana-list-guide/" data-i18n="footerKiranaGuide">किराणा यादी व बजेट गाइड</a></li>
               <li><a href="#faq" data-i18n="navFaq">प्रश्नोत्तरे</a></li>
               <li><a href="#report-bug" class="report-bug-trigger" data-i18n="navReportBug">तक्रार व बग नोंदवा</a></li>
@@ -975,7 +1030,7 @@
             <div class="dl-pulse-dot"></div>
             <div class="dl-header-titles">
               <h3 id="dlModalTitle" class="dl-modal-title" data-i18n="dlModalTitle">अधिकृत उत्पादन डाऊनलोडर</h3>
-              <span class="dl-modal-sub" id="dlModalSub" data-i18n="dlModalSub">क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.3 (Build 7)</span>
+              <span class="dl-modal-sub" id="dlModalSub" data-i18n="dlModalSub">क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.3 (Build 8)</span>
             </div>
           </div>
           <button id="dlModalCloseBtn" class="dl-close-btn" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.closeDownloadModal() : null" aria-label="Close Downloader Window">
@@ -990,11 +1045,11 @@
         <div class="dl-meta-pill-box">
           <div class="dl-meta-item">
             <span class="dl-meta-label" data-i18n="dlMetaVer">आवृत्ती:</span>
-            <span class="dl-meta-val" id="dlModalVersionVal">v1.0.3 (Build 7)</span>
+            <span class="dl-meta-val" id="dlModalVersionVal">v1.0.3 (Build 8)</span>
           </div>
           <div class="dl-meta-item">
             <span class="dl-meta-label" data-i18n="dlMetaCode">versionCode:</span>
-            <span class="dl-meta-val" id="dlModalCodeVal">35</span>
+            <span class="dl-meta-val" id="dlModalCodeVal">36</span>
           </div>
           <div class="dl-meta-item">
             <span class="dl-meta-label" data-i18n="dlMetaChannel">चॅनेल:</span>
@@ -1002,7 +1057,7 @@
           </div>
           <div class="dl-meta-item">
             <span class="dl-meta-label" data-i18n="dlMetaSize">आकार:</span>
-            <span class="dl-meta-val" id="dlModalSizeVal">7.47 MB</span>
+            <span class="dl-meta-val" id="dlModalSizeVal">7.55 MB</span>
           </div>
         </div>
 
@@ -1056,7 +1111,7 @@
           </div>
 
           <div class="dl-progress-footer">
-            <span id="dlBytesText" class="dl-bytes-text">0 MB / 7.47 MB</span>
+            <span id="dlBytesText" class="dl-bytes-text">0 MB / 7.55 MB</span>
             <span id="dlSpeedText" class="dl-speed-text">-- KB/s</span>
           </div>
         </div>
@@ -1065,7 +1120,7 @@
         <div class="dl-checksum-card">
           <div class="dl-cs-row">
             <span class="dl-cs-label" data-i18n="dlExpectedHashLabel">अधिकृत SHA-256 (अपेक्षित):</span>
-            <span class="dl-cs-hash font-mono" id="dlModalExpectedHash">871FC961734DFD3A2811C43CF55D1D489F08D63A230A99D60ED3515CD7FABAF2</span>
+            <span class="dl-cs-hash font-mono" id="dlModalExpectedHash">D9D04AB6B1AA97C5821B8573A403D5AEFCC5F6142607F6675EC3FBF9560ABF92</span>
           </div>
           <div class="dl-cs-row" id="dlComputedHashRow" style="display: none;">
             <span class="dl-cs-label" data-i18n="dlComputedHashLabel">मोजलेला SHA-256 (गणित):</span>
@@ -1085,7 +1140,7 @@
           <div class="dl-guide-content">
             <h4 data-i18n="dlGuideTitle">APK यशस्वीरित्या डाऊनलोड झाला! इन्स्टॉल कसे करावे:</h4>
             <ol>
-              <li data-i18n="dlGuide1">डाऊनलोड्स फोल्डरमधील <strong>HomeGrocery-v1.0.3-build7.apk</strong> उघडा.</li>
+              <li data-i18n="dlGuide1">डाऊनलोड्स फोल्डरमधील <strong>HomeGrocery-v1.0.3-build8.apk</strong> उघडा.</li>
               <li data-i18n="dlGuide2">Google Play Protect सूचना आल्यास <strong>'More details'</strong> वर टॅप करून <strong>'Install anyway'</strong> निवडा.</li>
             </ol>
           </div>
@@ -1102,8 +1157,8 @@
     </div>
 
     <!-- ======================================================== -->
-    <!-- VIDEO-MATCHED COMPLAINT & BUG REPORT WINDOW MODAL        -->
-    <!-- Direct Bilingual Submission Synced Live with Admin ERP   -->
+    <!-- BILINGUAL BUG & COMPLAINT REPORT WINDOW MODAL            -->
+    <!-- Direct Live Encrypted Submission Gateway                 -->
     <!-- ======================================================== -->
     <div id="bugReportModal" class="bug-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bugModalTitle" style="display: none;">
       <div class="bug-modal-card">
@@ -1144,7 +1199,7 @@
           </div>
         </div>
 
-        <!-- VIEW 2: FULL BILINGUAL BUG & COMPLAINT FORM (SYNCED TO ERP) -->
+        <!-- VIEW 2: FULL BILINGUAL BUG & COMPLAINT FORM -->
         <div id="bugFormView" class="bug-view" style="display: none;">
           <div class="bug-form-top">
             <button type="button" class="bug-back-pill" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.showBugView('intro') : null">
@@ -1273,6 +1328,6 @@
     </noscript>
 
     <!-- AuraMail Interactive Script -->
-    <script src="./assets/auramail.js?v=20261215f" defer></script>
+    <script src="./assets/auramail.js?v=20261216a" defer></script>
   </body>
 </html>

@@ -38,6 +38,7 @@
       navDownload: 'डाऊनलोड',
       navAndroid: 'Android APK',
       navSoftware: 'Windows (.exe)',
+      navIos: 'iPhone (PWA)',
       navFaq: 'प्रश्नोत्तरे',
       navPrivacy: 'गोपनीयता धोरण',
       navCta: 'डाऊनलोड',
@@ -53,11 +54,11 @@
       heroTitle1: 'कुटुंबाचे किराणा आणि बजेट व्यवस्थापन, ',
       heroTitleGrad: 'आता अधिक सुलभ व स्मार्ट.',
       heroSubtitle: 'घरगुती किराणा यादी (Home Grocery) — संपूर्णपणे ऑफलाइन चालणारे, सुरक्षित आणि सुलभ ॲप. एका क्लिकवर देवनागरी A4 PDF पावती, थेट बजेट नियंत्रण आणि १००% गोपनीयता.',
-      heroDownloadBtn: 'डाऊनलोड (Android / Windows)',
+      heroDownloadBtn: 'डाऊनलोड (Android / Windows / iPhone)',
       heroSoftwareBtn: 'Get Software (Windows)',
       heroLearnBtn: 'वैशिष्ट्ये पहा',
       heroMeta1: 'Android 5.1+ सुसंगत',
-      heroMeta2: '7.47 MB लाईटवेट',
+      heroMeta2: '7.55 MB लाईटवेट',
       heroMeta3: 'RSA-4096 सहीसह सुरक्षित',
 
       // Mockup App
@@ -116,20 +117,23 @@
 
       // Download Section & Portal Cards
       dlBadge: 'अधिकृत प्रकाशन',
-      portalSectionTitle: 'तुमचे उपकरण निवडा — Android किंवा Windows PC',
-      portalSectionDesc: 'कोणतीही तृतीय-पक्ष लिंक नाही. आपल्या डिव्हाइससाठी समर्पित आणि सुरक्षित डाऊनलोड पेज उघडा.',
+      portalSectionTitle: 'तुमचे उपकरण निवडा — Android, Windows PC किंवा iPhone PWA',
+      portalSectionDesc: 'कोणतीही तृतीय-पक्ष लिंक नाही. आपल्या डिव्हाइससाठी समर्पित आणि सुरक्षित डाऊनलोड किंवा iPhone PWA पेज उघडा.',
       portalAndroidTitle: 'Android फोन (.apk)',
-      portalAndroidDesc: 'Android 5.1+ स्मार्टफोनसाठी 7.47 MB चे हलके, १००% ऑफलाइन किराणा यादी व देवनागरी A4 PDF ॲप. RSA-4096 सहीसह व SHA-256 पडताळणीसह.',
+      portalAndroidDesc: 'Android 5.1+ स्मार्टफोनसाठी हलके, १००% ऑफलाइन किराणा यादी व Google मराठी टायपिंग ॲप. RSA-4096 सही व SHA-256 पडताळणीसह.',
       portalAndroidBtn: 'Get APK →',
       portalWindowsTitle: 'Windows PC (.exe)',
       portalWindowsDesc: 'Windows 7 SP1, 8, 10, 11 आणि 12 (64-bit, 32-bit, ARM64) साठी स्वतंत्र .exe इन्स्टॉलर्स. AES-256-GCM / DPAPI एन्क्रिप्शन आणि SHA-256 पडताळणीसह.',
       portalWindowsBtn: 'Get Software →',
+      portalIosTitle: 'iPhone / iPad (PWA)',
+      portalIosDesc: 'App Store शिवाय Safari मधून Home Screen वर ॲप जोडा — Google मराठी टायपिंग, १००% ऑफलाइन यादी व A4 PDF सपोर्टसह.',
+      portalIosBtn: 'Open iPhone PWA →',
       platformAndroidTab: 'Android फोन (.apk)',
       platformWindowsTab: 'Windows PC (.exe) • Win 7–12',
       dlTitle: 'आताच Android साठी डाऊनलोड करा',
       dlDesc: 'अधिकृत क्रिप्टोग्राफिक SHA-256 पडताळणीसह थेट सुरक्षित APK डाऊनलोड करा. तृतीय-पक्ष ॲप स्टोअरवर अवलंबून राहण्याची गरज नाही.',
-      dlBtnText: 'अधिकृत APK डाऊनलोड करा (v1.0.3 Build 7)',
-      dlBtnSub: 'आकार: 7.47 MB • Android 5.1+',
+      dlBtnText: 'अधिकृत APK डाऊनलोड करा (v1.0.3 Build 8)',
+      dlBtnSub: 'आकार: 7.55 MB • Android 5.1+',
       shaTitle: 'अधिकृत SHA-256 क्रिप्टोग्राफिक चेकसम',
       shaCopyBtn: 'हॅश कॉपी करा',
       qrCaption: 'कॅमेऱ्याने स्कॅन करून थेट मोबाईलवर डाऊनलोड करा',
@@ -148,10 +152,10 @@
       softDlBtnLabel: 'डाऊनलोड करा (.exe)',
 
       // Dedicated /android/ Page
-      andHeroPill: 'ANDROID PRODUCTION • v1.0.3 (BUILD 7) • SHA-256 & RSA-4096',
+      andHeroPill: 'ANDROID PRODUCTION • v1.0.3 (BUILD 8) • SHA-256 & RSA-4096',
       andHeroTitle1: 'Home Grocery ',
       andHeroTitleGrad: 'Android APK डाऊनलोड',
-      andHeroSub: 'Android 5.1 ते Android 15+ साठी फक्त 7.47 MB चे १००% ऑफलाइन, मोफत आणि जाहिरातमुक्त किराणा यादी व मासिक बजेट ॲप.',
+      andHeroSub: 'Android 5.1 ते Android 15+ साठी फक्त 7.55 MB चे १००% ऑफलाइन, मोफत आणि जाहिरातमुक्त किराणा यादी व मासिक बजेट ॲप.',
 
       // FAQ
       faqBadge: 'नेहमी विचारले जाणारे प्रश्न',
@@ -174,6 +178,7 @@
       footerCol1: 'उत्पादन',
       footerAndroidGuide: 'Android APK मार्गदर्शक',
       footerWindowsGuide: 'Windows PC (.exe)',
+      footerIosGuide: 'iPhone / iOS (PWA)',
       footerKiranaGuide: 'किराणा यादी व बजेट गाइड',
       footerCol2: 'सुरक्षा व कायदेशीर',
       footerCol3: 'विकसक',
@@ -182,7 +187,7 @@
 
       // Verified Downloader Window
       dlModalTitle: 'अधिकृत उत्पादन डाऊनलोडर',
-      dlModalSub: 'क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.3 (Build 7)',
+      dlModalSub: 'क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.3 (Build 8)',
       dlMetaVer: 'आवृत्ती:',
       dlMetaCode: 'versionCode:',
       dlMetaChannel: 'चॅनेल:',
@@ -201,7 +206,7 @@
       dlComputedHashLabel: 'मोजलेला SHA-256 (गणित):',
       dlVerdictSuccess: '१००% क्रिप्टोग्राफिक हॅश पडताळणी यशस्वी',
       dlGuideTitle: 'APK यशस्वीरित्या डाऊनलोड झाला! इन्स्टॉल कसे करावे:',
-      dlGuide1: 'डाऊनलोड्स फोल्डरमधील HomeGrocery-v1.0.3-build7.apk उघडा.',
+      dlGuide1: 'डाऊनलोड्स फोल्डरमधील HomeGrocery-v1.0.3-build8.apk उघडा.',
       dlGuide2: 'Google Play Protect सूचना आल्यास \'More details\' वर टॅप करून \'Install anyway\' निवडा.',
       dlBtnCancel: 'रद्द करा (थांबवा)',
       dlBtnStart: 'डाऊनलोड सुरू करा',
@@ -239,10 +244,10 @@
       bugDirectContactLinkText: 'Contact Us Form उघडा ↗',
       navHome: 'मुख्य पृष्ठ',
       navKiranaGuide: 'किराणा गाइड',
-      androidHeroPill: 'अधिकृत Android रिलीज • v1.0.3 (Build 7)',
+      androidHeroPill: 'अधिकृत Android रिलीज • v1.0.3 (Build 8)',
       androidHeroTitle1: 'Android फोनसाठी सुरक्षित',
       androidHeroTitleGrad: 'ऑफलाइन APK डाऊनलोड करा',
-      androidHeroDesc: 'Android 5.1 ते Android 15+ सर्व स्मार्टफोनवर चालणारे 7.47 MB चे हलके, १००% मोफत आणि जाहिरातमुक्त किराणा यादी व बजेट ॲप. क्रिप्टोग्राफिक AES-256-GCM व SHA-256 पडताळणीसह.',
+      androidHeroDesc: 'Android 5.1 ते Android 15+ सर्व स्मार्टफोनवर चालणारे 7.55 MB चे हलके, १००% मोफत आणि जाहिरातमुक्त किराणा यादी व बजेट ॲप. क्रिप्टोग्राफिक AES-256-GCM व SHA-256 पडताळणीसह.',
       androidSpecTitle: 'तांत्रिक तपशील (Specifications)',
       androidInstallTitle: 'Android वर APK कसे इन्स्टॉल करावे? (३ सोप्या पायऱ्या)',
       androidSecurityTitle: 'AES-256-GCM व RSA-4096 सुरक्षितता',
@@ -258,7 +263,21 @@
       swListDesc: 'प्रत्येक Windows आवृत्तीसाठी तिचे नाव आणि समोरच थेट डाऊनलोड बटण दिले आहे — सर्व फायली AES-256-GCM / DPAPI एन्क्रिप्टेड व SHA-256 सत्यापित आहेत.',
       swRecBadge: 'तुमच्या PC साठी योग्य (Auto-Detected)',
       swDlBtnCta: '⬇️ Download .exe',
-      swCopyShaLabel: '📋 SHA-256 कॉपी करा'
+      swCopyShaLabel: '📋 SHA-256 कॉपी करा',
+      iosNavLaunch: 'ॲप उघडा',
+      iosBackBtn: 'मुख्य वेबसाइटवर परत जा (Back)',
+      iosBackShort: 'परत जा (Back)',
+      iosHeroPill: 'iPhone व iPad PWA • v1.0.3 (Build 8) • App Store शिवाय',
+      iosHeroTitle1: 'iPhone आणि iPad साठी',
+      iosHeroTitleGrad: 'ऑफलाइन Home Grocery PWA',
+      iosHeroDesc: 'कोणत्याही App Store डाउनलोडशिवाय तुमच्या iPhone वर थेट Safari मधून Add to Home Screen करा आणि संपूर्ण मराठी किराणा यादी, Google मराठी टायपिंग, मासिक बजेट व A4 PDF अनुभव घ्या.',
+      iosLaunchBtn: '🚀 iPhone ॲप उघडा (PWA)',
+      iosHowToBtn: '📲 Home Screen वर कसे जोडावे?',
+      iosHubTitle: 'iPhone वर Home Grocery कसे वापरावे?',
+      iosHubDesc: 'खालील iPhone ॲप उघडा बटण दाबा — उघडलेल्या ॲपमध्ये तुम्ही थेट Google मराठी टायपिंगसह यादी बनवू शकता, PDF सेव्ह करू शकता आणि हवे तेव्हा परत बटणाने मागे येऊ शकता.',
+      iosShareBtn: '🔗 Safari लिंक कॉपी / शेअर करा',
+      iosQrCaption: 'Safari ब्राउझरमध्ये उघडा आणि Home Screen वर जोडा',
+      iosInstallTitle: '📲 Safari मध्ये Add to Home Screen (३ पायऱ्या)'
     },
 
     en: {
@@ -270,6 +289,7 @@
       navDownload: 'Download',
       navAndroid: 'Android APK',
       navSoftware: 'Windows (.exe)',
+      navIos: 'iPhone (PWA)',
       navFaq: 'FAQ',
       navPrivacy: 'Privacy Policy',
       navCta: 'Download',
@@ -285,11 +305,11 @@
       heroTitle1: 'Household Grocery & Budget Management, ',
       heroTitleGrad: 'Reimagined with Simplicity.',
       heroSubtitle: 'Home Grocery — The 100% offline, privacy-first mobile & PC app for family grocery planning. Generate crisp Devanagari A4 PDF invoices, track monthly spending limits, and own your data.',
-      heroDownloadBtn: 'Download (Android / Windows)',
+      heroDownloadBtn: 'Download (Android / Windows / iPhone)',
       heroSoftwareBtn: 'Get Software (Windows)',
       heroLearnBtn: 'Explore Features',
       heroMeta1: 'Android 5.1+ Compatible',
-      heroMeta2: '7.47 MB Lightweight',
+      heroMeta2: '7.55 MB Lightweight',
       heroMeta3: 'RSA-4096 Production Signed',
 
       // Mockup App
@@ -348,20 +368,23 @@
 
       // Download Section & Portal Cards
       dlBadge: 'Official Distribution',
-      portalSectionTitle: 'Choose Your Platform — Android or Windows PC',
-      portalSectionDesc: 'Zero third-party stores. Open the dedicated verified portal for your Android phone or Windows PC.',
+      portalSectionTitle: 'Choose Your Platform — Android, Windows PC or iPhone PWA',
+      portalSectionDesc: 'Zero third-party stores. Open the dedicated verified portal for your Android phone, Windows PC, or iPhone Safari PWA.',
       portalAndroidTitle: 'Android Phone (.apk)',
-      portalAndroidDesc: '7.47 MB lightweight, 100% offline grocery list & Devanagari A4 PDF app for Android 5.1+. Production signed (RSA-4096) with live SHA-256 verification.',
+      portalAndroidDesc: 'Lightweight, 100% offline Marathi grocery list & Google Marathi typing app for Android 5.1+. Production signed (RSA-4096) with live SHA-256 verification.',
       portalAndroidBtn: 'Get APK →',
       portalWindowsTitle: 'Windows PC (.exe)',
       portalWindowsDesc: 'Dedicated lightweight .exe installers for Windows 7 SP1, 8, 10, 11 & 12 (x64, 32-bit, ARM64). Protected with AES-256-GCM / DPAPI encryption & SHA-256 verification.',
       portalWindowsBtn: 'Get Software →',
+      portalIosTitle: 'iPhone / iPad (PWA)',
+      portalIosDesc: 'Install directly from iPhone Safari via Add to Home Screen with Google Marathi typing, 100% offline kirana lists & A4 PDF export.',
+      portalIosBtn: 'Open iPhone PWA →',
       platformAndroidTab: 'Android Phone (.apk)',
       platformWindowsTab: 'Windows PC (.exe) • Win 7–12',
       dlTitle: 'Download Home Grocery for Android',
       dlDesc: 'Download the cryptographically verified APK directly. No middleman app store, no hidden tracking, and instant installation.',
-      dlBtnText: 'Download Official APK (v1.0.3 Build 7)',
-      dlBtnSub: 'Size: 7.47 MB • Android 5.1+',
+      dlBtnText: 'Download Official APK (v1.0.3 Build 8)',
+      dlBtnSub: 'Size: 7.55 MB • Android 5.1+',
       shaTitle: 'Official SHA-256 Cryptographic Checksum',
       shaCopyBtn: 'Copy Hash',
       qrCaption: 'Scan with your mobile camera to download directly',
@@ -380,10 +403,10 @@
       softDlBtnLabel: 'Download (.exe)',
 
       // Dedicated /android/ Page
-      andHeroPill: 'ANDROID PRODUCTION • v1.0.3 (BUILD 7) • SHA-256 & RSA-4096',
+      andHeroPill: 'ANDROID PRODUCTION • v1.0.3 (BUILD 8) • SHA-256 & RSA-4096',
       andHeroTitle1: 'Home Grocery ',
       andHeroTitleGrad: 'Android APK Download',
-      andHeroSub: '100% offline, free, and ad-free household kirana list & monthly budget app (7.47 MB) for Android 5.1 through Android 15+.',
+      andHeroSub: '100% offline, free, and ad-free household kirana list & monthly budget app (7.55 MB) for Android 5.1 through Android 15+.',
 
       // FAQ
       faqBadge: 'Frequently Asked Questions',
@@ -406,6 +429,7 @@
       footerCol1: 'Product',
       footerAndroidGuide: 'Android APK Guide',
       footerWindowsGuide: 'Windows PC (.exe)',
+      footerIosGuide: 'iPhone / iOS (PWA)',
       footerKiranaGuide: 'Kirana List & Budget Guide',
       footerCol2: 'Security & Legal',
       footerCol3: 'Author',
@@ -414,7 +438,7 @@
 
       // Verified Downloader Window
       dlModalTitle: 'Official Production Downloader',
-      dlModalSub: 'Cryptographic Integrity Gateway • v1.0.3 (Build 7)',
+      dlModalSub: 'Cryptographic Integrity Gateway • v1.0.3 (Build 8)',
       dlMetaVer: 'Version:',
       dlMetaCode: 'versionCode:',
       dlMetaChannel: 'Channel:',
@@ -433,7 +457,7 @@
       dlComputedHashLabel: 'Computed SHA-256 (Calculated):',
       dlVerdictSuccess: '100% Cryptographic Checksum Match Verified',
       dlGuideTitle: 'APK delivered successfully! How to install:',
-      dlGuide1: 'Open HomeGrocery-v1.0.3-build7.apk from your Downloads folder.',
+      dlGuide1: 'Open HomeGrocery-v1.0.3-build8.apk from your Downloads folder.',
       dlGuide2: 'If Google Play Protect alert appears, tap \'More details\' and select \'Install anyway\'.',
       dlBtnCancel: 'Cancel (Stop)',
       dlBtnStart: 'Start Download',
@@ -471,10 +495,10 @@
       bugDirectContactLinkText: 'Open Contact Us ↗',
       navHome: 'Home',
       navKiranaGuide: 'Kirana Guide',
-      androidHeroPill: 'Official Android Release • v1.0.3 (Build 7)',
+      androidHeroPill: 'Official Android Release • v1.0.3 (Build 8)',
       androidHeroTitle1: 'Download Official Secure',
       androidHeroTitleGrad: 'Offline Android APK',
-      androidHeroDesc: 'Lightweight 7.47 MB offline-first kirana list and monthly family budget app for Android 5.1 through Android 15+. Protected with AES-256-GCM encryption, RSA-4096 signing, and SHA-256 verification.',
+      androidHeroDesc: 'Lightweight 7.55 MB offline-first kirana list and monthly family budget app for Android 5.1 through Android 15+. Protected with AES-256-GCM encryption, RSA-4096 signing, and SHA-256 verification.',
       androidSpecTitle: 'Technical Specifications',
       androidInstallTitle: 'How to Install APK on Android (3 Easy Steps)',
       androidSecurityTitle: 'AES-256-GCM & RSA-4096 Security',
@@ -490,7 +514,21 @@
       swListDesc: 'Every supported Windows version is listed below with its Download button right beside it — all installers are AES-256-GCM / DPAPI encrypted and SHA-256 verified.',
       swRecBadge: 'Recommended for Your PC',
       swDlBtnCta: '⬇️ Download .exe',
-      swCopyShaLabel: '📋 Copy SHA-256'
+      swCopyShaLabel: '📋 Copy SHA-256',
+      iosNavLaunch: 'Open App',
+      iosBackBtn: 'Back to Home Website',
+      iosBackShort: 'Back',
+      iosHeroPill: 'iPhone & iPad PWA • v1.0.3 (Build 8) • No App Store Needed',
+      iosHeroTitle1: 'Offline Home Grocery PWA for',
+      iosHeroTitleGrad: 'iPhone & iPad Safari',
+      iosHeroDesc: 'Add Home Grocery directly to your iPhone Home Screen from Safari without an App Store download — featuring Google Marathi phonetic typing, offline lists, budget tracking, and A4 PDF receipts.',
+      iosLaunchBtn: '🚀 Launch iPhone App (PWA)',
+      iosHowToBtn: '📲 How to Add to Home Screen?',
+      iosHubTitle: 'Use Home Grocery on iPhone & iPad',
+      iosHubDesc: 'Tap Launch iPhone App below to start typing groceries in Google Marathi phonetic style, generate A4 PDFs, work 100% offline, and return cleanly anytime with the Back button.',
+      iosShareBtn: '🔗 Copy / Share Safari Link',
+      iosQrCaption: 'Open in Safari and tap Add to Home Screen',
+      iosInstallTitle: '📲 Add to Home Screen in Safari (3 Steps)'
     }
   };
 
@@ -975,8 +1013,8 @@
       label: 'Win 10/11/12 (64-bit)',
       osSupport: 'Windows 10 / 11 / 12 (64-bit x64)',
       filename: 'HomeGrocery-Setup-v1.0.3-x64.exe',
-      sizeBytes: 84374977,
-      expectedSha256: '0A865019771454B2D563A0D76A5A0A390A6D2FA9C692B5B9327A1834DDCAE8E0',
+      sizeBytes: 85438964,
+      expectedSha256: '3FD64121947F2117B32DFC12F974993A34965A71202359CFFF3C10FDE9A18874',
       binaryAvailable: true
     },
     'win10-ia32': {
@@ -984,8 +1022,8 @@
       label: 'Win 10/11 (32-bit x86)',
       osSupport: 'Windows 10 / 11 (32-bit x86 / Low RAM)',
       filename: 'HomeGrocery-Setup-v1.0.3-ia32.exe',
-      sizeBytes: 78747299,
-      expectedSha256: '97A73B43E2F91C4A1C8583982B543AABDB76413AF4DB9BC0022DFB6CE0A5D271',
+      sizeBytes: 79819612,
+      expectedSha256: 'EEF178C5538E16CA8ABEF4E7B78B2965DECA4F34F283B05C15866C956DC6C125',
       binaryAvailable: true
     },
     'win10-arm64': {
@@ -993,8 +1031,8 @@
       label: 'Win 11/12 (ARM64)',
       osSupport: 'Windows 11 / 12 (ARM64 Snapdragon)',
       filename: 'HomeGrocery-Setup-v1.0.3-arm64.exe',
-      sizeBytes: 90602173,
-      expectedSha256: '3B5B58591EFFD3281D7674F9536F7767930E3A7DF4D9419D101340737E615056',
+      sizeBytes: 91595760,
+      expectedSha256: 'E2367B16B4872061D71A35ECA62C3A8F645E385CA119D38A401C7FDEB9DF5C92',
       binaryAvailable: true
     },
     'win7-x64': {
@@ -1002,8 +1040,8 @@
       label: 'Windows 7 / 8 (64-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (64-bit Legacy LTS)',
       filename: 'HomeGrocery-Win7-Setup-v1.0.3-x64.exe',
-      sizeBytes: 71452562,
-      expectedSha256: '17D7483E3701EAEE144B78B5114D829BD2134CE9248652F40D4EA716EE5A98DA',
+      sizeBytes: 72572897,
+      expectedSha256: '6A0EFECC5D7BB6FD1DA4BBAA387A0CB3C203A3364C944254EEDA5F4622BDDF72',
       binaryAvailable: true
     },
     'win7-ia32': {
@@ -1011,8 +1049,8 @@
       label: 'Windows 7 / 8 (32-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (32-bit Legacy LTS)',
       filename: 'HomeGrocery-Win7-Setup-v1.0.3-ia32.exe',
-      sizeBytes: 67580806,
-      expectedSha256: 'E14EA5460C0B78D95CE8312CDFE09BFA86F192D93312869E4DE134337691D0A3',
+      sizeBytes: 68767022,
+      expectedSha256: '99E91917D94720DB85045C3639375D85C1C5FD4EBD5097A7443CF8E21EA3EA12',
       binaryAvailable: true
     }
   };
@@ -1177,7 +1215,7 @@
     const isMr = currentLang === 'mr';
     const isWin = currentPlatform === 'WINDOWS';
     const rel = getActiveReleaseObj();
-    const mb = rel.sizeBytes > 0 ? getDynamicSizeMb(rel) : (isWin ? 'Desktop .exe' : '7.47 MB');
+    const mb = rel.sizeBytes > 0 ? getDynamicSizeMb(rel) : (isWin ? 'Desktop .exe' : '7.55 MB');
     const verLabel = `v${rel.versionName} (Build ${rel.buildNumber})`;
     const btnVerLabel = `v${rel.versionName} Build ${rel.buildNumber}`;
 
@@ -1457,6 +1495,7 @@
   }
 
   async function runRealtimeSyncCycle(force = false) {
+    if (isSearchCrawler) return;
     const now = Date.now();
     if (!force && now - lastRealtimeSyncAt < 8000) return;
     lastRealtimeSyncAt = now;
@@ -1574,7 +1613,7 @@
     selectPlatform(currentPlatform);
     applyLanguage(currentLang);
 
-    // 1b. Live Sync Public Announcements with Admin ERP
+    // 1b. Live Sync Public Announcements with backend API
     startAnnouncementsRealtimeSync();
 
     // 2. Language Toggle Button
@@ -1658,6 +1697,40 @@
           showToast(targetUrl);
         }
       };
+    }
+
+    // 4c. iOS PWA Share / Copy Link & Standalone Status
+    const iosShareBtn = document.getElementById('iosCopyShareBtn');
+    if (iosShareBtn) {
+      iosShareBtn.onclick = async () => {
+        const pwaUrl = 'https://homegrocery.online/ios/';
+        try {
+          if (navigator.share) {
+            await navigator.share({
+              title: 'Home Grocery iPhone App (PWA)',
+              text: 'iPhone वर मराठी किराणा यादी व बजेट अ‍ॅप Safari मधून वापरा:',
+              url: pwaUrl
+            });
+            return;
+          }
+        } catch (e) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pwaUrl).then(() => {
+            showToast(currentLang === 'mr' ? 'iPhone PWA लिंक कॉपी केली!' : 'iPhone PWA link copied!');
+          }).catch(() => showToast(pwaUrl));
+        } else {
+          showToast(pwaUrl);
+        }
+      };
+    }
+
+    const iosStatusBadge = document.getElementById('iosPwaStatusBadge');
+    if (iosStatusBadge) {
+      const isStandalone = (window.navigator && window.navigator.standalone === true) ||
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+      if (isStandalone) {
+        iosStatusBadge.textContent = currentLang === 'mr' ? 'INSTALLED ON IPHONE' : 'INSTALLED PWA';
+      }
     }
 
     // 5. FAQ Accordions
@@ -1841,21 +1914,21 @@
 
   const OFFICIAL_RELEASE = {
     versionName: '1.0.3',
-    buildNumber: 7,
-    versionCode: 35,
-    apkFilename: 'HomeGrocery-v1.0.3-build7.apk',
-    downloadUrl: '/HomeGrocery-v1.0.3-build7.apk',
-    sizeBytes: 7833600,
-    expectedSha256: '871FC961734DFD3A2811C43CF55D1D489F08D63A230A99D60ED3515CD7FABAF2'
+    buildNumber: 8,
+    versionCode: 36,
+    apkFilename: 'HomeGrocery-v1.0.3-build8.apk',
+    downloadUrl: '/HomeGrocery-v1.0.3-build8.apk',
+    sizeBytes: 7921231,
+    expectedSha256: 'D9D04AB6B1AA97C5821B8573A403D5AEFCC5F6142607F6675EC3FBF9560ABF92'
   };
 
   const OFFICIAL_WINDOWS_RELEASE = {
     versionName: '1.0.3',
-    buildNumber: 1,
-    versionCode: 1001,
+    buildNumber: 8,
+    versionCode: 1008,
     filename: 'HomeGrocery-Setup-v1.0.3-x64.exe',
-    sizeBytes: 84374977,
-    expectedSha256: '0A865019771454B2D563A0D76A5A0A390A6D2FA9C692B5B9327A1834DDCAE8E0',
+    sizeBytes: 85438964,
+    expectedSha256: '3FD64121947F2117B32DFC12F974993A34965A71202359CFFF3C10FDE9A18874',
     binaryAvailable: true
   };
 
@@ -2247,7 +2320,7 @@
   }
 
   // ========================================================
-  // COMPLAINT & BUG REPORT WINDOW CONTROLLER (SYNCED TO ERP)
+  // COMPLAINT & BUG REPORT WINDOW CONTROLLER (LIVE SYNCED)
   // ========================================================
   let lastCreatedBugTicket = '';
   let bugCloseTimer = null;

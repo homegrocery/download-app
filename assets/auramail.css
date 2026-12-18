@@ -3291,10 +3291,48 @@ html.aura-motion .aura-reveal-in {
   box-shadow: 0 8px 30px rgba(99, 102, 241, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
+.shimmer-btn-ios {
+  background: linear-gradient(135deg, #4338ca, #7c3aed, #06b6d4);
+  background-size: 200% 200%;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.shimmer-btn-ios:hover {
+  box-shadow: 0 8px 30px rgba(124, 58, 237, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.ios-back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ios-back-pill:hover {
+  transform: translateX(-2px);
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(30, 41, 59, 0.92);
+  color: #ffffff;
+}
+
 .portal-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 1120px) {
+  .portal-grid {
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  }
 }
 
 .portal-card {
