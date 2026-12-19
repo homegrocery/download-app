@@ -94,6 +94,38 @@
     <link rel="icon" type="image/svg+xml" href="./grocery-icon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="./brand/apple-touch-icon.png" />
     <link rel="manifest" href="./site.webmanifest" />
+    <script>
+      // iOS detection - show "Install on iPhone" banner ONLY for iOS Safari users
+      // Block beforeinstallprompt on Android/Windows to prevent PWA install prompts
+      (function() {
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPhone|iPad|iPod/.test(ua);
+        var isSafari = /^((?!chrome|android).)*safari/i.test(ua);
+        var isPWA = window.matchMedia('(display-mode: standalone)').fullscreen || 
+                    window.navigator.standalone === true;
+        var dismissed = sessionStorage.getItem('hg_ios_banner_dismissed');
+        
+        if (isIOS && isSafari && !isPWA && !dismissed && !window.location.pathname.includes('/ios/')) {
+          // Create and inject banner DOM element
+          var banner = document.createElement('div');
+          banner.id = 'hg-ios-install-banner';
+          banner.innerHTML = '<div style="position:fixed;bottom:0;left:0;right:0;background:#172554;color:white;padding:16px;text-align:center;z-index:9999;font-family:system-ui;">' +
+            '<strong>iPhone पर इन्स्टॉल करें / Install on iPhone</strong><br>' +
+            '<small>होम स्क्रीन पर जोड़ने के लिए शेयर मेनू खोलें → "होम स्क्रीन पर जोड़ें" टैप करें</small><br>' +
+            '<a href="/ios/app/" style="display:inline-block;margin-top:8px;padding:10px 20px;background:white;color:#172554;border-radius:8px;font-weight:bold;text-decoration:none;">iPhone PWA खोलें / Open iPhone PWA</a>' +
+            '<button onclick="document.getElementById(\'hg-ios-install-banner\').remove();sessionStorage.setItem(\'hg_ios_banner_dismissed\',\'1\')" style="float:right;background:none;border:none;color:white;font-size:18px;">&times;</button>' +
+            '</div>';
+          document.body.appendChild(banner);
+        }
+        
+        // Prevent PWA install prompt on non-iOS devices (Android/Windows)
+        if (!isIOS) {
+          window.addEventListener('beforeinstallprompt', function(e) {
+            e.preventDefault(); // Block install prompt on Android/Windows
+          });
+        }
+      })();
+    </script>
 
     <!-- Schema.org Structured Data (Synchronized with Live Android + Windows Releases & Visible FAQs) -->
     <script type="application/ld+json">
