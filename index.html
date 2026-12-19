@@ -324,39 +324,6 @@
     <link rel="stylesheet" href="./assets/auramail.css?v=20261216a" />
   </head>
   <body data-hg-page="home">
-    <!-- ========================================== -->
-    // AUTO-BLOCK NON-iOS FROM /ios/app/
-    // Blocks PWA access for Android/Windows instantly
-    // ========================================== -->
-    <script>
-      (function() {
-        // Check if user is trying to access /ios/app/ directly
-        if (window.location.pathname.includes('/ios/app') || 
-            window.location.pathname.includes('/ios/app/')) {
-          
-          // Block non-iOS devices immediately
-          var ua = navigator.userAgent || '';
-          var isIOS = /iPhone|iPad|iPod/.test(ua);
-          var isSafari = /^((?!chrome|android).)*safari/i.test(ua);
-          
-          if (!isIOS || !isSafari) {
-            // Redirect to main site immediately
-            window.location.href = 'https://homegrocery.online/';
-          }
-        }
-        
-        // Block install prompt on ALL non-iOS devices (Android/Windows)
-        // This runs on every page load to prevent PWA installation
-        if (!/iPhone|iPad|iPod/.test(navigator.userAgent)) {
-          window.addEventListener('beforeinstallprompt', function(e) {
-            e.preventDefault();
-            // Also redirect if they try to access PWA
-            window.location.href = 'https://homegrocery.online/';
-          }, { once: true });
-        }
-      })();
-    </script>
-
     <!-- Background Cosmic Aura Mesh (AuraMail Signature) -->
     <!-- Background Cosmic Aura Mesh (AuraMail Signature) -->
     <div class="aura-bg-container" aria-hidden="true">
