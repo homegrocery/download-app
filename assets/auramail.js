@@ -3565,6 +3565,10 @@
     return (window.screen && window.screen.width >= 900) || window.innerWidth >= 900;
   }
 
+  var devToolsGuardBaselineW = null;
+  var devToolsGuardBaselineH = null;
+  var devToolsGapSnoozedUntil = 0;
+
   function isDevToolsGapDetected() {
     if (!isDesktopCandidateForDevToolsCheck()) return false;
     try { if (window.self !== window.top) return false; } catch (e) { return false; }
@@ -3572,7 +3576,14 @@
     if (window.innerWidth < 760 || window.innerHeight < 420) return false;
     var wDiff = Math.abs((window.outerWidth || 0) - (window.innerWidth || 0));
     var hDiff = Math.abs((window.outerHeight || 0) - (window.innerHeight || 0));
-    return wDiff > 280 || hDiff > 300;
+    if (devToolsGuardBaselineW === null || devToolsGuardBaselineH === null) {
+      devToolsGuardBaselineW = wDiff;
+      devToolsGuardBaselineH = hDiff;
+      return false;
+    }
+    var wGrow = wDiff - devToolsGuardBaselineW;
+    var hGrow = hDiff - devToolsGuardBaselineH;
+    return wGrow > 180 || hGrow > 180;
   }
 
   function ensureDevToolsGuardModal() {
@@ -3610,6 +3621,7 @@
           }
         } else {
           devToolsShortcutFlag = false;
+          devToolsGapSnoozedUntil = Date.now() + 300000;
           hideDevToolsGuardModal();
         }
       };
@@ -3680,8 +3692,12 @@
       showDevToolsGuardModal('shortcut_' + key, 'SHORTCUT_BLOCKED');
     }, true);
 
-    // 2. Non-blocking viewport gap monitor (auto-closes modal once DevTools closes)
+    // Capture initial outer/inner diff baseline so sidebars & split-screen panes never false-trigger
+    isDevToolsGapDetected();
+
+    // 2. Non-blocking viewport gap-increase monitor (auto-closes modal once DevTools closes)
     window.setInterval(function () {
+      if (Date.now() < devToolsGapSnoozedUntil) return;
       var gap = isDevToolsGapDetected();
       if (gap) {
         showDevToolsGuardModal('viewport_gap', 'DEVTOOLS_OPENED');
