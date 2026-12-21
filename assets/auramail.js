@@ -296,6 +296,7 @@
       revPlatformAndroid: 'Android APK',
       revPlatformWindows: 'Windows PC Software',
       revSubmitBtn: 'अभिप्राय सबमिट करा',
+      revCloseBtn: 'बंद करा',
       revSubmitting: 'तपासणी करून सबमिट करत आहे...',
       revErrRating: 'कृपया आधी १ ते ५ स्टार रेटिंग निवडा.',
       revErrMissing: 'कृपया तुमचे नाव आणि अभिप्राय दोन्ही लिहा.',
@@ -596,6 +597,7 @@
       revPlatformAndroid: 'Android APK',
       revPlatformWindows: 'Windows PC Software',
       revSubmitBtn: 'Submit Review',
+      revCloseBtn: 'Close',
       revSubmitting: 'Checking & submitting...',
       revErrRating: 'Please select a 1 to 5 star rating first.',
       revErrMissing: 'Please enter both your name and feedback comment.',
@@ -3013,6 +3015,23 @@
     });
     const formContainer = document.getElementById('ratingFormContainer');
     if (formContainer) formContainer.style.display = 'flex';
+    const closeTopBtn = document.getElementById('reviewCloseTopBtn');
+    if (closeTopBtn) closeTopBtn.style.display = 'inline-flex';
+  }
+
+  function closeReviewForm() {
+    selectedReviewStars = 0;
+    document.querySelectorAll('#userRatingStars span').forEach((star) => {
+      star.style.color = '#475569';
+    });
+    const formContainer = document.getElementById('ratingFormContainer');
+    if (formContainer) formContainer.style.display = 'none';
+    const closeTopBtn = document.getElementById('reviewCloseTopBtn');
+    if (closeTopBtn) closeTopBtn.style.display = 'none';
+    const banner = document.getElementById('reviewStatusBanner');
+    if (banner && !banner.classList.contains('success') && !banner.classList.contains('pending')) {
+      banner.style.display = 'none';
+    }
   }
 
   async function submitUserReview() {
@@ -3060,15 +3079,11 @@
         if (nameEl) nameEl.value = '';
         if (commentEl) commentEl.value = '';
         if (hpEl) hpEl.value = '';
-        selectedReviewStars = 0;
-        document.querySelectorAll('#userRatingStars span').forEach((s) => { s.style.color = '#475569'; });
-        const formContainer = document.getElementById('ratingFormContainer');
-        if (formContainer) formContainer.style.display = 'none';
+        closeReviewForm();
         await fetchLiveReviews();
       } else if (data.status === 'PENDING') {
         showReviewBanner(dict.revSuccessPending, 'pending');
-        const formContainer = document.getElementById('ratingFormContainer');
-        if (formContainer) formContainer.style.display = 'none';
+        closeReviewForm();
       } else {
         showReviewBanner(dict.revSuccessRejected, 'error');
       }
@@ -3096,6 +3111,10 @@
     });
     const submitBtn = document.getElementById('reviewSubmitBtn');
     if (submitBtn) submitBtn.onclick = submitUserReview;
+    const cancelBtn = document.getElementById('reviewCancelBtn');
+    if (cancelBtn) cancelBtn.onclick = closeReviewForm;
+    const closeTopBtn = document.getElementById('reviewCloseTopBtn');
+    if (closeTopBtn) closeTopBtn.onclick = closeReviewForm;
     renderLiveReviewsSection();
     fetchLiveReviews();
   }

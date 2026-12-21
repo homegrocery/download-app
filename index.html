@@ -914,7 +914,8 @@
           </div>
 
           <!-- Rating Submission Form Box -->
-          <div style="background: rgba(23, 37, 84, 0.6); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 16px; padding: 30px; max-width: 700px; margin: 0 auto; text-align: center;">
+          <div style="position: relative; background: rgba(23, 37, 84, 0.6); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 16px; padding: 30px; max-width: 700px; margin: 0 auto; text-align: center;">
+            <button type="button" id="reviewCloseTopBtn" class="bug-close-btn" aria-label="Close Review Form" title="Close" style="display: none; top: 14px; right: 14px;">×</button>
             <h3 style="margin-bottom: 12px; color: white;" data-i18n="revFormTitle">तुमचा अनुभव शेअर करा</h3>
             <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px;" data-i18n="revFormDesc">आम्ही बनावट रेटिंग्स वापरत नाही. आपले खरे मत नोंदवा जेणेकरून ॲप अधिक सुधारता येईल.</p>
             <div id="userRatingStars" style="font-size: 2rem; color: #475569; cursor: pointer; margin-bottom: 16px;">
@@ -930,7 +931,10 @@
                 <option value="WINDOWS" data-i18n="revPlatformWindows">Windows PC Software</option>
               </select>
               <textarea id="reviewerComment" class="bug-input" rows="3" data-i18n-placeholder="revCommentPh" placeholder="तुमचा खरा अभिप्राय लिहा (किमान १० अक्षरे)..." maxlength="500" style="padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid #334155; color: white;"></textarea>
-              <button type="button" id="reviewSubmitBtn" class="shimmer-btn" style="justify-content: center;" data-i18n="revSubmitBtn">अभिप्राय सबमिट करा</button>
+              <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                <button type="button" id="reviewSubmitBtn" class="shimmer-btn" style="flex: 1; min-width: 180px; justify-content: center;" data-i18n="revSubmitBtn">अभिप्राय सबमिट करा</button>
+                <button type="button" id="reviewCancelBtn" class="btn-glass" style="padding: 12px 22px; justify-content: center; cursor: pointer;" data-i18n="revCloseBtn">बंद करा</button>
+              </div>
             </div>
             <div id="reviewStatusBanner" class="review-feedback-banner" style="display: none;" role="status" aria-live="polite"></div>
           </div>
@@ -1447,6 +1451,6 @@
     </noscript>
 
     <!-- AuraMail Interactive Script -->
-    <script src="./assets/auramail.js?v=20261221c" defer></script>
+    <script src="./assets/auramail.js?v=20261221d" defer></script>
   </body>
 </html>
