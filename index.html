@@ -101,21 +101,28 @@
         var ua = navigator.userAgent || '';
         var isIOS = /iPhone|iPad|iPod/.test(ua);
         var isSafari = /^((?!chrome|android).)*safari/i.test(ua);
-        var isPWA = window.matchMedia('(display-mode: standalone)').fullscreen || 
+        var isPWA = window.matchMedia('(display-mode: standalone)').matches ||
                     window.navigator.standalone === true;
         var dismissed = sessionStorage.getItem('hg_ios_banner_dismissed');
-        
+        var isEn = false;
+        try { isEn = localStorage.getItem('hg_lang') === 'en'; } catch (e) {}
+
         if (isIOS && isSafari && !isPWA && !dismissed && !window.location.pathname.includes('/ios/')) {
-          // Create and inject banner DOM element
-          var banner = document.createElement('div');
-          banner.id = 'hg-ios-install-banner';
-          banner.innerHTML = '<div style="position:fixed;bottom:0;left:0;right:0;background:#172554;color:white;padding:16px;text-align:center;z-index:9999;font-family:system-ui;">' +
-            '<strong>iPhone पर इन्स्टॉल करें / Install on iPhone</strong><br>' +
-            '<small>होम स्क्रीन पर जोड़ने के लिए शेयर मेनू खोलें → "होम स्क्रीन पर जोड़ें" टैप करें</small><br>' +
-            '<a href="/ios/app/" style="display:inline-block;margin-top:8px;padding:10px 20px;background:white;color:#172554;border-radius:8px;font-weight:bold;text-decoration:none;">iPhone PWA खोलें / Open iPhone PWA</a>' +
-            '<button onclick="document.getElementById(\'hg-ios-install-banner\').remove();sessionStorage.setItem(\'hg_ios_banner_dismissed\',\'1\')" style="float:right;background:none;border:none;color:white;font-size:18px;">&times;</button>' +
-            '</div>';
-          document.body.appendChild(banner);
+          document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('hg-ios-install-banner')) return;
+            var banner = document.createElement('div');
+            banner.id = 'hg-ios-install-banner';
+            var title = isEn ? 'Install on iPhone (Safari PWA)' : 'iPhone वर इन्स्टॉल करा (Safari PWA)';
+            var sub = isEn ? 'Tap Share menu → "Add to Home Screen"' : 'Share मेनू उघडा → "Add to Home Screen" निवडा';
+            var cta = isEn ? 'Open iPhone PWA' : 'iPhone PWA उघडा';
+            banner.innerHTML = '<div style="position:fixed;bottom:0;left:0;right:0;background:#172554;color:white;padding:14px 16px;text-align:center;z-index:9999;font-family:system-ui;box-shadow:0 -4px 20px rgba(0,0,0,0.4);">' +
+              '<button aria-label="Close" onclick="document.getElementById(\'hg-ios-install-banner\').remove();sessionStorage.setItem(\'hg_ios_banner_dismissed\',\'1\')" style="position:absolute;top:8px;right:12px;background:none;border:none;color:white;font-size:20px;cursor:pointer;">&times;</button>' +
+              '<strong>' + title + '</strong><br>' +
+              '<small style="color:#cbd5e1;">' + sub + '</small><br>' +
+              '<a href="./ios/app/" style="display:inline-block;margin-top:8px;padding:8px 18px;background:white;color:#172554;border-radius:8px;font-weight:bold;text-decoration:none;">' + cta + '</a>' +
+              '</div>';
+            document.body.appendChild(banner);
+          });
         }
         
         // Prevent PWA install prompt on non-iOS devices (Android/Windows)
@@ -181,7 +188,7 @@
           },
           "url": "https://homegrocery.online/android/",
           "downloadUrl": "https://home-grocery-api.onrender.com/api/download/latest",
-          "softwareVersion": "1.0.3 (Build 8)",
+          "softwareVersion": "1.0.4 (Build 1)",
           "fileSize": "7.55MB",
           "author": {
             "@type": "Person",
@@ -203,7 +210,7 @@
           },
           "url": "https://homegrocery.online/software/",
           "downloadUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest",
-          "softwareVersion": "1.0.3 (Build 8)",
+          "softwareVersion": "1.0.4 (Build 1)",
           "fileSize": "81.48MB",
           "author": {
             "@type": "Person",
@@ -225,7 +232,7 @@
             "priceCurrency": "INR"
           },
           "url": "https://homegrocery.online/ios/",
-          "softwareVersion": "1.0.3 (Build 8)",
+          "softwareVersion": "1.0.4 (Build 1)",
           "author": {
             "@type": "Person",
             "name": "Santosh Koli"
@@ -321,7 +328,7 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" /></noscript>
 
     <!-- AuraMail Theme Stylesheet -->
-    <link rel="stylesheet" href="./assets/auramail.css?v=20261216a" />
+    <link rel="stylesheet" href="./assets/auramail.css?v=20261221a" />
   </head>
   <body data-hg-page="home">
     <!-- Background Cosmic Aura Mesh (AuraMail Signature) -->
@@ -540,7 +547,7 @@
                     <div class="budget-bar-fill"></div>
                   </div>
                   <div class="budget-subtext">
-                    <span>प्रगती: ६९%</span>
+                    <span data-i18n="mockupProgress">प्रगती: ६९%</span>
                     <span data-i18n="mockupSaved" style="color: #34d399; font-weight: 600;">शिल्लक: ₹१,५५० (३१%)</span>
                   </div>
                 </div>
@@ -655,8 +662,8 @@
                 इंटरनेट किंवा मोबाइल डेटा नसला तरीही ॲप अखंड कार्य करते. सर्व नोंदी तुमच्या फोनमधील स्थानिक स्टोरेजमध्ये सुरक्षित राहतात.
               </p>
               <div class="bento-preview-widget" style="display: flex; align-items: center; justify-content: space-between;">
-                <span style="font-size: 0.85rem; color: #94a3b8;">नेटवर्क स्थिती: डिस्कनेक्टेड (ऑफलाइन)</span>
-                <span style="font-size: 0.82rem; color: #34d399; font-weight: 700;">पूर्णपणे कार्यरत ✓</span>
+                <span style="font-size: 0.85rem; color: #94a3b8;" data-i18n="bento1NetStatus">नेटवर्क स्थिती: डिस्कनेक्टेड (ऑफलाइन)</span>
+                <span style="font-size: 0.82rem; color: #34d399; font-weight: 700;" data-i18n="bento1NetOk">पूर्णपणे कार्यरत ✓</span>
               </div>
             </div>
 
@@ -887,95 +894,70 @@
         </div>
       </section>
 
-      <!-- REAL-TIME USER RATINGS & FEEDBACK CARD SECTION -->
+      <!-- REAL-TIME GENUINE CUSTOMER RATINGS & FEEDBACK SECTION (LOCAL BOT VERIFIED) -->
       <section class="ratings-feedback-section" id="ratings" style="padding: 60px 0; background: rgba(7, 11, 20, 0.6); border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06);">
         <div class="container">
-          <div class="section-header" style="text-align: center; margin-bottom: 40px;">
-            <div class="section-pill">⭐ वास्तविक वापरकर्ता अभिप्राय</div>
-            <h2 class="section-title">क्रॉस-प्लॅटफॉर्म वापरकर्ता रेटिंग व अनुभव</h2>
-            <p class="section-desc">iPhone PWA, Android APK आणि Windows PC वापरकर्त्यांकडून थेट मिळालेले वास्तविक व पारदर्शक रेटिंग्स.</p>
+          <div class="section-header" style="text-align: center; margin-bottom: 32px;">
+            <div class="section-pill" data-i18n="revBadge">⭐ वास्तविक वापरकर्ता अभिप्राय</div>
+            <h2 class="section-title" data-i18n="revTitle">क्रॉस-प्लॅटफॉर्म वापरकर्ता रेटिंग व अनुभव</h2>
+            <p class="section-desc" data-i18n="revDesc">iPhone PWA, Android APK आणि Windows PC वापरकर्त्यांकडून मिळालेले खरे अभिप्राय — लोकल स्पॅम बॉटद्वारे तपासणीकृत.</p>
           </div>
 
-          <div class="ratings-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 40px;">
-            <!-- iPhone PWA Rating Card -->
-            <div class="portal-card" style="display: flex; flex-direction: column; gap: 16px;">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-weight: bold; color: var(--accent-cyan-light);">📱 iPhone Safari PWA</span>
-                <span style="background: rgba(16, 185, 129, 0.15); color: #34d399; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold;">4.8 / 5.0</span>
-              </div>
-              <div style="color: #fbbf24; font-size: 1.2rem;">★★★★★</div>
-              <p style="font-size: 0.9rem; color: #cbd5e1;">"iPhone वर होम स्क्रीनवर इन्स्टॉल केले. मराठी टायपिंग एकदम फास्ट आहे आणि ऑफलाइन काम करते."</p>
-              <div style="font-size: 0.8rem; color: #94a3b8; margin-top: auto;">— राहुल पाटील,पुणे (Verified iOS User)</div>
-            </div>
+          <!-- Dynamic Live Platform Stats (populated strictly from backend /api/public/reviews) -->
+          <div id="liveReviewsSummary" class="reviews-summary-bar"></div>
 
-            <!-- Android APK Rating Card -->
-            <div class="portal-card" style="display: flex; flex-direction: column; gap: 16px;">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-weight: bold; color: #38bdf8;">🤖 Android APK v1.0.4</span>
-                <span style="background: rgba(16, 185, 129, 0.15); color: #34d399; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold;">4.7 / 5.0</span>
-              </div>
-              <div style="color: #fbbf24; font-size: 1.2rem;">★★★★★</div>
-              <p style="font-size: 0.9rem; color: #cbd5e1;">"८ MB पेक्षा कमी साईझ, शून्य जाहिराती आणि A4 PDF पावती खूप उपयोगी आहे. धन्यवाद संतोष सर!"</p>
-              <div style="font-size: 0.8rem; color: #94a3b8; margin-top: auto;">— अमित कुलकर्णी, नागपूर (Verified APK User)</div>
-            </div>
-
-            <!-- Windows PC Rating Card -->
-            <div class="portal-card" style="display: flex; flex-direction: column; gap: 16px;">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-weight: bold; color: #818cf8;">💻 Windows PC .exe</span>
-                <span style="background: rgba(16, 185, 129, 0.15); color: #34d399; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: bold;">4.9 / 5.0</span>
-              </div>
-              <div style="color: #fbbf24; font-size: 1.2rem;">★★★★★</div>
-              <p style="font-size: 0.9rem; color: #cbd5e1;">"Windows 11 वर इन्स्टॉल केले. संपूर्ण घराचे किराणा बजेट आणि यादी एकाच ठिकाणी व्यवस्थित मॅनेज होते."</p>
-              <div style="font-size: 0.8rem; color: #94a3b8; margin-top: auto;">— सुप्रिया देशपांडे, मुंबई (Verified PC User)</div>
+          <!-- Dynamic Live Approved Genuine Reviews Grid (ZERO fake/hardcoded names) -->
+          <div id="liveReviewsGrid" class="ratings-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 40px;">
+            <div class="portal-card review-empty-card">
+              <p style="color: #94a3b8; margin: 0;" data-i18n="revSummaryLoading">वास्तविक अभिप्राय लोड होत आहेत...</p>
             </div>
           </div>
 
           <!-- Rating Submission Form Box -->
           <div style="background: rgba(23, 37, 84, 0.6); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 16px; padding: 30px; max-width: 700px; margin: 0 auto; text-align: center;">
-            <h3 style="margin-bottom: 12px; color: white;">तुमचा अनुभव शेअर करा / Rate Home Grocery</h3>
-            <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px;">आम्ही बनावट रेटिंग्स वापरत नाही. आपले खरे मत नोंदवा जेणेकरून ॲپ अधिक सुधारता येईल.</p>
-            <div id="userRatingStars" style="font-size: 2rem; color: #fbbf24; cursor: pointer; margin-bottom: 16px;">
-              <span onclick="setRating(1)">★</span><span onclick="setRating(2)">★</span><span onclick="setRating(3)">★</span><span onclick="setRating(4)">★</span><span onclick="setRating(5)">★</span>
+            <h3 style="margin-bottom: 12px; color: white;" data-i18n="revFormTitle">तुमचा अनुभव शेअर करा</h3>
+            <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px;" data-i18n="revFormDesc">आम्ही बनावट रेटिंग्स वापरत नाही. आपले खरे मत नोंदवा जेणेकरून ॲप अधिक सुधारता येईल.</p>
+            <div id="userRatingStars" style="font-size: 2rem; color: #475569; cursor: pointer; margin-bottom: 16px;">
+              <span role="button" tabindex="0" aria-label="1 star">★</span><span role="button" tabindex="0" aria-label="2 stars">★</span><span role="button" tabindex="0" aria-label="3 stars">★</span><span role="button" tabindex="0" aria-label="4 stars">★</span><span role="button" tabindex="0" aria-label="5 stars">★</span>
             </div>
             <div id="ratingFormContainer" style="display: none; flex-direction: column; gap: 12px; max-width: 500px; margin: 0 auto;">
-              <input type="text" id="reviewerName" class="bug-input" placeholder="तुमचे नाव / Your Name" maxlength="60" style="padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid #334155; color: white;" />
+              <!-- Hidden honeypot field for local anti-spam bot -->
+              <input type="text" id="reviewerWebsite" name="website" tabindex="-1" autocomplete="off" style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true" />
+              <input type="text" id="reviewerName" class="bug-input" data-i18n-placeholder="revNamePh" placeholder="तुमचे नाव" maxlength="60" style="padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid #334155; color: white;" />
               <select id="reviewerPlatform" class="bug-input" style="padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid #334155; color: white;">
-                <option value="iOS">iPhone Safari PWA</option>
-                <option value="Android">Android APK</option>
-                <option value="Windows">Windows PC Software</option>
+                <option value="IOS" data-i18n="revPlatformIos">iPhone Safari PWA</option>
+                <option value="ANDROID" data-i18n="revPlatformAndroid">Android APK</option>
+                <option value="WINDOWS" data-i18n="revPlatformWindows">Windows PC Software</option>
               </select>
-              <textarea id="reviewerComment" class="bug-input" rows="3" placeholder="तुमचा अभिप्राय लिहा... / Write your honest feedback..." maxlength="300" style="padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid #334155; color: white;"></textarea>
-              <button type="button" class="shimmer-btn" onclick="submitUserReview()" style="justify-content: center;">अभिप्राय सबमिट करा / Submit Review</button>
+              <textarea id="reviewerComment" class="bug-input" rows="3" data-i18n-placeholder="revCommentPh" placeholder="तुमचा खरा अभिप्राय लिहा (किमान १० अक्षरे)..." maxlength="500" style="padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid #334155; color: white;"></textarea>
+              <button type="button" id="reviewSubmitBtn" class="shimmer-btn" style="justify-content: center;" data-i18n="revSubmitBtn">अभिप्राय सबमिट करा</button>
             </div>
-            <div id="reviewSuccessMsg" style="display: none; color: #34d399; font-weight: bold; margin-top: 10px;">
-              ✅ धन्यवाद! तुमचा वास्तविक अभिप्राय यशस्वीरित्या नोंदवला गेला आहे.
-            </div>
+            <div id="reviewStatusBanner" class="review-feedback-banner" style="display: none;" role="status" aria-live="polite"></div>
           </div>
         </div>
       </section>
 
-      <!-- SECURITY & SAFETY ASSURANCE SECTION (Addressing Scamadvice Concern) -->
+      <!-- SECURITY & SAFETY ASSURANCE SECTION -->
       <section class="security-assurance-section" style="padding: 60px 0; background: #070b14;">
         <div class="container">
           <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(23, 37, 84, 0.8)); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 20px; padding: 40px; text-align: center; max-width: 900px; margin: 0 auto;">
             <div style="font-size: 3rem; margin-bottom: 16px;">🛡️</div>
-            <h2 style="color: #34d399; margin-bottom: 16px;">सुरक्षितता व विश्वासार्हता हमी (100% Safe & Secure)</h2>
-            <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.6; margin-bottom: 24px;">
-              काही स्कॅम ॲडव्हाइस (ScamAdvice) किंवा स्वयंचलित बॉट्स चुकीच्या नोंदी करू शकतात. परंतु आम्ही स्पष्ट करतो की <strong>Home Grocery</strong> हे पूर्णपणे सुरक्षित, व्हायरस-मुक्त आणि विश्वासार्ह आहे.
+            <h2 style="color: #34d399; margin-bottom: 16px;" data-i18n="secTitle">सुरक्षितता व विश्वासार्हता हमी (100% Safe &amp; Secure)</h2>
+            <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.6; margin-bottom: 24px;" data-i18n="secDesc">
+              काही स्वयंचलित बॉट्स किंवा पोर्टल चुकीच्या नोंदी करू शकतात. परंतु आम्ही स्पष्ट करतो की Home Grocery हे पूर्णपणे सुरक्षित, व्हायरस-मुक्त आणि विश्वासार्ह आहे.
             </p>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; text-align: left; margin-bottom: 30px;">
               <div style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06);">
-                <span style="color: #34d399; font-weight: bold;">🔒 १००% ऑफलाइन स्टोरेज</span>
-                <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 6px;">तुमचा डेटा फक्त तुमच्या डिव्हाइसमध्ये सुरक्षित राहतो. कोणत्याही सर्व्हरवर पाठवला जात नाही.</p>
+                <span style="color: #34d399; font-weight: bold;" data-i18n="secCard1Title">🔒 १००% ऑफलाइन स्टोरेज</span>
+                <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 6px;" data-i18n="secCard1Desc">तुमचा डेटा फक्त तुमच्या डिव्हाइसमध्ये सुरक्षित राहतो. कोणत्याही अनोळखी सर्व्हरवर पाठवला जात नाही.</p>
               </div>
               <div style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06);">
-                <span style="color: #34d399; font-weight: bold;">🛡️ SHA-256 व RSA-4096 सही</span>
-                <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 6px;">अधिकृत APK व .exe फाईल्स क्रिप्टोग्राफिकली सायन केले आहेत, ज्यामुळे छेडछाड अशक्य आहे.</p>
+                <span style="color: #34d399; font-weight: bold;" data-i18n="secCard2Title">🛡️ SHA-256 व RSA-4096 सही</span>
+                <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 6px;" data-i18n="secCard2Desc">अधिकृत APK व .exe फाईल्स क्रिप्टोग्राफिकली सायन केले आहेत, ज्यामुळे छेडछाड अशक्य आहे.</p>
               </div>
               <div style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06);">
-                <span style="color: #34d399; font-weight: bold;">🚫 शून्य जाहिराती व ट्रॅकिंग</span>
-                <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 6px;">ॲपमध्ये कोणतीही थर्ड-पार्टी ॲड किंवा युजर ट्रॅकिंग कुकीज नाहीत.</p>
+                <span style="color: #34d399; font-weight: bold;" data-i18n="secCard3Title">🚫 शून्य जाहिराती व ट्रॅकिंग</span>
+                <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 6px;" data-i18n="secCard3Desc">ॲपमध्ये कोणतीही थर्ड-पार्टी जाहिरात किंवा युजर ट्रॅकिंग कुकीज नाहीत.</p>
               </div>
             </div>
             <div style="color: #93c5fd; font-weight: 600; font-size: 0.95rem;">
@@ -984,31 +966,6 @@
           </div>
         </div>
       </section>
-
-      <!-- Rating Script -->
-      <script>
-        var selectedStars = 0;
-        function setRating(n) {
-          selectedStars = n;
-          var stars = document.querySelectorAll('#userRatingStars span');
-          stars.forEach(function(s, idx) {
-            s.style.color = idx < n ? '#fbbf24' : '#64748b';
-          });
-          document.getElementById('ratingFormContainer').style.display = 'flex';
-        }
-        function submitUserReview() {
-          var name = document.getElementById('reviewerName').value.trim();
-          var comment = document.getElementById('reviewerComment').value.trim();
-          if (!name || !comment) {
-            alert('कृपया नाव आणि अभिप्राय दोन्ही लिहा.');
-            return;
-          }
-          // Save review locally or send to backend
-          localStorage.setItem('hg_user_review_' + Date.now(), JSON.stringify({name: name, stars: selectedStars, comment: comment, date: new Date().toISOString()}));
-          document.getElementById('ratingFormContainer').style.display = 'none';
-          document.getElementById('reviewSuccessMsg').style.display = 'block';
-        }
-      </script>
 
       <!-- 6. FAQ ACCORDION SECTION -->
       <section class="faq-section" id="faq">
@@ -1186,7 +1143,7 @@
             <div class="dl-pulse-dot"></div>
             <div class="dl-header-titles">
               <h3 id="dlModalTitle" class="dl-modal-title" data-i18n="dlModalTitle">अधिकृत उत्पादन डाऊनलोडर</h3>
-              <span class="dl-modal-sub" id="dlModalSub" data-i18n="dlModalSub">क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.3 (Build 8)</span>
+              <span class="dl-modal-sub" id="dlModalSub" data-i18n="dlModalSub">क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.4 (Build 1)</span>
             </div>
           </div>
           <button id="dlModalCloseBtn" class="dl-close-btn" onclick="window.HomeGroceryAura ? window.HomeGroceryAura.closeDownloadModal() : null" aria-label="Close Downloader Window">
@@ -1201,11 +1158,11 @@
         <div class="dl-meta-pill-box">
           <div class="dl-meta-item">
             <span class="dl-meta-label" data-i18n="dlMetaVer">आवृत्ती:</span>
-            <span class="dl-meta-val" id="dlModalVersionVal">v1.0.3 (Build 8)</span>
+            <span class="dl-meta-val" id="dlModalVersionVal">v1.0.4 (Build 1)</span>
           </div>
           <div class="dl-meta-item">
             <span class="dl-meta-label" data-i18n="dlMetaCode">versionCode:</span>
-            <span class="dl-meta-val" id="dlModalCodeVal">36</span>
+            <span class="dl-meta-val" id="dlModalCodeVal">37</span>
           </div>
           <div class="dl-meta-item">
             <span class="dl-meta-label" data-i18n="dlMetaChannel">चॅनेल:</span>
@@ -1391,7 +1348,7 @@
             <div class="bug-form-grid">
               <div class="bug-field">
                 <label for="bugNameInput" data-i18n="bugLblName">तुमचे नाव (पर्यायी)</label>
-                <input type="text" id="bugNameInput" class="bug-input" maxlength="80" placeholder="e.g. Rahul Patil" />
+                <input type="text" id="bugNameInput" class="bug-input" maxlength="80" placeholder="e.g. Your Name" />
               </div>
               <div class="bug-field">
                 <label for="bugContactInput" data-i18n="bugLblContact">मोबाईल क्र. किंवा ईमेल (पर्यायी)</label>
@@ -1484,6 +1441,6 @@
     </noscript>
 
     <!-- AuraMail Interactive Script -->
-    <script src="./assets/auramail.js?v=20261216a" defer></script>
+    <script src="./assets/auramail.js?v=20261221a" defer></script>
   </body>
 </html>

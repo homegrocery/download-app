@@ -267,7 +267,7 @@
       iosNavLaunch: 'ॲप उघडा',
       iosBackBtn: 'मुख्य वेबसाइटवर परत जा (Back)',
       iosBackShort: 'परत जा (Back)',
-      iosHeroPill: 'iPhone व iPad PWA • v1.0.3 (Build 8) • App Store शिवाय',
+      iosHeroPill: 'iPhone व iPad PWA • v1.0.4 (Build 1) • App Store शिवाय',
       iosHeroTitle1: 'iPhone आणि iPad साठी',
       iosHeroTitleGrad: 'ऑफलाइन Home Grocery PWA',
       iosHeroDesc: 'कोणत्याही App Store डाउनलोडशिवाय तुमच्या iPhone वर थेट Safari मधून Add to Home Screen करा आणि संपूर्ण मराठी किराणा यादी, Google मराठी टायपिंग, मासिक बजेट व A4 PDF अनुभव घ्या.',
@@ -277,7 +277,52 @@
       iosHubDesc: 'खालील iPhone ॲप उघडा बटण दाबा — उघडलेल्या ॲपमध्ये तुम्ही थेट Google मराठी टायपिंगसह यादी बनवू शकता, PDF सेव्ह करू शकता आणि हवे तेव्हा परत बटणाने मागे येऊ शकता.',
       iosShareBtn: '🔗 Safari लिंक कॉपी / शेअर करा',
       iosQrCaption: 'Safari ब्राउझरमध्ये उघडा आणि Home Screen वर जोडा',
-      iosInstallTitle: '📲 Safari मध्ये Add to Home Screen (३ पायऱ्या)'
+      iosInstallTitle: '📲 Safari मध्ये Add to Home Screen (३ पायऱ्या)',
+      mockupProgress: 'प्रगती: ६९%',
+      bento1NetStatus: 'नेटवर्क स्थिती: डिस्कनेक्टेड (ऑफलाइन)',
+      bento1NetOk: 'पूर्णपणे कार्यरत ✓',
+      revBadge: '⭐ वास्तविक वापरकर्ता अभिप्राय',
+      revTitle: 'क्रॉस-प्लॅटफॉर्म वापरकर्ता रेटिंग व अनुभव',
+      revDesc: 'iPhone PWA, Android APK आणि Windows PC वापरकर्त्यांकडून मिळालेले खरे अभिप्राय — लोकल स्पॅम बॉटद्वारे तपासणीकृत.',
+      revSummaryLoading: 'वास्तविक अभिप्राय लोड होत आहेत...',
+      revEmptyTitle: 'अद्याप कोणताही ग्राहक अभिप्राय नाही',
+      revEmptyDesc: 'आम्ही कोणतेही बनावट नाव किंवा खोटे रेटिंग दाखवत नाही. Home Grocery वापरून आपला पहिला खरा अभिप्राय नोंदवा!',
+      revVerifiedBot: '✓ लोकल बॉट सत्यापित',
+      revFormTitle: 'तुमचा अनुभव शेअर करा',
+      revFormDesc: 'आम्ही बनावट रेटिंग्स वापरत नाही. आपले खरे मत नोंदवा जेणेकरून ॲप अधिक सुधारता येईल.',
+      revNamePh: 'तुमचे नाव',
+      revCommentPh: 'तुमचा खरा अभिप्राय लिहा (किमान १० अक्षरे)...',
+      revPlatformIos: 'iPhone Safari PWA',
+      revPlatformAndroid: 'Android APK',
+      revPlatformWindows: 'Windows PC Software',
+      revSubmitBtn: 'अभिप्राय सबमिट करा',
+      revSubmitting: 'तपासणी करून सबमिट करत आहे...',
+      revErrRating: 'कृपया आधी १ ते ५ स्टार रेटिंग निवडा.',
+      revErrMissing: 'कृपया तुमचे नाव आणि अभिप्राय दोन्ही लिहा.',
+      revErrNetwork: 'सर्व्हरशी संपर्क होऊ शकला नाही. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.',
+      revSuccessAuto: '✅ धन्यवाद! लोकल बॉटने तुमचा खरा अभिप्राय मंजूर केला असून तो आता थेट वेबसाइटवर दिसत आहे.',
+      revSuccessPending: '⏳ धन्यवाद! तुमचा अभिप्राय प्राप्त झाला असून तपासणीनंतर वेबसाइटवर प्रकाशित केला जाईल.',
+      revSuccessRejected: '⚠️ हा अभिप्राय स्वयंचलित स्पॅम तपासणीत थांबवला गेला (लिंक, मोबाईल क्रमांक, अयोग्य शब्द किंवा डुप्लिकेट मजकूर टाळा).',
+      revTotalLabel: 'एकूण खरे अभिप्राय',
+      revAvgLabel: 'सरासरी रेटिंग',
+      secTitle: 'सुरक्षितता व विश्वासार्हता हमी (100% Safe & Secure)',
+      secDesc: 'काही स्वयंचलित बॉट्स किंवा पोर्टल चुकीच्या नोंदी करू शकतात. परंतु आम्ही स्पष्ट करतो की Home Grocery हे पूर्णपणे सुरक्षित, व्हायरस-मुक्त आणि विश्वासार्ह आहे.',
+      secCard1Title: '🔒 १००% ऑफलाइन स्टोरेज',
+      secCard1Desc: 'तुमचा डेटा फक्त तुमच्या डिव्हाइसमध्ये सुरक्षित राहतो. कोणत्याही अनोळखी सर्व्हरवर पाठवला जात नाही.',
+      secCard2Title: '🛡️ SHA-256 व RSA-4096 सही',
+      secCard2Desc: 'अधिकृत APK व .exe फाईल्स क्रिप्टोग्राफिकली सायन केले आहेत, ज्यामुळे छेडछाड अशक्य आहे.',
+      secCard3Title: '🚫 शून्य जाहिराती व ट्रॅकिंग',
+      secCard3Desc: 'ॲपमध्ये कोणतीही थर्ड-पार्टी जाहिरात किंवा युजर ट्रॅकिंग कुकीज नाहीत.',
+      iosGatePill: 'फक्त iPhone / iPad साठी',
+      iosGateTitle: 'हे ॲप फक्त iPhone वापरकर्त्यांसाठी आहे',
+      iosGateBodyIos: 'तुम्ही iPhone / iPad वापरत असल्याचे आढळले आहे. Safari मधून Home Grocery PWA उघडण्यासाठी पुढे जा (Proceed) वर क्लिक करा.',
+      iosGateBodyAndroid: 'हे PWA फक्त iPhone वापरकर्त्यांसाठी आहे — Android वर पुढे जाता येणार नाही. तुमच्या Android फोनसाठी खालील Get APK बटणावरून अधिकृत ॲप डाऊनलोड करा.',
+      iosGateBodyWindows: 'हे PWA फक्त iPhone वापरकर्त्यांसाठी आहे — Windows PC वर पुढे जाता येणार नाही. तुमच्या संगणकासाठी खालील Get Software बटणावरून अधिकृत .exe डाऊनलोड करा.',
+      iosGateBodyOther: 'हे PWA फक्त iPhone / iPad वापरकर्त्यांसाठी आहे. कृपया तुमच्या डिव्हाइसनुसार खालील Get बटणावरून Android APK किंवा Windows सॉफ्टवेअर निवडा.',
+      iosGateProceedBtn: 'पुढे जा — iPhone ॲप उघडा →',
+      iosGateGetApkBtn: 'Get APK (Android) →',
+      iosGateGetWinBtn: 'Get Software (Windows) →',
+      iosGateCancelBtn: 'बंद करा'
     },
 
     en: {
@@ -518,7 +563,7 @@
       iosNavLaunch: 'Open App',
       iosBackBtn: 'Back to Home Website',
       iosBackShort: 'Back',
-      iosHeroPill: 'iPhone & iPad PWA • v1.0.3 (Build 8) • No App Store Needed',
+      iosHeroPill: 'iPhone & iPad PWA • v1.0.4 (Build 1) • No App Store Needed',
       iosHeroTitle1: 'Offline Home Grocery PWA for',
       iosHeroTitleGrad: 'iPhone & iPad Safari',
       iosHeroDesc: 'Add Home Grocery directly to your iPhone Home Screen from Safari without an App Store download — featuring Google Marathi phonetic typing, offline lists, budget tracking, and A4 PDF receipts.',
@@ -528,7 +573,52 @@
       iosHubDesc: 'Tap Launch iPhone App below to start typing groceries in Google Marathi phonetic style, generate A4 PDFs, work 100% offline, and return cleanly anytime with the Back button.',
       iosShareBtn: '🔗 Copy / Share Safari Link',
       iosQrCaption: 'Open in Safari and tap Add to Home Screen',
-      iosInstallTitle: '📲 Add to Home Screen in Safari (3 Steps)'
+      iosInstallTitle: '📲 Add to Home Screen in Safari (3 Steps)',
+      mockupProgress: 'Progress: 69%',
+      bento1NetStatus: 'Network Status: Disconnected (Offline)',
+      bento1NetOk: 'Fully Operational ✓',
+      revBadge: '⭐ Genuine Customer Reviews',
+      revTitle: 'Cross-Platform User Ratings & Feedback',
+      revDesc: 'Real reviews submitted by iPhone PWA, Android APK, and Windows PC users — verified by our local anti-spam bot.',
+      revSummaryLoading: 'Loading genuine reviews...',
+      revEmptyTitle: 'No customer reviews yet',
+      revEmptyDesc: 'We never display fake names or fabricated ratings. Use Home Grocery and be the first to leave an honest review!',
+      revVerifiedBot: '✓ Bot Verified',
+      revFormTitle: 'Share Your Experience / Rate Home Grocery',
+      revFormDesc: 'We do not use fake ratings. Share your honest feedback so we can keep improving the app.',
+      revNamePh: 'Your Name',
+      revCommentPh: 'Write your honest feedback (min 10 characters)...',
+      revPlatformIos: 'iPhone Safari PWA',
+      revPlatformAndroid: 'Android APK',
+      revPlatformWindows: 'Windows PC Software',
+      revSubmitBtn: 'Submit Review',
+      revSubmitting: 'Checking & submitting...',
+      revErrRating: 'Please select a 1 to 5 star rating first.',
+      revErrMissing: 'Please enter both your name and feedback comment.',
+      revErrNetwork: 'Could not reach the server. Please try again shortly.',
+      revSuccessAuto: '✅ Thank you! Our local bot verified your genuine review and published it live.',
+      revSuccessPending: '⏳ Thank you! Your feedback has been received and will appear after quick verification.',
+      revSuccessRejected: '⚠️ This review was held by our automated spam filter (avoid links, phone numbers, profanity, or duplicate text).',
+      revTotalLabel: 'Genuine Reviews',
+      revAvgLabel: 'Average Rating',
+      secTitle: 'Security & Trust Assurance (100% Safe & Secure)',
+      secDesc: 'Some automated rating sites may show inaccurate warnings for new domains. We confirm that Home Grocery is completely safe, virus-free, and trustworthy.',
+      secCard1Title: '🔒 100% Offline Storage',
+      secCard1Desc: 'Your data stays strictly on your own device and is never sent to third-party servers.',
+      secCard2Title: '🛡️ SHA-256 & RSA-4096 Signed',
+      secCard2Desc: 'Official APK and .exe files are cryptographically signed and checksum-verified against tampering.',
+      secCard3Title: '🚫 Zero Ads & Zero Tracking',
+      secCard3Desc: 'The app contains no third-party advertisements or user-tracking cookies.',
+      iosGatePill: 'iPhone / iPad Only',
+      iosGateTitle: 'This PWA is Only for iPhone Users',
+      iosGateBodyIos: 'You are on an iPhone / iPad. Tap Proceed below to open the Home Grocery Safari PWA.',
+      iosGateBodyAndroid: 'This PWA is only for iPhone users — you cannot proceed on Android. Use the Get APK button below to download the official Android app.',
+      iosGateBodyWindows: 'This PWA is only for iPhone users — you cannot proceed on Windows PC. Use the Get Software button below to download the official Windows (.exe) installer.',
+      iosGateBodyOther: 'This PWA is only for iPhone / iPad users. Please use the Get button below to download the official Android APK or Windows software.',
+      iosGateProceedBtn: 'Proceed — Open iPhone App →',
+      iosGateGetApkBtn: 'Get APK (Android) →',
+      iosGateGetWinBtn: 'Get Software (Windows) →',
+      iosGateCancelBtn: 'Close'
     }
   };
 
@@ -1583,11 +1673,21 @@
       }
     });
 
-    // Re-render live announcements, active release badges, lock banner, and Contact Us link in selected language
+    // Replace input/textarea placeholders with data-i18n-placeholder
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key]) {
+        el.setAttribute('placeholder', dict[key]);
+      }
+    });
+
+    // Re-render live announcements, active release badges, lock banner, reviews, iOS gate, and Contact Us link
     renderAnnouncementsBar();
     applyDynamicReleaseUi();
     renderDownloadLockState();
     applyContactFormUi();
+    if (typeof renderLiveReviewsSection === 'function') renderLiveReviewsSection();
+    if (typeof refreshIosGateModalText === 'function') refreshIosGateModalText();
 
     // Update language toggle button label
     const toggleBtn = document.getElementById('langToggleBtn');
@@ -1613,8 +1713,12 @@
     selectPlatform(currentPlatform);
     applyLanguage(currentLang);
 
-    // 1b. Live Sync Public Announcements with backend API
+      // 1b. Live Sync Public Announcements with backend API
     startAnnouncementsRealtimeSync();
+
+    // 1c. Genuine Customer Reviews (Local Bot Verified) & iPhone PWA Gate Modal
+    initLiveReviewsSystem();
+    initIosPwaGateModal();
 
     // 2. Language Toggle Button
     const langBtn = document.getElementById('langToggleBtn');
@@ -1708,7 +1812,7 @@
           if (navigator.share) {
             await navigator.share({
               title: 'Home Grocery iPhone App (PWA)',
-              text: 'iPhone वर मराठी किराणा यादी व बजेट अ‍ॅप Safari मधून वापरा:',
+              text: 'iPhone वर मराठी किराणा यादी व बजेट ॲप Safari मधून वापरा:',
               url: pwaUrl
             });
             return;
@@ -2765,6 +2869,372 @@
     }
   }
 
+  // ============================================================================
+  // GENUINE CUSTOMER REVIEWS & LOCAL ANTI-SPAM BOT INTEGRATION
+  // ============================================================================
+  let latestReviewsData = null;
+  let selectedReviewStars = 0;
+
+  function escapeReviewHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderStarsText(count) {
+    const n = Math.max(0, Math.min(5, Math.round(Number(count) || 0)));
+    return '★'.repeat(n) + '☆'.repeat(5 - n);
+  }
+
+  function getReviewsApiBase() {
+    if (window.__hgApiBase) return String(window.__hgApiBase).replace(/\/+$/, '');
+    return 'https://home-grocery-api.onrender.com';
+  }
+
+  function renderLiveReviewsSection() {
+    const summaryEl = document.getElementById('liveReviewsSummary');
+    const gridEl = document.getElementById('liveReviewsGrid');
+    if (!summaryEl || !gridEl) return;
+
+    const dict = translations[currentLang] || translations.mr;
+    const data = latestReviewsData;
+
+    if (!data) {
+      summaryEl.innerHTML = '';
+      gridEl.innerHTML = `<div class="portal-card review-empty-card"><p style="color:#94a3b8;margin:0;">${escapeReviewHtml(dict.revSummaryLoading)}</p></div>`;
+      return;
+    }
+
+    const total = Number(data.totalApproved || 0);
+    const avg = Number(data.averageRating || 0);
+    const pStats = data.platformStats || {};
+
+    summaryEl.innerHTML = `
+      <div class="review-stat-pill">
+        <span class="review-stat-label">${escapeReviewHtml(dict.revAvgLabel)}</span>
+        <strong class="review-stat-value">${total > 0 ? `${avg.toFixed(1)} / 5.0` : '—'}</strong>
+      </div>
+      <div class="review-stat-pill">
+        <span class="review-stat-label">${escapeReviewHtml(dict.revTotalLabel)}</span>
+        <strong class="review-stat-value">${total}</strong>
+      </div>
+      <div class="review-stat-pill">
+        <span class="review-stat-label">iPhone PWA</span>
+        <strong class="review-stat-value">${(pStats.IOS && pStats.IOS.count) ? `${Number(pStats.IOS.averageRating).toFixed(1)} ★ (${pStats.IOS.count})` : '0'}</strong>
+      </div>
+      <div class="review-stat-pill">
+        <span class="review-stat-label">Android APK</span>
+        <strong class="review-stat-value">${(pStats.ANDROID && pStats.ANDROID.count) ? `${Number(pStats.ANDROID.averageRating).toFixed(1)} ★ (${pStats.ANDROID.count})` : '0'}</strong>
+      </div>
+      <div class="review-stat-pill">
+        <span class="review-stat-label">Windows PC</span>
+        <strong class="review-stat-value">${(pStats.WINDOWS && pStats.WINDOWS.count) ? `${Number(pStats.WINDOWS.averageRating).toFixed(1)} ★ (${pStats.WINDOWS.count})` : '0'}</strong>
+      </div>
+    `;
+
+    const reviews = Array.isArray(data.reviews) ? data.reviews : [];
+    if (reviews.length === 0) {
+      gridEl.innerHTML = `
+        <div class="portal-card review-empty-card">
+          <div style="font-size:2rem;margin-bottom:8px;">💬</div>
+          <h3 style="color:#ffffff;font-size:1.05rem;margin-bottom:6px;">${escapeReviewHtml(dict.revEmptyTitle)}</h3>
+          <p style="color:#94a3b8;font-size:0.9rem;margin:0;max-width:520px;">${escapeReviewHtml(dict.revEmptyDesc)}</p>
+        </div>
+      `;
+      return;
+    }
+
+    gridEl.innerHTML = reviews.map((rev) => {
+      const pLabel = rev.platform === 'IOS'
+        ? '📱 iPhone Safari PWA'
+        : (rev.platform === 'WINDOWS' ? '💻 Windows PC (.exe)' : '🤖 Android APK');
+      const pColor = rev.platform === 'IOS'
+        ? 'var(--accent-cyan-light)'
+        : (rev.platform === 'WINDOWS' ? '#818cf8' : '#38bdf8');
+      const dateStr = rev.createdAt ? new Date(rev.createdAt).toLocaleDateString(currentLang === 'mr' ? 'mr-IN' : 'en-IN') : '';
+      return `
+        <article class="portal-card review-card-live">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-weight:700;color:${pColor};font-size:0.88rem;">${escapeReviewHtml(pLabel)}</span>
+            <span class="review-score-badge">${Number(rev.rating).toFixed(1)} / 5.0</span>
+          </div>
+          <div style="color:#fbbf24;font-size:1.1rem;letter-spacing:1px;">${renderStarsText(rev.rating)}</div>
+          <p style="font-size:0.92rem;color:#e2e8f0;line-height:1.55;margin:0;">"${escapeReviewHtml(rev.comment)}"</p>
+          <div class="review-card-footer">
+            <span>— ${escapeReviewHtml(rev.name)}${dateStr ? ` • ${escapeReviewHtml(dateStr)}` : ''}</span>
+            ${rev.verifiedByBot ? `<span class="review-bot-pill">${escapeReviewHtml(dict.revVerifiedBot)}</span>` : ''}
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  async function fetchLiveReviews() {
+    const gridEl = document.getElementById('liveReviewsGrid');
+    if (!gridEl) return;
+    try {
+      const res = await fetch(`${getReviewsApiBase()}/api/public/reviews?limit=30`, {
+        headers: { Accept: 'application/json' },
+        cache: 'no-store'
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      latestReviewsData = json && json.data ? json.data : { totalApproved: 0, averageRating: 0, platformStats: {}, reviews: [] };
+      renderLiveReviewsSection();
+    } catch {
+      latestReviewsData = { totalApproved: 0, averageRating: 0, platformStats: {}, reviews: [] };
+      renderLiveReviewsSection();
+    }
+  }
+
+  function showReviewBanner(msg, type) {
+    const banner = document.getElementById('reviewStatusBanner');
+    if (!banner) return;
+    banner.textContent = msg;
+    banner.className = `review-feedback-banner ${type}`;
+    banner.style.display = 'block';
+  }
+
+  function setReviewRating(n) {
+    selectedReviewStars = n;
+    document.querySelectorAll('#userRatingStars span').forEach((star, idx) => {
+      star.style.color = idx < n ? '#fbbf24' : '#475569';
+    });
+    const formContainer = document.getElementById('ratingFormContainer');
+    if (formContainer) formContainer.style.display = 'flex';
+  }
+
+  async function submitUserReview() {
+    const dict = translations[currentLang] || translations.mr;
+    if (selectedReviewStars < 1 || selectedReviewStars > 5) {
+      showReviewBanner(dict.revErrRating, 'error');
+      return;
+    }
+    const nameEl = document.getElementById('reviewerName');
+    const platformEl = document.getElementById('reviewerPlatform');
+    const commentEl = document.getElementById('reviewerComment');
+    const hpEl = document.getElementById('reviewerWebsite');
+    const submitBtn = document.getElementById('reviewSubmitBtn');
+
+    const name = nameEl ? nameEl.value.trim() : '';
+    const platform = platformEl ? platformEl.value : 'ANDROID';
+    const comment = commentEl ? commentEl.value.trim() : '';
+    const website = hpEl ? hpEl.value : '';
+
+    if (!name || !comment) {
+      showReviewBanner(dict.revErrMissing, 'error');
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = dict.revSubmitting;
+    }
+
+    try {
+      const res = await fetch(`${getReviewsApiBase()}/api/public/reviews`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name, platform, rating: selectedReviewStars, comment, website })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) {
+        showReviewBanner((currentLang === 'mr' ? json.errorMr : json.error) || json.error || dict.revErrNetwork, 'error');
+        return;
+      }
+
+      const data = json.data || {};
+      if (data.autoPublished) {
+        showReviewBanner(dict.revSuccessAuto, 'success');
+        if (nameEl) nameEl.value = '';
+        if (commentEl) commentEl.value = '';
+        if (hpEl) hpEl.value = '';
+        selectedReviewStars = 0;
+        document.querySelectorAll('#userRatingStars span').forEach((s) => { s.style.color = '#475569'; });
+        const formContainer = document.getElementById('ratingFormContainer');
+        if (formContainer) formContainer.style.display = 'none';
+        await fetchLiveReviews();
+      } else if (data.status === 'PENDING') {
+        showReviewBanner(dict.revSuccessPending, 'pending');
+        const formContainer = document.getElementById('ratingFormContainer');
+        if (formContainer) formContainer.style.display = 'none';
+      } else {
+        showReviewBanner(dict.revSuccessRejected, 'error');
+      }
+    } catch {
+      showReviewBanner(dict.revErrNetwork, 'error');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = dict.revSubmitBtn;
+      }
+    }
+  }
+
+  function initLiveReviewsSystem() {
+    if (!document.getElementById('liveReviewsGrid')) return;
+    // Purge legacy fake localStorage review drafts
+    try {
+      Object.keys(localStorage).forEach((k) => {
+        if (k.startsWith('hg_user_review_')) localStorage.removeItem(k);
+      });
+    } catch {}
+    document.querySelectorAll('#userRatingStars span').forEach((star, idx) => {
+      star.style.cursor = 'pointer';
+      star.onclick = () => setReviewRating(idx + 1);
+    });
+    const submitBtn = document.getElementById('reviewSubmitBtn');
+    if (submitBtn) submitBtn.onclick = submitUserReview;
+    renderLiveReviewsSection();
+    fetchLiveReviews();
+  }
+
+  // ============================================================================
+  // PLATFORM-AWARE IPHONE / IPAD PWA GATE MODAL
+  // ============================================================================
+  function detectClientOs() {
+    const ua = (navigator.userAgent || '').toLowerCase();
+    const isIpadDesktopUa = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+    if (/iphone|ipad|ipod/.test(ua) || isIpadDesktopUa) return 'ios';
+    if (/android/.test(ua)) return 'android';
+    if (/windows|win32|win64/.test(ua)) return 'windows';
+    return 'other';
+  }
+
+  function resolveSiteRelativePrefix() {
+    const page = document.body ? document.body.getAttribute('data-hg-page') : '';
+    if (page === 'android' || page === 'software' || page === 'ios' || page === 'privacy' || page === 'guide') {
+      return '../';
+    }
+    return './';
+  }
+
+  let activeIosTargetUrl = './ios/app/';
+
+  function ensureIosGateModal() {
+    let backdrop = document.getElementById('iosPwaGateModal');
+    if (backdrop) return backdrop;
+
+    backdrop = document.createElement('div');
+    backdrop.id = 'iosPwaGateModal';
+    backdrop.className = 'ios-gate-backdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-labelledby', 'iosGateTitle');
+    backdrop.style.display = 'none';
+    backdrop.innerHTML = `
+      <div class="ios-gate-card">
+        <button type="button" id="iosGateCloseX" class="bug-close-btn" aria-label="Close">×</button>
+        <div class="ios-gate-pill" id="iosGatePill"></div>
+        <div class="ios-gate-icon" id="iosGateIcon">🍎</div>
+        <h3 class="ios-gate-title" id="iosGateTitle"></h3>
+        <p class="ios-gate-body" id="iosGateBody"></p>
+        <div class="ios-gate-actions" id="iosGateActions"></div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    const close = () => { backdrop.style.display = 'none'; };
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) close();
+    });
+    const closeX = document.getElementById('iosGateCloseX');
+    if (closeX) closeX.onclick = close;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop.style.display === 'flex') close();
+    });
+    return backdrop;
+  }
+
+  function refreshIosGateModalText() {
+    const backdrop = document.getElementById('iosPwaGateModal');
+    if (!backdrop) return;
+    const dict = translations[currentLang] || translations.mr;
+    const os = detectClientOs();
+    const prefix = resolveSiteRelativePrefix();
+
+    const pillEl = document.getElementById('iosGatePill');
+    const titleEl = document.getElementById('iosGateTitle');
+    const bodyEl = document.getElementById('iosGateBody');
+    const iconEl = document.getElementById('iosGateIcon');
+    const actionsEl = document.getElementById('iosGateActions');
+    if (!pillEl || !titleEl || !bodyEl || !iconEl || !actionsEl) return;
+
+    pillEl.textContent = dict.iosGatePill;
+    titleEl.textContent = dict.iosGateTitle;
+
+    if (os === 'ios') {
+      iconEl.textContent = '🍎';
+      bodyEl.textContent = dict.iosGateBodyIos;
+      actionsEl.innerHTML = `
+        <a href="${escapeReviewHtml(activeIosTargetUrl)}" class="shimmer-btn shimmer-btn-ios ios-gate-primary">${escapeReviewHtml(dict.iosGateProceedBtn)}</a>
+        <button type="button" class="btn-glass ios-gate-close-btn">${escapeReviewHtml(dict.iosGateCancelBtn)}</button>
+      `;
+    } else if (os === 'android') {
+      iconEl.textContent = '🤖';
+      bodyEl.textContent = dict.iosGateBodyAndroid;
+      actionsEl.innerHTML = `
+        <a href="${prefix}android/" class="shimmer-btn ios-gate-primary">${escapeReviewHtml(dict.iosGateGetApkBtn)}</a>
+        <button type="button" class="btn-glass ios-gate-close-btn">${escapeReviewHtml(dict.iosGateCancelBtn)}</button>
+      `;
+    } else if (os === 'windows') {
+      iconEl.textContent = '💻';
+      bodyEl.textContent = dict.iosGateBodyWindows;
+      actionsEl.innerHTML = `
+        <a href="${prefix}software/" class="shimmer-btn shimmer-btn-software ios-gate-primary">${escapeReviewHtml(dict.iosGateGetWinBtn)}</a>
+        <button type="button" class="btn-glass ios-gate-close-btn">${escapeReviewHtml(dict.iosGateCancelBtn)}</button>
+      `;
+    } else {
+      iconEl.textContent = '⚠️';
+      bodyEl.textContent = dict.iosGateBodyOther;
+      actionsEl.innerHTML = `
+        <a href="${prefix}android/" class="shimmer-btn ios-gate-primary">${escapeReviewHtml(dict.iosGateGetApkBtn)}</a>
+        <a href="${prefix}software/" class="shimmer-btn shimmer-btn-software ios-gate-primary">${escapeReviewHtml(dict.iosGateGetWinBtn)}</a>
+        <button type="button" class="btn-glass ios-gate-close-btn">${escapeReviewHtml(dict.iosGateCancelBtn)}</button>
+      `;
+    }
+
+    actionsEl.querySelectorAll('.ios-gate-close-btn').forEach((btn) => {
+      btn.onclick = () => { backdrop.style.display = 'none'; };
+    });
+  }
+
+  function openIosPwaGateModal(targetUrl) {
+    const prefix = resolveSiteRelativePrefix();
+    activeIosTargetUrl = targetUrl || `${prefix}ios/app/`;
+    const backdrop = ensureIosGateModal();
+    refreshIosGateModalText();
+    backdrop.style.display = 'flex';
+  }
+
+  function initIosPwaGateModal() {
+    ensureIosGateModal();
+    document.addEventListener('click', (e) => {
+      const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link) return;
+      if (link.closest('#iosPwaGateModal')) return;
+      const href = (link.getAttribute('href') || '').trim();
+      const isIosTarget =
+        href === './ios/' ||
+        href === '../ios/' ||
+        href === '/ios/' ||
+        href === './ios' ||
+        href === '../ios' ||
+        href === './app/' ||
+        href === '/ios/app/' ||
+        href === './ios/app/' ||
+        link.id === 'launchIosPwaBtn';
+      if (!isIosTarget) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const resolvedAppUrl = `${resolveSiteRelativePrefix()}ios/app/`;
+      openIosPwaGateModal(resolvedAppUrl);
+    }, true);
+  }
+
   // Export functions to global scope
   window.HomeGroceryAura = {
     applyLanguage,
@@ -2779,6 +3249,9 @@
     openBugModal,
     closeBugModal,
     showBugView,
-    lookupBugTicket
+    lookupBugTicket,
+    openIosPwaGateModal,
+    setReviewRating,
+    submitUserReview
   };
 })();

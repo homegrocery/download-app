@@ -1,14 +1,14 @@
 {
-  "version": "1.0.2",
-  "versionCode": 26,
+  "version": "1.0.3",
+  "versionCode": 36,
   "build": 8,
   "packageId": "com.homegrocery.app",
   "isMandatory": false,
   "minSupportedBuild": 1,
-  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.2-build8.apk",
-  "apkSize": 7847321,
-  "sha256": "DB62083B776440BF9759B56E1BBE3C961BA1662288FB99DDE64A4C1E919B55A5",
-  "releaseNotes": "Home Grocery v1.0.2 (Build 8) Production Release",
-  "releaseNotesMr": "घरगुती किराणा यादी v1.0.2 (Build 8) अधिकृत उत्पादन रिलीज",
-  "publishedAt": "2026-11-21T12:00:00.000Z"
+  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.3-build8.apk",
+  "apkSize": 7921231,
+  "sha256": "D9D04AB6B1AA97C5821B8573A403D5AEFCC5F6142607F6675EC3FBF9560ABF92",
+  "releaseNotes": "Home Grocery v1.0.3 (Build 8) Verified Signed APK (v1.0.4 Build 1 source ready for CI signing)",
+  "releaseNotesMr": "घरगुती किराणा यादी v1.0.3 (Build 8) सत्यापित APK (v1.0.4 Build 1 सोर्स तयार)",
+  "publishedAt": "2026-12-16T05:54:20.000Z"
 }
