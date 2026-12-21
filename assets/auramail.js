@@ -3567,10 +3567,12 @@
 
   function isDevToolsGapDetected() {
     if (!isDesktopCandidateForDevToolsCheck()) return false;
+    try { if (window.self !== window.top) return false; } catch (e) { return false; }
+    if (!window.outerWidth || !window.outerHeight) return false;
     if (window.innerWidth < 760 || window.innerHeight < 420) return false;
     var wDiff = Math.abs((window.outerWidth || 0) - (window.innerWidth || 0));
     var hDiff = Math.abs((window.outerHeight || 0) - (window.innerHeight || 0));
-    return wDiff > 180 || hDiff > 210;
+    return wDiff > 280 || hDiff > 300;
   }
 
   function ensureDevToolsGuardModal() {
