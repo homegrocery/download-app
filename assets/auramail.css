@@ -3850,3 +3850,26 @@ html.aura-motion .aura-reveal-in {
   font-size: 0.9rem;
   cursor: pointer;
 }
+
+/* DevTools / Debugger Guard Overlay */
+.dt-guard-backdrop {
+  z-index: 10100;
+  background: rgba(2, 6, 23, 0.92);
+}
+
+.dt-guard-card {
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+.dt-guard-pill {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #fcd34d;
+}
+
+.dt-guard-hint {
+  font-size: 0.84rem;
+  color: #fda4af;
+  margin: -10px 0 16px;
+  font-weight: 600;
+}

@@ -338,7 +338,12 @@
       winGateTitle: 'हे सॉफ्टवेअर फक्त Windows PC वापरकर्त्यांसाठी आहे',
       winGateBodyAndroid: 'हे Windows (.exe) सॉफ्टवेअर फक्त Windows PC साठी आहे — Android फोनवर चालणार नाही. तुमच्या फोनसाठी खालील Get APK बटणावरून अधिकृत ॲप डाऊनलोड करा.',
       winGateBodyIos: 'हे Windows (.exe) सॉफ्टवेअर फक्त Windows PC साठी आहे — iPhone / iPad वर चालणार नाही. तुमच्या iPhone साठी खालील Open iPhone PWA बटण वापरा.',
-      winGateBodyOther: 'हे Windows (.exe) सॉफ्टवेअर फक्त Windows PC साठी आहे. कृपया तुमच्या डिव्हाइसनुसार खालील अधिकृत पर्याय निवडा.'
+      winGateBodyOther: 'हे Windows (.exe) सॉफ्टवेअर फक्त Windows PC साठी आहे. कृपया तुमच्या डिव्हाइसनुसार खालील अधिकृत पर्याय निवडा.',
+      dtGuardPill: 'सुरक्षा तपासणी • लोकल बॉट',
+      dtGuardTitle: 'Developer Tools / Debugger बंद करा',
+      dtGuardBody: 'सुरक्षिततेसाठी Developer Tools किंवा Debugger आढळले आहे. कृपया सत्र पुढे सुरू ठेवण्यासाठी ते बंद करा आणि खालील बटण दाबा.',
+      dtGuardBtn: 'पुन्हा तपासा व सत्र सुरू ठेवा',
+      dtGuardStillOpen: 'Developer Tools अजूनही उघडे दिसत आहेत — कृपया प्रथम ते बंद करा.'
     },
 
     en: {
@@ -650,7 +655,12 @@
       winGateTitle: 'This Software is Only for Windows PC Users',
       winGateBodyAndroid: 'This Windows (.exe) installer is only for Windows PCs and will not run on Android phones. Use the Get APK button below to download the official Android app.',
       winGateBodyIos: 'This Windows (.exe) installer is only for Windows PCs and will not run on iPhone / iPad. Use the Open iPhone PWA button below instead.',
-      winGateBodyOther: 'This Windows (.exe) installer is only for Windows PCs. Please choose the official version for your device below.'
+      winGateBodyOther: 'This Windows (.exe) installer is only for Windows PCs. Please choose the official version for your device below.',
+      dtGuardPill: 'Security Check • Local Bot',
+      dtGuardTitle: 'Please Close Developer Tools / Debugger',
+      dtGuardBody: 'Our local guard bot detected Developer Tools or a debugger shortcut. Please close Developer Tools to continue your session safely.',
+      dtGuardBtn: 'Check & Continue Session',
+      dtGuardStillOpen: 'Developer Tools still appear open — please close them first.'
     }
   };
 
@@ -1720,6 +1730,7 @@
     applyContactFormUi();
     if (typeof renderLiveReviewsSection === 'function') renderLiveReviewsSection();
     if (typeof refreshIosGateModalText === 'function') refreshIosGateModalText();
+    if (typeof refreshDevToolsGuardText === 'function') refreshDevToolsGuardText();
 
     // Update language toggle button label
     const toggleBtn = document.getElementById('langToggleBtn');
@@ -1751,6 +1762,7 @@
     // 1c. Genuine Customer Reviews (Local Bot Verified) & iPhone PWA Gate Modal
     initLiveReviewsSystem();
     initIosPwaGateModal();
+    initLocalDevToolsGuard();
 
     // 2. Language Toggle Button
     const langBtn = document.getElementById('langToggleBtn');
@@ -3369,6 +3381,162 @@
         return;
       }
     }, true);
+  }
+
+  // ============================================================================
+  // LOCAL BOT: DEVTOOLS / DEBUGGER GUARD (SAFE, NON-BLOCKING RESUME FLOW)
+  // ============================================================================
+  var lastGuardSignalAt = 0;
+  var devToolsGuardOpen = false;
+  var devToolsShortcutFlag = false;
+
+  function sendGuardSignal(type, detail) {
+    try {
+      if (window.__hgIsSearchCrawler) return;
+      var now = Date.now();
+      if (type !== 'DEVTOOLS_CLOSED' && now - lastGuardSignalAt < 45000) return;
+      if (type !== 'DEVTOOLS_CLOSED') lastGuardSignalAt = now;
+      var apiBase = (window.__hgApiBase ? String(window.__hgApiBase).replace(/\/+$/, '') : 'https://home-grocery-api.onrender.com');
+      var payload = JSON.stringify({
+        type: type,
+        page: window.location.pathname || '/',
+        detail: String(detail || '').slice(0, 100)
+      });
+      if (navigator.sendBeacon) {
+        var blob = new Blob([payload], { type: 'application/json' });
+        navigator.sendBeacon(apiBase + '/api/public/security/client-signal', blob);
+      } else if (typeof fetch === 'function') {
+        fetch(apiBase + '/api/public/security/client-signal', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload,
+          keepalive: true
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function isDesktopCandidateForDevToolsCheck() {
+    var ua = (navigator.userAgent || '').toLowerCase();
+    if (/android|iphone|ipad|ipod|mobile/.test(ua)) return false;
+    if (navigator.maxTouchPoints && navigator.maxTouchPoints > 1) return false;
+    return (window.screen && window.screen.width >= 900) || window.innerWidth >= 900;
+  }
+
+  function isDevToolsGapDetected() {
+    if (!isDesktopCandidateForDevToolsCheck()) return false;
+    if (window.innerWidth < 760 || window.innerHeight < 420) return false;
+    var wDiff = Math.abs((window.outerWidth || 0) - (window.innerWidth || 0));
+    var hDiff = Math.abs((window.outerHeight || 0) - (window.innerHeight || 0));
+    return wDiff > 180 || hDiff > 210;
+  }
+
+  function ensureDevToolsGuardModal() {
+    var el = document.getElementById('hgDevToolsGuardModal');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'hgDevToolsGuardModal';
+    el.className = 'ios-gate-backdrop dt-guard-backdrop';
+    el.setAttribute('role', 'alertdialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-labelledby', 'dtGuardTitle');
+    el.style.display = 'none';
+    el.innerHTML =
+      '<div class="ios-gate-card dt-guard-card">' +
+      '  <div class="ios-gate-pill dt-guard-pill" id="dtGuardPill"></div>' +
+      '  <div class="ios-gate-icon">🛡️</div>' +
+      '  <h3 class="ios-gate-title" id="dtGuardTitle"></h3>' +
+      '  <p class="ios-gate-body" id="dtGuardBody"></p>' +
+      '  <p class="dt-guard-hint" id="dtGuardHint" style="display:none;"></p>' +
+      '  <div class="ios-gate-actions">' +
+      '    <button type="button" id="dtGuardContinueBtn" class="shimmer-btn ios-gate-primary"></button>' +
+      '  </div>' +
+      '</div>';
+    document.body.appendChild(el);
+    var btn = document.getElementById('dtGuardContinueBtn');
+    if (btn) {
+      btn.onclick = function () {
+        if (isDevToolsGapDetected()) {
+          var hint = document.getElementById('dtGuardHint');
+          var dict = translations[currentLang] || translations.mr;
+          if (hint) {
+            hint.textContent = dict.dtGuardStillOpen;
+            hint.style.display = 'block';
+          }
+        } else {
+          devToolsShortcutFlag = false;
+          hideDevToolsGuardModal();
+        }
+      };
+    }
+    return el;
+  }
+
+  function refreshDevToolsGuardText() {
+    var el = document.getElementById('hgDevToolsGuardModal');
+    if (!el) return;
+    var dict = translations[currentLang] || translations.mr;
+    var p = document.getElementById('dtGuardPill');
+    var t = document.getElementById('dtGuardTitle');
+    var b = document.getElementById('dtGuardBody');
+    var c = document.getElementById('dtGuardContinueBtn');
+    if (p) p.textContent = dict.dtGuardPill;
+    if (t) t.textContent = dict.dtGuardTitle;
+    if (b) b.textContent = dict.dtGuardBody;
+    if (c) c.textContent = dict.dtGuardBtn;
+  }
+
+  function showDevToolsGuardModal(reason, eventType) {
+    if (window.__hgIsSearchCrawler) return;
+    var el = ensureDevToolsGuardModal();
+    refreshDevToolsGuardText();
+    var hint = document.getElementById('dtGuardHint');
+    if (hint) hint.style.display = 'none';
+    el.style.display = 'flex';
+    if (!devToolsGuardOpen) {
+      devToolsGuardOpen = true;
+      sendGuardSignal(eventType || 'DEVTOOLS_OPENED', reason || 'detected');
+    }
+  }
+
+  function hideDevToolsGuardModal() {
+    var el = document.getElementById('hgDevToolsGuardModal');
+    if (el) el.style.display = 'none';
+    if (devToolsGuardOpen) {
+      devToolsGuardOpen = false;
+      sendGuardSignal('DEVTOOLS_CLOSED', 'resumed');
+    }
+  }
+
+  function initLocalDevToolsGuard() {
+    if (window.__hgIsSearchCrawler) return;
+    if (!isDesktopCandidateForDevToolsCheck()) return;
+
+    // 1. Intercept common DevTools / View-Source keyboard shortcuts
+    document.addEventListener('keydown', function (e) {
+      var key = (e.key || '').toLowerCase();
+      var ctrlOrMeta = e.ctrlKey || e.metaKey;
+      var isDevShortcut =
+        key === 'f12' ||
+        (ctrlOrMeta && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
+        (e.metaKey && e.altKey && (key === 'i' || key === 'j' || key === 'c' || key === 'u')) ||
+        (ctrlOrMeta && !e.shiftKey && key === 'u');
+      if (!isDevShortcut) return;
+      e.preventDefault();
+      e.stopPropagation();
+      devToolsShortcutFlag = true;
+      showDevToolsGuardModal('shortcut_' + key, 'SHORTCUT_BLOCKED');
+    }, true);
+
+    // 2. Non-blocking viewport gap monitor (auto-closes modal once DevTools closes)
+    window.setInterval(function () {
+      var gap = isDevToolsGapDetected();
+      if (gap) {
+        showDevToolsGuardModal('viewport_gap', 'DEVTOOLS_OPENED');
+      } else if (devToolsGuardOpen && !devToolsShortcutFlag) {
+        hideDevToolsGuardModal();
+      }
+    }, 1500);
   }
 
   // Export functions to global scope
