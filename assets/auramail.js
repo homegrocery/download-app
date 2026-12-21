@@ -2872,8 +2872,8 @@
   // ============================================================================
   // GENUINE CUSTOMER REVIEWS & LOCAL ANTI-SPAM BOT INTEGRATION
   // ============================================================================
-  let latestReviewsData = null;
-  let selectedReviewStars = 0;
+  var latestReviewsData = null;
+  var selectedReviewStars = 0;
 
   function escapeReviewHtml(str) {
     return String(str || '')
@@ -3112,7 +3112,7 @@
     return './';
   }
 
-  let activeIosTargetUrl = './ios/app/';
+  var activeIosTargetUrl = './ios/app/';
 
   function ensureIosGateModal() {
     let backdrop = document.getElementById('iosPwaGateModal');

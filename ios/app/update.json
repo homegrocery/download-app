@@ -1,14 +1,14 @@
 {
-  "version": "1.0.3",
-  "versionCode": 36,
-  "build": 8,
+  "version": "1.0.4",
+  "versionCode": 37,
+  "build": 1,
   "packageId": "com.homegrocery.app",
   "isMandatory": false,
   "minSupportedBuild": 1,
-  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.3-build8.apk",
-  "apkSize": 7921231,
-  "sha256": "D9D04AB6B1AA97C5821B8573A403D5AEFCC5F6142607F6675EC3FBF9560ABF92",
-  "releaseNotes": "Home Grocery v1.0.3 (Build 8) Verified Signed APK (v1.0.4 Build 1 source ready for CI signing)",
-  "releaseNotesMr": "घरगुती किराणा यादी v1.0.3 (Build 8) सत्यापित APK (v1.0.4 Build 1 सोर्स तयार)",
-  "publishedAt": "2026-12-16T05:54:20.000Z"
+  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.4-build1.apk",
+  "apkSize": 7925485,
+  "sha256": "E959FFFC6BD44595B9A058D2C7E1DE2C425579732C9C8B116C15E47EBE0796E1",
+  "releaseNotes": "Home Grocery v1.0.4 (Build 1) Production Release - Genuine bot-verified customer reviews, fixed MR/EN website toggle, pure Marathi spelling, iPhone-only PWA gate modal, and synced multi-platform upgrades",
+  "releaseNotesMr": "घरगुती किराणा यादी v1.0.4 (Build 1) अधिकृत उत्पादन आवृत्ती - लोकल बॉट सत्यापित खरे ग्राहक अभिप्राय, सुधारित मराठी/इंग्रजी भाषा, iPhone PWA गेट मोडल आणि सर्व प्लॅटफॉर्मवर सिंक केलेली आवृत्ती",
+  "publishedAt": "2026-12-21T16:47:46.000Z"
 }
