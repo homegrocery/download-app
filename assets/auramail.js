@@ -343,7 +343,13 @@
       dtGuardTitle: 'Developer Tools / Debugger बंद करा',
       dtGuardBody: 'सुरक्षिततेसाठी Developer Tools किंवा Debugger आढळले आहे. कृपया सत्र पुढे सुरू ठेवण्यासाठी ते बंद करा आणि खालील बटण दाबा.',
       dtGuardBtn: 'पुन्हा तपासा व सत्र सुरू ठेवा',
-      dtGuardStillOpen: 'Developer Tools अजूनही उघडे दिसत आहेत — कृपया प्रथम ते बंद करा.'
+      dtGuardStillOpen: 'Developer Tools अजूनही उघडे दिसत आहेत — कृपया प्रथम ते बंद करा.',
+      detectedPrefix: 'आढळलेले डिव्हाइस:',
+      devNameAndroid: 'Android फोन',
+      devNameWindowsModern: 'Windows PC (Win 10/11/12)',
+      devNameWindowsLegacy: 'Windows PC (Win 7/8/8.1)',
+      devNameIos: 'iPhone / iPad',
+      devNameOther: 'इतर डिव्हाइस'
     },
 
     en: {
@@ -660,7 +666,13 @@
       dtGuardTitle: 'Please Close Developer Tools / Debugger',
       dtGuardBody: 'Our local guard bot detected Developer Tools or a debugger shortcut. Please close Developer Tools to continue your session safely.',
       dtGuardBtn: 'Check & Continue Session',
-      dtGuardStillOpen: 'Developer Tools still appear open — please close them first.'
+      dtGuardStillOpen: 'Developer Tools still appear open — please close them first.',
+      detectedPrefix: 'Detected:',
+      devNameAndroid: 'Android Phone',
+      devNameWindowsModern: 'Windows PC (Win 10/11/12)',
+      devNameWindowsLegacy: 'Windows PC (Win 7/8/8.1)',
+      devNameIos: 'iPhone / iPad',
+      devNameOther: 'Other Device'
     }
   };
 
@@ -2141,9 +2153,12 @@
     }
     isDownloadRunning = false;
     if (modal) {
-      modal.style.display = 'none';
+      animateModalClose(modal, function () {
+        document.body.style.overflow = '';
+      });
+    } else {
+      document.body.style.overflow = '';
     }
-    document.body.style.overflow = '';
   }
 
   async function startVerifiedDownload() {
@@ -3040,15 +3055,33 @@
     banner.textContent = msg;
     banner.className = `review-feedback-banner ${type}`;
     banner.style.display = 'block';
+    void banner.offsetWidth;
+    banner.classList.add('is-visible');
   }
+
+  var reviewFormCloseTimer = null;
 
   function setReviewRating(n) {
     selectedReviewStars = n;
     document.querySelectorAll('#userRatingStars span').forEach((star, idx) => {
       star.style.color = idx < n ? '#fbbf24' : '#475569';
+      star.classList.remove('is-popping');
+      if (idx === n - 1) {
+        void star.offsetWidth;
+        star.classList.add('is-popping');
+      }
     });
     const formContainer = document.getElementById('ratingFormContainer');
-    if (formContainer) formContainer.style.display = 'flex';
+    if (formContainer) {
+      if (reviewFormCloseTimer) {
+        clearTimeout(reviewFormCloseTimer);
+        reviewFormCloseTimer = null;
+      }
+      formContainer.classList.remove('is-closing');
+      formContainer.style.display = 'flex';
+      void formContainer.offsetWidth;
+      formContainer.classList.add('is-open');
+    }
     const closeTopBtn = document.getElementById('reviewCloseTopBtn');
     if (closeTopBtn) closeTopBtn.style.display = 'inline-flex';
   }
@@ -3057,14 +3090,31 @@
     selectedReviewStars = 0;
     document.querySelectorAll('#userRatingStars span').forEach((star) => {
       star.style.color = '#475569';
+      star.classList.remove('is-popping');
     });
-    const formContainer = document.getElementById('ratingFormContainer');
-    if (formContainer) formContainer.style.display = 'none';
     const closeTopBtn = document.getElementById('reviewCloseTopBtn');
     if (closeTopBtn) closeTopBtn.style.display = 'none';
     const banner = document.getElementById('reviewStatusBanner');
     if (banner && !banner.classList.contains('success') && !banner.classList.contains('pending')) {
       banner.style.display = 'none';
+      banner.classList.remove('is-visible');
+    }
+    const formContainer = document.getElementById('ratingFormContainer');
+    if (formContainer && formContainer.style.display !== 'none') {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) {
+        formContainer.classList.remove('is-open', 'is-closing');
+        formContainer.style.display = 'none';
+      } else {
+        formContainer.classList.remove('is-open');
+        formContainer.classList.add('is-closing');
+        if (reviewFormCloseTimer) clearTimeout(reviewFormCloseTimer);
+        reviewFormCloseTimer = setTimeout(function () {
+          formContainer.style.display = 'none';
+          formContainer.classList.remove('is-closing');
+          reviewFormCloseTimer = null;
+        }, 180);
+      }
     }
   }
 
@@ -3154,20 +3204,113 @@
   }
 
   // ============================================================================
-  // PLATFORM-AWARE IPHONE / IPAD PWA GATE MODAL
+  // SHARED MODAL ANIMATION HELPERS (MATCHING REPORT BUG WINDOW MOTION)
   // ============================================================================
+  var hgModalCloseTimers = new WeakMap();
+
+  function animateModalOpen(el) {
+    if (!el) return;
+    var existing = hgModalCloseTimers.get(el);
+    if (existing) {
+      clearTimeout(existing);
+      hgModalCloseTimers.delete(el);
+    }
+    el.classList.remove('is-closing', 'is-open');
+    el.style.display = 'flex';
+    void el.offsetWidth;
+    el.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function animateModalClose(el, onDone) {
+    if (!el) {
+      if (onDone) onDone();
+      return;
+    }
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var existing = hgModalCloseTimers.get(el);
+    if (existing) {
+      clearTimeout(existing);
+      hgModalCloseTimers.delete(el);
+    }
+    if (reduced || el.style.display === 'none') {
+      el.classList.remove('is-open', 'is-closing');
+      el.style.display = 'none';
+      document.body.style.overflow = '';
+      if (onDone) onDone();
+      return;
+    }
+    el.classList.remove('is-open');
+    el.classList.add('is-closing');
+    var timer = setTimeout(function () {
+      el.style.display = 'none';
+      el.classList.remove('is-closing');
+      document.body.style.overflow = '';
+      hgModalCloseTimers.delete(el);
+      if (onDone) onDone();
+    }, 200);
+    hgModalCloseTimers.set(el, timer);
+  }
+
+  function getDeviceSvg(os, size, withGlow) {
+    var s = size || 48;
+    var cls = 'hg-os-svg' + (withGlow ? (' hg-os-glow-' + (os || 'other')) : '');
+    if (os === 'android') {
+      return '<svg class="' + cls + '" width="' + s + '" height="' + s + '" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+        '<path d="M16.5 14.5L13.5 9.5M31.5 14.5L34.5 9.5" stroke="#3DDC84" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<path d="M12 24C12 17.3726 17.3726 12 24 12C30.6274 12 36 17.3726 36 24V26H12V24Z" fill="#3DDC84"/>' +
+        '<circle cx="19" cy="20" r="1.8" fill="#0d1527"/>' +
+        '<circle cx="29" cy="20" r="1.8" fill="#0d1527"/>' +
+        '<rect x="12" y="27.5" width="24" height="11.5" rx="3" fill="#3DDC84"/>' +
+        '<rect x="7" y="27.5" width="3.5" height="9.5" rx="1.75" fill="#3DDC84"/>' +
+        '<rect x="37.5" y="27.5" width="3.5" height="9.5" rx="1.75" fill="#3DDC84"/>' +
+        '<rect x="17" y="39" width="3.8" height="5" rx="1.9" fill="#3DDC84"/>' +
+        '<rect x="27.2" y="39" width="3.8" height="5" rx="1.9" fill="#3DDC84"/>' +
+        '</svg>';
+    }
+    if (os === 'windows') {
+      return '<svg class="' + cls + '" width="' + s + '" height="' + s + '" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+        '<rect x="7" y="8" width="15.5" height="14.5" rx="2" fill="#38BDF8"/>' +
+        '<rect x="25.5" y="8" width="15.5" height="14.5" rx="2" fill="#38BDF8"/>' +
+        '<rect x="7" y="25.5" width="15.5" height="14.5" rx="2" fill="#38BDF8"/>' +
+        '<rect x="25.5" y="25.5" width="15.5" height="14.5" rx="2" fill="#38BDF8"/>' +
+        '</svg>';
+    }
+    if (os === 'ios') {
+      return '<svg class="' + cls + '" width="' + s + '" height="' + s + '" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+        '<path d="M29.5 11.5C31.2 9.4 32.3 6.6 32 4C29.5 4.1 26.5 5.6 24.8 7.7C23.2 9.5 21.9 12.4 22.3 15C25.1 15.2 27.9 13.6 29.5 11.5Z" fill="#F8FAFC"/>' +
+        '<path d="M35.8 25.4C35.8 21.1 39.3 18.9 39.5 18.8C37.5 15.9 34.4 15.5 33.3 15.4C30.7 15.1 28.2 16.9 26.9 16.9C25.5 16.9 23.5 15.4 21.3 15.5C18.4 15.5 15.7 17.2 14.3 19.7C11.3 24.9 13.5 32.6 16.4 36.8C17.8 38.9 19.5 41.2 21.7 41.1C23.8 41 24.6 39.8 27.2 39.8C29.7 39.8 30.5 41.1 32.7 41.1C35 41.1 36.5 39 37.9 36.9C39.5 34.5 40.2 32.2 40.2 32C40.1 31.9 35.8 30.3 35.8 25.4Z" fill="#F8FAFC"/>' +
+        '</svg>';
+    }
+    return '<svg class="' + cls + '" width="' + s + '" height="' + s + '" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+      '<rect x="6" y="9" width="36" height="24" rx="4" stroke="#94A3B8" stroke-width="3" fill="rgba(148,163,184,0.12)"/>' +
+      '<path d="M18 39H30M24 33V39" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>' +
+      '</svg>';
+  }
+
   function detectClientOs() {
-    const ua = (navigator.userAgent || '').toLowerCase();
-    const isIpadDesktopUa = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+    var ua = (navigator.userAgent || '').toLowerCase();
+    var chPlatform = (navigator.userAgentData && navigator.userAgentData.platform ? navigator.userAgentData.platform : '').toLowerCase();
+    var isIpadDesktopUa = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
     if (/iphone|ipad|ipod/.test(ua) || isIpadDesktopUa) return 'ios';
-    if (/android/.test(ua)) return 'android';
-    if (/windows|win32|win64/.test(ua)) return 'windows';
+    if (/android/.test(ua) || chPlatform === 'android') return 'android';
+    if (/windows|win32|win64|wow64|winnt/.test(ua) || chPlatform === 'windows') return 'windows';
     return 'other';
+  }
+
+  function getDetectedDeviceLabel(os, dict) {
+    if (os === 'android') return dict.devNameAndroid || 'Android Phone';
+    if (os === 'windows') {
+      var isLegacyWin = /Windows NT 6\.[123]/i.test(navigator.userAgent || '');
+      return isLegacyWin ? (dict.devNameWindowsLegacy || 'Windows PC (Win 7/8/8.1)') : (dict.devNameWindowsModern || 'Windows PC (Win 10/11/12)');
+    }
+    if (os === 'ios') return dict.devNameIos || 'iPhone / iPad';
+    return dict.devNameOther || 'Other Device';
   }
 
   function resolveSiteRelativePrefix() {
     const page = document.body ? document.body.getAttribute('data-hg-page') : '';
-    if (page === 'android' || page === 'software' || page === 'ios' || page === 'privacy' || page === 'guide') {
+    if (page === 'android' || page === 'software' || page === 'ios' || page === 'privacy' || page === 'guide' || page === 'terms') {
       return '../';
     }
     return './';
@@ -3191,7 +3334,8 @@
       <div class="ios-gate-card">
         <button type="button" id="iosGateCloseX" class="bug-close-btn" aria-label="Close">×</button>
         <div class="ios-gate-pill" id="iosGatePill"></div>
-        <div class="ios-gate-icon" id="iosGateIcon">🍎</div>
+        <div class="ios-gate-icon" id="iosGateIcon"></div>
+        <div class="ios-gate-device-chip" id="iosGateDeviceChip"></div>
         <h3 class="ios-gate-title" id="iosGateTitle"></h3>
         <p class="ios-gate-body" id="iosGateBody"></p>
         <div class="ios-gate-actions" id="iosGateActions"></div>
@@ -3199,7 +3343,7 @@
     `;
     document.body.appendChild(backdrop);
 
-    const close = () => { backdrop.style.display = 'none'; };
+    const close = () => { animateModalClose(backdrop); };
     backdrop.addEventListener('click', (e) => {
       if (e.target === backdrop) close();
     });
@@ -3223,27 +3367,32 @@
     const titleEl = document.getElementById('iosGateTitle');
     const bodyEl = document.getElementById('iosGateBody');
     const iconEl = document.getElementById('iosGateIcon');
+    const chipEl = document.getElementById('iosGateDeviceChip');
     const actionsEl = document.getElementById('iosGateActions');
     if (!pillEl || !titleEl || !bodyEl || !iconEl || !actionsEl) return;
 
-    const getApkBtn = `<a href="${prefix}android/" class="shimmer-btn ios-gate-primary">${escapeReviewHtml(dict.iosGateGetApkBtn)}</a>`;
-    const getWinBtn = `<a href="${prefix}software/" class="shimmer-btn shimmer-btn-software ios-gate-primary">${escapeReviewHtml(dict.iosGateGetWinBtn)}</a>`;
-    const getIosBtn = `<a href="${prefix}ios/app/" class="shimmer-btn shimmer-btn-ios ios-gate-primary">${escapeReviewHtml(dict.iosGateGetIosBtn)}</a>`;
+    const isMatch = (target === os);
+    iconEl.innerHTML = getDeviceSvg(os, 54, true);
+    iconEl.className = 'ios-gate-icon ' + (isMatch ? 'is-match' : 'is-mismatch');
+    if (chipEl) {
+      chipEl.innerHTML = getDeviceSvg(os, 16, false) + '<span>' + escapeReviewHtml((dict.detectedPrefix || 'Detected:') + ' ' + getDetectedDeviceLabel(os, dict)) + '</span>';
+    }
+
+    const getApkBtn = `<a href="${prefix}android/" class="shimmer-btn ios-gate-primary">${getDeviceSvg('android', 18, false)}<span>${escapeReviewHtml(dict.iosGateGetApkBtn)}</span></a>`;
+    const getWinBtn = `<a href="${prefix}software/" class="shimmer-btn shimmer-btn-software ios-gate-primary">${getDeviceSvg('windows', 16, false)}<span>${escapeReviewHtml(dict.iosGateGetWinBtn)}</span></a>`;
+    const getIosBtn = `<a href="${prefix}ios/app/" class="shimmer-btn shimmer-btn-ios ios-gate-primary">${getDeviceSvg('ios', 17, false)}<span>${escapeReviewHtml(dict.iosGateGetIosBtn)}</span></a>`;
     const closeBtn = `<button type="button" class="btn-glass ios-gate-close-btn">${escapeReviewHtml(dict.iosGateCancelBtn)}</button>`;
 
     if (target === 'android') {
       pillEl.textContent = dict.androidGatePill;
       titleEl.textContent = dict.androidGateTitle;
       if (os === 'windows') {
-        iconEl.textContent = '💻';
         bodyEl.textContent = dict.androidGateBodyWindows;
         actionsEl.innerHTML = `${getWinBtn}${closeBtn}`;
       } else if (os === 'ios') {
-        iconEl.textContent = '🍎';
         bodyEl.textContent = dict.androidGateBodyIos;
         actionsEl.innerHTML = `${getIosBtn}${closeBtn}`;
       } else {
-        iconEl.textContent = '⚠️';
         bodyEl.textContent = dict.androidGateBodyOther;
         actionsEl.innerHTML = `${getWinBtn}${getIosBtn}${closeBtn}`;
       }
@@ -3251,15 +3400,12 @@
       pillEl.textContent = dict.winGatePill;
       titleEl.textContent = dict.winGateTitle;
       if (os === 'android') {
-        iconEl.textContent = '🤖';
         bodyEl.textContent = dict.winGateBodyAndroid;
         actionsEl.innerHTML = `${getApkBtn}${closeBtn}`;
       } else if (os === 'ios') {
-        iconEl.textContent = '🍎';
         bodyEl.textContent = dict.winGateBodyIos;
         actionsEl.innerHTML = `${getIosBtn}${closeBtn}`;
       } else {
-        iconEl.textContent = '⚠️';
         bodyEl.textContent = dict.winGateBodyOther;
         actionsEl.innerHTML = `${getApkBtn}${getIosBtn}${closeBtn}`;
       }
@@ -3267,26 +3413,22 @@
       pillEl.textContent = dict.iosGatePill;
       titleEl.textContent = dict.iosGateTitle;
       if (os === 'ios') {
-        iconEl.textContent = '🍎';
         bodyEl.textContent = dict.iosGateBodyIos;
-        actionsEl.innerHTML = `<a href="${escapeReviewHtml(activeIosTargetUrl)}" class="shimmer-btn shimmer-btn-ios ios-gate-primary">${escapeReviewHtml(dict.iosGateProceedBtn)}</a>${closeBtn}`;
+        actionsEl.innerHTML = `<a href="${escapeReviewHtml(activeIosTargetUrl)}" class="shimmer-btn shimmer-btn-ios ios-gate-primary">${getDeviceSvg('ios', 17, false)}<span>${escapeReviewHtml(dict.iosGateProceedBtn)}</span></a>${closeBtn}`;
       } else if (os === 'android') {
-        iconEl.textContent = '🤖';
         bodyEl.textContent = dict.iosGateBodyAndroid;
         actionsEl.innerHTML = `${getApkBtn}${closeBtn}`;
       } else if (os === 'windows') {
-        iconEl.textContent = '💻';
         bodyEl.textContent = dict.iosGateBodyWindows;
         actionsEl.innerHTML = `${getWinBtn}${closeBtn}`;
       } else {
-        iconEl.textContent = '⚠️';
         bodyEl.textContent = dict.iosGateBodyOther;
         actionsEl.innerHTML = `${getApkBtn}${getWinBtn}${closeBtn}`;
       }
     }
 
     actionsEl.querySelectorAll('.ios-gate-close-btn').forEach((btn) => {
-      btn.onclick = () => { backdrop.style.display = 'none'; };
+      btn.onclick = () => { animateModalClose(backdrop); };
     });
   }
 
@@ -3298,7 +3440,7 @@
     }
     const backdrop = ensureIosGateModal();
     refreshIosGateModalText();
-    backdrop.style.display = 'flex';
+    animateModalOpen(backdrop);
   }
 
   function openIosPwaGateModal(targetUrl) {
@@ -3444,7 +3586,8 @@
     el.innerHTML =
       '<div class="ios-gate-card dt-guard-card">' +
       '  <div class="ios-gate-pill dt-guard-pill" id="dtGuardPill"></div>' +
-      '  <div class="ios-gate-icon">🛡️</div>' +
+      '  <div class="ios-gate-icon is-shield">🛡️</div>' +
+      '  <div class="ios-gate-device-chip" id="dtGuardDeviceChip"></div>' +
       '  <h3 class="ios-gate-title" id="dtGuardTitle"></h3>' +
       '  <p class="ios-gate-body" id="dtGuardBody"></p>' +
       '  <p class="dt-guard-hint" id="dtGuardHint" style="display:none;"></p>' +
@@ -3476,11 +3619,14 @@
     var el = document.getElementById('hgDevToolsGuardModal');
     if (!el) return;
     var dict = translations[currentLang] || translations.mr;
+    var os = detectClientOs();
     var p = document.getElementById('dtGuardPill');
+    var chip = document.getElementById('dtGuardDeviceChip');
     var t = document.getElementById('dtGuardTitle');
     var b = document.getElementById('dtGuardBody');
     var c = document.getElementById('dtGuardContinueBtn');
     if (p) p.textContent = dict.dtGuardPill;
+    if (chip) chip.innerHTML = getDeviceSvg(os, 16, false) + '<span>' + escapeReviewHtml((dict.detectedPrefix || 'Detected:') + ' ' + getDetectedDeviceLabel(os, dict)) + '</span>';
     if (t) t.textContent = dict.dtGuardTitle;
     if (b) b.textContent = dict.dtGuardBody;
     if (c) c.textContent = dict.dtGuardBtn;
@@ -3492,19 +3638,23 @@
     refreshDevToolsGuardText();
     var hint = document.getElementById('dtGuardHint');
     if (hint) hint.style.display = 'none';
-    el.style.display = 'flex';
     if (!devToolsGuardOpen) {
       devToolsGuardOpen = true;
+      animateModalOpen(el);
       sendGuardSignal(eventType || 'DEVTOOLS_OPENED', reason || 'detected');
+    } else if (el.style.display !== 'flex') {
+      animateModalOpen(el);
     }
   }
 
   function hideDevToolsGuardModal() {
     var el = document.getElementById('hgDevToolsGuardModal');
-    if (el) el.style.display = 'none';
     if (devToolsGuardOpen) {
       devToolsGuardOpen = false;
+      animateModalClose(el);
       sendGuardSignal('DEVTOOLS_CLOSED', 'resumed');
+    } else if (el) {
+      animateModalClose(el);
     }
   }
 
