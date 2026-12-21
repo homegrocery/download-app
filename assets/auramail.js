@@ -327,7 +327,18 @@
       iosGateProceedBtn: 'पुढे जा — iPhone ॲप उघडा →',
       iosGateGetApkBtn: 'Get APK (Android) →',
       iosGateGetWinBtn: 'Get Software (Windows) →',
-      iosGateCancelBtn: 'बंद करा'
+      iosGateGetIosBtn: 'Open iPhone PWA →',
+      iosGateCancelBtn: 'बंद करा',
+      androidGatePill: 'फक्त Android फोनसाठी',
+      androidGateTitle: 'हे APK फक्त Android वापरकर्त्यांसाठी आहे',
+      androidGateBodyWindows: 'हे Android (.apk) फाइल फक्त Android स्मार्टफोनसाठी आहे — Windows PC वर इन्स्टॉल होणार नाही. तुमच्या PC साठी खालील Get Software बटणावरून अधिकृत .exe डाऊनलोड करा.',
+      androidGateBodyIos: 'हे Android (.apk) फाइल फक्त Android स्मार्टफोनसाठी आहे — iPhone / iPad वर इन्स्टॉल होणार नाही. तुमच्या iPhone साठी खालील Open iPhone PWA बटण वापरा.',
+      androidGateBodyOther: 'हे Android (.apk) फाइल फक्त Android स्मार्टफोनसाठी आहे. कृपया तुमच्या डिव्हाइसनुसार खालील अधिकृत पर्याय निवडा.',
+      winGatePill: 'फक्त Windows PC साठी',
+      winGateTitle: 'हे सॉफ्टवेअर फक्त Windows PC वापरकर्त्यांसाठी आहे',
+      winGateBodyAndroid: 'हे Windows (.exe) सॉफ्टवेअर फक्त Windows PC साठी आहे — Android फोनवर चालणार नाही. तुमच्या फोनसाठी खालील Get APK बटणावरून अधिकृत ॲप डाऊनलोड करा.',
+      winGateBodyIos: 'हे Windows (.exe) सॉफ्टवेअर फक्त Windows PC साठी आहे — iPhone / iPad वर चालणार नाही. तुमच्या iPhone साठी खालील Open iPhone PWA बटण वापरा.',
+      winGateBodyOther: 'हे Windows (.exe) सॉफ्टवेअर फक्त Windows PC साठी आहे. कृपया तुमच्या डिव्हाइसनुसार खालील अधिकृत पर्याय निवडा.'
     },
 
     en: {
@@ -628,7 +639,18 @@
       iosGateProceedBtn: 'Proceed — Open iPhone App →',
       iosGateGetApkBtn: 'Get APK (Android) →',
       iosGateGetWinBtn: 'Get Software (Windows) →',
-      iosGateCancelBtn: 'Close'
+      iosGateGetIosBtn: 'Open iPhone PWA →',
+      iosGateCancelBtn: 'Close',
+      androidGatePill: 'Android Only',
+      androidGateTitle: 'This APK is Only for Android Users',
+      androidGateBodyWindows: 'This Android (.apk) file is only for Android smartphones and will not install on Windows PC. Use the Get Software button below to download the official Windows (.exe) installer.',
+      androidGateBodyIos: 'This Android (.apk) file is only for Android smartphones and cannot install on iPhone / iPad. Use the Open iPhone PWA button below instead.',
+      androidGateBodyOther: 'This Android (.apk) file is only for Android smartphones. Please choose the official version for your device below.',
+      winGatePill: 'Windows PC Only',
+      winGateTitle: 'This Software is Only for Windows PC Users',
+      winGateBodyAndroid: 'This Windows (.exe) installer is only for Windows PCs and will not run on Android phones. Use the Get APK button below to download the official Android app.',
+      winGateBodyIos: 'This Windows (.exe) installer is only for Windows PCs and will not run on iPhone / iPad. Use the Open iPhone PWA button below instead.',
+      winGateBodyOther: 'This Windows (.exe) installer is only for Windows PCs. Please choose the official version for your device below.'
     }
   };
 
@@ -3140,6 +3162,7 @@
   }
 
   var activeIosTargetUrl = './ios/app/';
+  var activeGatePlatform = 'ios';
 
   function ensureIosGateModal() {
     let backdrop = document.getElementById('iosPwaGateModal');
@@ -3182,6 +3205,7 @@
     const dict = translations[currentLang] || translations.mr;
     const os = detectClientOs();
     const prefix = resolveSiteRelativePrefix();
+    const target = activeGatePlatform || 'ios';
 
     const pillEl = document.getElementById('iosGatePill');
     const titleEl = document.getElementById('iosGateTitle');
@@ -3190,38 +3214,63 @@
     const actionsEl = document.getElementById('iosGateActions');
     if (!pillEl || !titleEl || !bodyEl || !iconEl || !actionsEl) return;
 
-    pillEl.textContent = dict.iosGatePill;
-    titleEl.textContent = dict.iosGateTitle;
+    const getApkBtn = `<a href="${prefix}android/" class="shimmer-btn ios-gate-primary">${escapeReviewHtml(dict.iosGateGetApkBtn)}</a>`;
+    const getWinBtn = `<a href="${prefix}software/" class="shimmer-btn shimmer-btn-software ios-gate-primary">${escapeReviewHtml(dict.iosGateGetWinBtn)}</a>`;
+    const getIosBtn = `<a href="${prefix}ios/app/" class="shimmer-btn shimmer-btn-ios ios-gate-primary">${escapeReviewHtml(dict.iosGateGetIosBtn)}</a>`;
+    const closeBtn = `<button type="button" class="btn-glass ios-gate-close-btn">${escapeReviewHtml(dict.iosGateCancelBtn)}</button>`;
 
-    if (os === 'ios') {
-      iconEl.textContent = '🍎';
-      bodyEl.textContent = dict.iosGateBodyIos;
-      actionsEl.innerHTML = `
-        <a href="${escapeReviewHtml(activeIosTargetUrl)}" class="shimmer-btn shimmer-btn-ios ios-gate-primary">${escapeReviewHtml(dict.iosGateProceedBtn)}</a>
-        <button type="button" class="btn-glass ios-gate-close-btn">${escapeReviewHtml(dict.iosGateCancelBtn)}</button>
-      `;
-    } else if (os === 'android') {
-      iconEl.textContent = '🤖';
-      bodyEl.textContent = dict.iosGateBodyAndroid;
-      actionsEl.innerHTML = `
-        <a href="${prefix}android/" class="shimmer-btn ios-gate-primary">${escapeReviewHtml(dict.iosGateGetApkBtn)}</a>
-        <button type="button" class="btn-glass ios-gate-close-btn">${escapeReviewHtml(dict.iosGateCancelBtn)}</button>
-      `;
-    } else if (os === 'windows') {
-      iconEl.textContent = '💻';
-      bodyEl.textContent = dict.iosGateBodyWindows;
-      actionsEl.innerHTML = `
-        <a href="${prefix}software/" class="shimmer-btn shimmer-btn-software ios-gate-primary">${escapeReviewHtml(dict.iosGateGetWinBtn)}</a>
-        <button type="button" class="btn-glass ios-gate-close-btn">${escapeReviewHtml(dict.iosGateCancelBtn)}</button>
-      `;
+    if (target === 'android') {
+      pillEl.textContent = dict.androidGatePill;
+      titleEl.textContent = dict.androidGateTitle;
+      if (os === 'windows') {
+        iconEl.textContent = '💻';
+        bodyEl.textContent = dict.androidGateBodyWindows;
+        actionsEl.innerHTML = `${getWinBtn}${closeBtn}`;
+      } else if (os === 'ios') {
+        iconEl.textContent = '🍎';
+        bodyEl.textContent = dict.androidGateBodyIos;
+        actionsEl.innerHTML = `${getIosBtn}${closeBtn}`;
+      } else {
+        iconEl.textContent = '⚠️';
+        bodyEl.textContent = dict.androidGateBodyOther;
+        actionsEl.innerHTML = `${getWinBtn}${getIosBtn}${closeBtn}`;
+      }
+    } else if (target === 'windows') {
+      pillEl.textContent = dict.winGatePill;
+      titleEl.textContent = dict.winGateTitle;
+      if (os === 'android') {
+        iconEl.textContent = '🤖';
+        bodyEl.textContent = dict.winGateBodyAndroid;
+        actionsEl.innerHTML = `${getApkBtn}${closeBtn}`;
+      } else if (os === 'ios') {
+        iconEl.textContent = '🍎';
+        bodyEl.textContent = dict.winGateBodyIos;
+        actionsEl.innerHTML = `${getIosBtn}${closeBtn}`;
+      } else {
+        iconEl.textContent = '⚠️';
+        bodyEl.textContent = dict.winGateBodyOther;
+        actionsEl.innerHTML = `${getApkBtn}${getIosBtn}${closeBtn}`;
+      }
     } else {
-      iconEl.textContent = '⚠️';
-      bodyEl.textContent = dict.iosGateBodyOther;
-      actionsEl.innerHTML = `
-        <a href="${prefix}android/" class="shimmer-btn ios-gate-primary">${escapeReviewHtml(dict.iosGateGetApkBtn)}</a>
-        <a href="${prefix}software/" class="shimmer-btn shimmer-btn-software ios-gate-primary">${escapeReviewHtml(dict.iosGateGetWinBtn)}</a>
-        <button type="button" class="btn-glass ios-gate-close-btn">${escapeReviewHtml(dict.iosGateCancelBtn)}</button>
-      `;
+      pillEl.textContent = dict.iosGatePill;
+      titleEl.textContent = dict.iosGateTitle;
+      if (os === 'ios') {
+        iconEl.textContent = '🍎';
+        bodyEl.textContent = dict.iosGateBodyIos;
+        actionsEl.innerHTML = `<a href="${escapeReviewHtml(activeIosTargetUrl)}" class="shimmer-btn shimmer-btn-ios ios-gate-primary">${escapeReviewHtml(dict.iosGateProceedBtn)}</a>${closeBtn}`;
+      } else if (os === 'android') {
+        iconEl.textContent = '🤖';
+        bodyEl.textContent = dict.iosGateBodyAndroid;
+        actionsEl.innerHTML = `${getApkBtn}${closeBtn}`;
+      } else if (os === 'windows') {
+        iconEl.textContent = '💻';
+        bodyEl.textContent = dict.iosGateBodyWindows;
+        actionsEl.innerHTML = `${getWinBtn}${closeBtn}`;
+      } else {
+        iconEl.textContent = '⚠️';
+        bodyEl.textContent = dict.iosGateBodyOther;
+        actionsEl.innerHTML = `${getApkBtn}${getWinBtn}${closeBtn}`;
+      }
     }
 
     actionsEl.querySelectorAll('.ios-gate-close-btn').forEach((btn) => {
@@ -3229,21 +3278,54 @@
     });
   }
 
-  function openIosPwaGateModal(targetUrl) {
+  function openPlatformGateModal(targetPlatform, targetUrl) {
     const prefix = resolveSiteRelativePrefix();
-    activeIosTargetUrl = targetUrl || `${prefix}ios/app/`;
+    activeGatePlatform = targetPlatform || 'ios';
+    if (activeGatePlatform === 'ios') {
+      activeIosTargetUrl = targetUrl || `${prefix}ios/app/`;
+    }
     const backdrop = ensureIosGateModal();
     refreshIosGateModalText();
     backdrop.style.display = 'flex';
   }
 
+  function openIosPwaGateModal(targetUrl) {
+    openPlatformGateModal('ios', targetUrl);
+  }
+
   function initIosPwaGateModal() {
     ensureIosGateModal();
     document.addEventListener('click', (e) => {
-      const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      const targetEl = e.target;
+      if (!targetEl || !targetEl.closest) return;
+      if (targetEl.closest('#iosPwaGateModal')) return;
+
+      const os = detectClientOs();
+      const page = document.body ? document.body.getAttribute('data-hg-page') : '';
+
+      // 1. Intercept Android APK download buttons on /android/
+      const androidDlBtn = targetEl.closest('#primaryDownloadBtn, .download-trigger');
+      if (androidDlBtn && page === 'android' && os !== 'android') {
+        e.preventDefault();
+        e.stopPropagation();
+        openPlatformGateModal('android');
+        return;
+      }
+
+      // 2. Intercept Windows .exe download buttons on /software/
+      const winDlBtn = targetEl.closest('.win-edition-dl-btn, #winDetectedQuickBtn');
+      if (winDlBtn && page === 'software' && os !== 'windows') {
+        e.preventDefault();
+        e.stopPropagation();
+        openPlatformGateModal('windows');
+        return;
+      }
+
+      // 3. Intercept navigation/card links across all pages
+      const link = targetEl.closest('a[href]');
       if (!link) return;
-      if (link.closest('#iosPwaGateModal')) return;
       const href = (link.getAttribute('href') || '').trim();
+
       const isIosTarget =
         href === './ios/' ||
         href === '../ios/' ||
@@ -3254,11 +3336,38 @@
         href === '/ios/app/' ||
         href === './ios/app/' ||
         link.id === 'launchIosPwaBtn';
-      if (!isIosTarget) return;
-      e.preventDefault();
-      e.stopPropagation();
-      const resolvedAppUrl = `${resolveSiteRelativePrefix()}ios/app/`;
-      openIosPwaGateModal(resolvedAppUrl);
+      if (isIosTarget) {
+        e.preventDefault();
+        e.stopPropagation();
+        openPlatformGateModal('ios', `${resolveSiteRelativePrefix()}ios/app/`);
+        return;
+      }
+
+      const isAndroidTarget =
+        href === './android/' ||
+        href === '../android/' ||
+        href === '/android/' ||
+        href === './android' ||
+        href === '../android';
+      if (isAndroidTarget && os !== 'android') {
+        e.preventDefault();
+        e.stopPropagation();
+        openPlatformGateModal('android');
+        return;
+      }
+
+      const isWindowsTarget =
+        href === './software/' ||
+        href === '../software/' ||
+        href === '/software/' ||
+        href === './software' ||
+        href === '../software';
+      if (isWindowsTarget && os !== 'windows') {
+        e.preventDefault();
+        e.stopPropagation();
+        openPlatformGateModal('windows');
+        return;
+      }
     }, true);
   }
 
@@ -3278,6 +3387,7 @@
     showBugView,
     lookupBugTicket,
     openIosPwaGateModal,
+    openPlatformGateModal,
     setReviewRating,
     submitUserReview
   };
