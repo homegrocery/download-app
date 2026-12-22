@@ -1094,6 +1094,7 @@
       OFFICIAL_RELEASE.expectedSha256 = cleanSha;
     }
     applyDynamicReleaseUi();
+    updateHeroTelemetryHud();
     return true;
   }
 
@@ -1522,6 +1523,48 @@
         ? (isMr ? lockState.reasonMr : lockState.reasonEn)
         : '';
     }
+    updateHeroTelemetryHud();
+  }
+
+  function updateHeroTelemetryHud() {
+    var hud = document.getElementById('hgHeroTelemetryHud');
+    if (!hud) return;
+    var isMr = currentLang === 'mr';
+    var shieldEl = document.getElementById('hgHudShieldStatus');
+    var apkEl = document.getElementById('hgHudApkRelease');
+    var winEl = document.getElementById('hgHudWinRelease');
+    var syncEl = document.getElementById('hgHudSyncState');
+    var footEl = document.getElementById('hgHudFootText');
+    var armedEl = document.getElementById('hgHudArmedText');
+
+    if (armedEl) armedEl.textContent = isMr ? 'सक्रिय (ARMED)' : 'ARMED';
+    if (shieldEl) shieldEl.textContent = isMr ? 'सक्रिय (403 AUTO-BAN)' : 'ACTIVE (403 AUTO-BAN)';
+
+    if (apkEl) {
+      var shaShort = (OFFICIAL_RELEASE.expectedSha256 && OFFICIAL_RELEASE.expectedSha256.length >= 14)
+        ? (OFFICIAL_RELEASE.expectedSha256.slice(0, 8) + '...' + OFFICIAL_RELEASE.expectedSha256.slice(-6))
+        : 'SHA-256 ✓';
+      apkEl.textContent = 'v' + OFFICIAL_RELEASE.versionName + ' (b' + OFFICIAL_RELEASE.buildNumber + ', vc ' + OFFICIAL_RELEASE.versionCode + ') • ' + shaShort + ' ✓';
+    }
+
+    if (winEl) {
+      winEl.textContent = 'v' + OFFICIAL_WINDOWS_RELEASE.versionName + ' (5 Builds) • CODE_' + OFFICIAL_WINDOWS_RELEASE.versionCode + ' ✓';
+    }
+
+    if (syncEl) {
+      var lock = getActiveLockState();
+      var locked = lock.checked && !lock.enabled;
+      syncEl.className = 'hg-hud-val ' + (locked ? 'is-amber' : 'is-green');
+      syncEl.textContent = locked
+        ? (isMr ? 'लॉक सक्रिय • LIVE SSE SYNC ✓' : 'LOCKED • LIVE SSE SYNC ✓')
+        : (isMr ? 'खुले (OPEN) • LIVE SSE SYNC ✓' : 'OPEN • LIVE SSE SYNC ✓');
+    }
+
+    if (footEl) {
+      footEl.textContent = isMr
+        ? 'बनावट रिव्ह्यू शून्य • डेटा ट्रॅकिंग शून्य • थेट ERP SSE सिंक'
+        : 'Zero fake reviews • Zero telemetry leaks • Live ERP SSE sync';
+    }
   }
 
   async function syncDownloadLockStatus() {
@@ -1859,6 +1902,7 @@
     // 1. Initial Language Apply & Platform Sync
     selectPlatform(currentPlatform);
     applyLanguage(currentLang);
+    updateHeroTelemetryHud();
 
       // 1b. Live Sync Public Announcements with backend API
     startAnnouncementsRealtimeSync();

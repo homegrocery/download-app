@@ -13,22 +13,22 @@
  */
 
 :root {
-  /* Color Tokens */
-  --bg-space: #070b14;
-  --bg-deep: #0b1120;
-  --bg-surface: #0f172a;
-  --bg-card: rgba(15, 23, 42, 0.72);
-  --bg-card-hover: rgba(30, 41, 59, 0.85);
-  --bg-glass: rgba(255, 255, 255, 0.04);
-  --bg-glass-active: rgba(255, 255, 255, 0.08);
+  /* Color Tokens — Option D Cyber Guard Command HUD */
+  --bg-space: #01050a;
+  --bg-deep: #04121e;
+  --bg-surface: #051624;
+  --bg-card: rgba(4, 18, 30, 0.84);
+  --bg-card-hover: rgba(8, 28, 46, 0.92);
+  --bg-glass: rgba(34, 211, 238, 0.04);
+  --bg-glass-active: rgba(34, 211, 238, 0.1);
 
   /* Border Tokens */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-glow: rgba(59, 130, 246, 0.35);
-  --border-cyan-glow: rgba(6, 182, 212, 0.4);
+  --border-subtle: rgba(34, 211, 238, 0.18);
+  --border-glow: rgba(34, 211, 238, 0.42);
+  --border-cyan-glow: rgba(34, 211, 238, 0.52);
 
   /* Text Tokens */
-  --text-white: #ffffff;
+  --text-white: #ecfeff;
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
@@ -37,7 +37,7 @@
   /* Accent & Iridescent Glow Tokens */
   --accent-blue: #3b82f6;
   --accent-blue-deep: #1d4ed8;
-  --accent-cyan: #06b6d4;
+  --accent-cyan: #22d3ee;
   --accent-cyan-light: #67e8f9;
   --accent-purple: #8b5cf6;
   --accent-indigo: #6366f1;
@@ -101,6 +101,26 @@ body {
   z-index: 0;
   overflow: hidden;
   contain: strict;
+}
+.aura-bg-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(103, 232, 249, 0.16) 1px, transparent 1px);
+  background-size: 34px 34px;
+  opacity: 0.38;
+}
+.aura-bg-container::after {
+  content: '';
+  position: absolute;
+  right: -140px;
+  top: 70px;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  background: conic-gradient(from 0deg, rgba(34, 211, 238, 0.16), transparent 26%);
+  animation: hgCyberRadarSpin 11s linear infinite;
 }
 
 .aura-glow-primary {
@@ -4338,6 +4358,135 @@ html.aura-motion .aura-reveal-in {
   .hg-oa-status-badge,
   .hg-oa-error,
   .hg-oa-input.is-revealing {
+    animation: none !important;
+  }
+}
+
+/* ============================================================================
+   OPTION D: CYBER GUARD COMMAND HUD (Hero Split + Live ERP SSE Telemetry)
+   ============================================================================ */
+.hero-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 28px;
+  align-items: center;
+  margin-top: 38px;
+}
+.hero-showcase-grid .mockup-wrapper {
+  margin-top: 0;
+}
+.hg-cyber-beam {
+  position: relative;
+  border-radius: 22px;
+  padding: 2px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.65), rgba(16, 185, 129, 0.45), rgba(59, 130, 246, 0.55));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(34, 211, 238, 0.16);
+  animation: hgCyberHudFloat 6s ease-in-out infinite;
+}
+.hg-cyber-hud {
+  background: linear-gradient(165deg, rgba(3, 13, 23, 0.97), rgba(4, 18, 30, 0.95));
+  border-radius: 20px;
+  padding: 22px;
+  text-align: left;
+  backdrop-filter: blur(16px);
+}
+.hg-hud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.hg-hud-title {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #22d3ee;
+  text-transform: uppercase;
+}
+.hg-hud-armed {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.hg-hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.9);
+  animation: hgOaDotPulse 1.6s ease-in-out infinite;
+}
+.hg-hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(34, 211, 238, 0.06);
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  margin-bottom: 9px;
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.2s ease;
+}
+.hg-hud-row:hover {
+  border-color: rgba(34, 211, 238, 0.45);
+  background: rgba(34, 211, 238, 0.11);
+  transform: translateX(3px);
+}
+.hg-hud-key {
+  color: #94a3b8;
+  font-weight: 700;
+}
+.hg-hud-val {
+  color: #67e8f9;
+  font-weight: 700;
+  text-align: right;
+  word-break: break-word;
+}
+.hg-hud-val.is-green {
+  color: #34d399;
+}
+.hg-hud-val.is-amber {
+  color: #fbbf24;
+}
+.hg-hud-foot {
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: #67e8f9;
+  opacity: 0.86;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@media (max-width: 960px) {
+  .hero-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+@keyframes hgCyberRadarSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes hgCyberHudFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aura-bg-container::after,
+  .hg-cyber-beam,
+  .hg-hud-dot {
     animation: none !important;
   }
 }

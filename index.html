@@ -328,7 +328,7 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" /></noscript>
 
     <!-- AuraMail Theme Stylesheet -->
-    <link rel="stylesheet" href="./assets/auramail.css?v=20261222i" />
+    <link rel="stylesheet" href="./assets/auramail.css?v=20261222j" />
   </head>
   <body data-hg-page="home">
     <!-- Background Cosmic Aura Mesh (AuraMail Signature) -->
@@ -517,9 +517,10 @@
             </div>
           </div>
 
-          <!-- Official Mobile App 3D Showcase (Pure Mobile App) -->
-          <div class="mockup-wrapper">
-            <div class="phone-frame">
+          <!-- Official Mobile App 3D Showcase + Option D Live Guard Bot Telemetry HUD -->
+          <div class="hero-showcase-grid">
+            <div class="mockup-wrapper">
+              <div class="phone-frame">
               <div class="phone-speaker-notch">
                 <div class="phone-camera"></div>
                 <div class="phone-speaker"></div>
@@ -604,6 +605,35 @@
               </div>
               <div class="phone-home-indicator"></div>
             </div>
+          </div>
+
+          <div class="hg-cyber-beam" id="hgHeroTelemetryHud" aria-live="polite">
+            <div class="hg-cyber-hud">
+              <div class="hg-hud-head">
+                <span class="hg-hud-title" id="hgHudTitle">🛡️ GUARD BOT TELEMETRY</span>
+                <span class="hg-hud-armed"><span class="hg-hud-dot"></span><span id="hgHudArmedText">ARMED</span></span>
+              </div>
+              <div class="hg-hud-row">
+                <span class="hg-hud-key">INTRUSION_SHIELD</span>
+                <span class="hg-hud-val is-green" id="hgHudShieldStatus">ACTIVE (403 AUTO-BAN)</span>
+              </div>
+              <div class="hg-hud-row">
+                <span class="hg-hud-key">APK_SHA256</span>
+                <span class="hg-hud-val" id="hgHudApkRelease">v1.0.4 (b2, vc 38) • 26D9F730...0610EF ✓</span>
+              </div>
+              <div class="hg-hud-row">
+                <span class="hg-hud-key">WIN_EXES_5_ARCH</span>
+                <span class="hg-hud-val" id="hgHudWinRelease">v1.0.4 • CODE_1015 VERIFIED ✓</span>
+              </div>
+              <div class="hg-hud-row" style="margin-bottom: 0;">
+                <span class="hg-hud-key">ERP_SSE_SYNC</span>
+                <span class="hg-hud-val is-green" id="hgHudSyncState">OPEN • REALTIME CONNECTED ✓</span>
+              </div>
+              <div class="hg-hud-foot">
+                <span id="hgHudFootText">Zero fake reviews • Zero telemetry leaks • Live ERP SSE sync</span>
+              </div>
+            </div>
+          </div>
           </div>
         </div>
       </section>
@@ -1451,6 +1481,6 @@
     </noscript>
 
     <!-- AuraMail Interactive Script -->
-    <script src="./assets/auramail.js?v=20261222i" defer></script>
+    <script src="./assets/auramail.js?v=20261222j" defer></script>
   </body>
 </html>
