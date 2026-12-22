@@ -2385,6 +2385,10 @@
         if (!downloadLockState.checked || !downloadLockState.enabled) {
           throw new Error('DOWNLOADS_LOCKED');
         }
+        if (!isTrustedDownloadUrl(OFFICIAL_RELEASE.downloadUrl)) {
+          sendGuardSignal('INTEGRITY_CHECK_WARN', 'untrusted_download_url');
+          throw new Error('UNTRUSTED_DOWNLOAD_URL');
+        }
         response = await fetch(OFFICIAL_RELEASE.downloadUrl, {
           signal: downloadAbortController.signal,
           cache: 'no-cache'
@@ -3770,9 +3774,57 @@
     }
   }
 
+  function isTrustedDownloadUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return false;
+    var trimmed = rawUrl.trim();
+    if (/^(\.\.?\/|\/)[^/]/.test(trimmed)) return true;
+    try {
+      var parsed = new URL(trimmed, window.location.origin);
+      if (parsed.protocol !== 'https:' && parsed.hostname !== 'localhost' && parsed.hostname !== '127.0.0.1') {
+        return false;
+      }
+      var host = parsed.hostname.toLowerCase();
+      return host === 'homegrocery.online' ||
+        host.endsWith('.homegrocery.online') ||
+        host === 'home-grocery-api.onrender.com' ||
+        host === 'github.com' ||
+        host === 'objects.githubusercontent.com' ||
+        host.endsWith('.githubusercontent.com');
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function runDomIntegrityCheck() {
+    try {
+      if (window.__hgIsSearchCrawler) return;
+      var scripts = document.querySelectorAll('script[src]');
+      for (var i = 0; i < scripts.length; i++) {
+        var src = scripts[i].getAttribute('src') || '';
+        if (!src) continue;
+        try {
+          var u = new URL(src, window.location.origin);
+          var h = u.hostname.toLowerCase();
+          var allowed =
+            h === window.location.hostname.toLowerCase() ||
+            h === 'homegrocery.online' ||
+            h.endsWith('.homegrocery.online') ||
+            h === 'static.cloudflareinsights.com' ||
+            h === 'www.googletagmanager.com' ||
+            h === 'www.google-analytics.com';
+          if (!allowed) {
+            sendGuardSignal('INTEGRITY_CHECK_WARN', 'unexpected_script_' + h.slice(0, 40));
+            break;
+          }
+        } catch (e2) {}
+      }
+    } catch (e) {}
+  }
+
   function initLocalDevToolsGuard() {
     if (window.__hgIsSearchCrawler) return;
     initOwnerAdminAccess();
+    runDomIntegrityCheck();
     // Always keep Ctrl+Shift+A & corner shield active on mobile too; only DevTools check is desktop-only
     if (!isDesktopCandidateForDevToolsCheck()) return;
 
