@@ -2207,8 +2207,8 @@
 
   async function openDownloadModal() {
     const activeLock = getActiveLockState();
-    // Immediate pre-flight guard before even opening the modal if locked
-    if (activeLock.checked && !activeLock.enabled) {
+    // Immediate pre-flight guard before even opening the modal if locked (verified Owner Admin bypasses)
+    if (!isVerifiedOwnerAdmin() && activeLock.checked && !activeLock.enabled) {
       const msg = currentLang === 'mr'
         ? (activeLock.reasonMr || activeLock.reasonEn)
         : (activeLock.reasonEn || activeLock.reasonMr);
@@ -2220,7 +2220,7 @@
     const latestLock = currentPlatform === 'WINDOWS'
       ? await syncWindowsStatusAndRelease()
       : await syncDownloadLockStatus();
-    if (latestLock && !latestLock.enabled) {
+    if (!isVerifiedOwnerAdmin() && latestLock && !latestLock.enabled) {
       const msg = currentLang === 'mr'
         ? (latestLock.reasonMr || latestLock.reasonEn)
         : (latestLock.reasonEn || latestLock.reasonMr);
@@ -2307,10 +2307,10 @@
     downloadAbortController = new AbortController();
 
     try {
-      // Step 1: Authoritative Download Lock & Active Release Handshake (Never bypass backend lock!)
+      // Step 1: Authoritative Download Lock & Active Release Handshake (Never bypass for normal users; server verifies Admin Bearer token)
       const lockCheck = isWin ? await syncWindowsStatusAndRelease() : await syncDownloadLockStatus();
       const currentLockState = getActiveLockState();
-      if ((lockCheck && !lockCheck.enabled) || (currentLockState.checked && !currentLockState.enabled)) {
+      if (!isVerifiedOwnerAdmin() && ((lockCheck && !lockCheck.enabled) || (currentLockState.checked && !currentLockState.enabled))) {
         const lockReason = currentLang === 'mr'
           ? (currentLockState.reasonMr || currentLockState.reasonEn)
           : (currentLockState.reasonEn || currentLockState.reasonMr);
@@ -2343,9 +2343,13 @@
         : `/api/download/latest?_t=${Date.now()}`;
       let response = null;
       try {
+        const gwHeaders = isVerifiedOwnerAdmin() && ownerAdminToken
+          ? { Authorization: `Bearer ${ownerAdminToken}` }
+          : undefined;
         const gwRes = await fetchApiWithFailover(gatewayPath, {
           signal: downloadAbortController.signal,
-          cache: 'no-store'
+          cache: 'no-store',
+          headers: gwHeaders
         }, { binaryStream: true, raceDelayMs: 2500 });
         if (gwRes.status === 503) {
           const errBody = await gwRes.json().catch(() => null);
@@ -3542,6 +3546,8 @@
   function initIosPwaGateModal() {
     ensureIosGateModal();
     document.addEventListener('click', (e) => {
+      // Verified Real Owner Admin can freely view & download all 3 platforms from any device
+      if (isVerifiedOwnerAdmin()) return;
       const targetEl = e.target;
       if (!targetEl || !targetEl.closest) return;
       if (targetEl.closest('#iosPwaGateModal')) return;
@@ -3740,6 +3746,7 @@
 
   function showDevToolsGuardModal(reason, eventType) {
     if (window.__hgIsSearchCrawler) return;
+    if (isVerifiedOwnerAdmin()) return;
     var el = ensureDevToolsGuardModal();
     refreshDevToolsGuardText();
     var hint = document.getElementById('dtGuardHint');
@@ -3766,10 +3773,13 @@
 
   function initLocalDevToolsGuard() {
     if (window.__hgIsSearchCrawler) return;
+    initOwnerAdminAccess();
+    // Always keep Ctrl+Shift+A & corner shield active on mobile too; only DevTools check is desktop-only
     if (!isDesktopCandidateForDevToolsCheck()) return;
 
-    // 1. Intercept common DevTools / View-Source keyboard shortcuts
+    // 1. Intercept common DevTools / View-Source keyboard shortcuts (bypassed only for verified Owner Admin)
     document.addEventListener('keydown', function (e) {
+      if (isVerifiedOwnerAdmin()) return;
       var key = (e.key || '').toLowerCase();
       var ctrlOrMeta = e.ctrlKey || e.metaKey;
       var isDevShortcut =
@@ -3789,6 +3799,7 @@
 
     // 2. Non-blocking viewport gap-increase monitor (auto-closes modal once DevTools closes)
     window.setInterval(function () {
+      if (isVerifiedOwnerAdmin()) return;
       if (Date.now() < devToolsGapSnoozedUntil) return;
       var gap = isDevToolsGapDetected();
       if (gap) {
@@ -3797,6 +3808,242 @@
         hideDevToolsGuardModal();
       }
     }, 1500);
+  }
+
+  // ============================================================================
+  // VERIFIED OWNER ADMIN MODE (Server-Verified Only — Zero Spoofable Flags)
+  // Trigger: Ctrl+Shift+A OR subtle low-visibility corner shield button in footer
+  // ============================================================================
+  var OWNER_ADMIN_STORAGE_KEY = 'hg_owner_admin_session_tok';
+  var ownerAdminToken = null;
+  var verifiedOwnerAdmin = false;
+  var ownerAdminName = '';
+  var ownerAdminTempToken = null;
+
+  function isVerifiedOwnerAdmin() {
+    return verifiedOwnerAdmin === true && typeof ownerAdminToken === 'string' && ownerAdminToken.length > 16;
+  }
+
+  function clearOwnerAdminSession(notifyText) {
+    ownerAdminToken = null;
+    verifiedOwnerAdmin = false;
+    ownerAdminName = '';
+    ownerAdminTempToken = null;
+    try { sessionStorage.removeItem(OWNER_ADMIN_STORAGE_KEY); } catch (e) {}
+    var pill = document.getElementById('hgOwnerAdminPill');
+    if (pill) pill.style.display = 'none';
+    if (notifyText && typeof showToast === 'function') showToast(notifyText);
+  }
+
+  function renderOwnerAdminPill() {
+    var pill = document.getElementById('hgOwnerAdminPill');
+    if (!isVerifiedOwnerAdmin()) {
+      if (pill) pill.style.display = 'none';
+      return;
+    }
+    if (!pill) {
+      pill = document.createElement('div');
+      pill.id = 'hgOwnerAdminPill';
+      pill.className = 'hg-owner-admin-pill';
+      pill.innerHTML =
+        '<span class="hg-oa-dot"></span>' +
+        '<span id="hgOwnerAdminPillText">Admin Mode • All OS + Lock Bypass • DevTools ON</span>' +
+        '<button type="button" id="hgOwnerAdminExitBtn">Exit</button>';
+      document.body.appendChild(pill);
+      var exitBtn = document.getElementById('hgOwnerAdminExitBtn');
+      if (exitBtn) {
+        exitBtn.addEventListener('click', function () {
+          clearOwnerAdminSession(currentLang === 'mr' ? '🔒 Admin Mode बंद — सर्व सुरक्षा सुरू.' : '🔒 Admin Mode exited — all guards active.');
+        });
+      }
+    }
+    var txt = document.getElementById('hgOwnerAdminPillText');
+    if (txt) {
+      txt.textContent = currentLang === 'mr'
+        ? 'Admin Mode • सर्व OS + लॉक बायपास • DevTools सुरू'
+        : 'Admin Mode • All OS + Lock Bypass • DevTools ON';
+    }
+    pill.style.display = 'inline-flex';
+  }
+
+  async function verifyOwnerAdminTokenWithServer(token) {
+    if (!token) return false;
+    try {
+      var res = await fetchApiWithFailover('/api/public/security/verify-admin', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + token
+        },
+        body: JSON.stringify({ page: window.location.pathname || '/' })
+      });
+      if (res && res.ok) {
+        var json = await res.json();
+        if (json && json.isOwnerAdmin === true) {
+          ownerAdminToken = token;
+          verifiedOwnerAdmin = true;
+          ownerAdminName = json.name || 'Owner Admin';
+          try { sessionStorage.setItem(OWNER_ADMIN_STORAGE_KEY, token); } catch (e) {}
+          devToolsShortcutFlag = false;
+          hideDevToolsGuardModal();
+          renderOwnerAdminPill();
+          return true;
+        }
+      }
+    } catch (e) {}
+    clearOwnerAdminSession(null);
+    return false;
+  }
+
+  function ensureOwnerAdminModal() {
+    var el = document.getElementById('hgOwnerAdminModal');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'hgOwnerAdminModal';
+    el.className = 'ios-gate-backdrop';
+    el.style.display = 'none';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.innerHTML =
+      '<div class="ios-gate-card hg-oa-card">' +
+      '  <button type="button" class="ios-gate-close-x" id="hgOaCloseX" aria-label="Close">×</button>' +
+      '  <div class="ios-gate-pill">OWNER ADMIN ACCESS</div>' +
+      '  <div class="ios-gate-icon" aria-hidden="true">' +
+      '    <svg viewBox="0 0 24 24" class="hg-os-svg" width="44" height="44" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' +
+      '      <path d="M9 12l2 2 4-4"/>' +
+      '    </svg>' +
+      '  </div>' +
+      '  <h3 class="ios-gate-title" id="hgOaTitle">Owner Admin Verification</h3>' +
+      '  <p class="ios-gate-sub" id="hgOaSub">Server verifies real Owner Admin credentials. Fake attempts are blocked &amp; logged by the bot.</p>' +
+      '  <form id="hgOaForm" class="hg-oa-form" autocomplete="off">' +
+      '    <input type="password" id="hgOaPin" class="hg-oa-input" inputmode="numeric" maxlength="10" placeholder="Enter Owner Admin PIN" required />' +
+      '    <input type="text" id="hgOa2fa" class="hg-oa-input" inputmode="numeric" maxlength="8" placeholder="2FA / Backup Code (if enabled)" style="display:none;" />' +
+      '    <div id="hgOaError" class="hg-oa-error" style="display:none;"></div>' +
+      '    <div class="ios-gate-actions">' +
+      '      <button type="submit" id="hgOaSubmitBtn" class="ios-gate-btn-primary">Verify &amp; Unlock Admin Mode</button>' +
+      '      <button type="button" id="hgOaCloseBtn" class="ios-gate-btn-close">Close</button>' +
+      '    </div>' +
+      '  </form>' +
+      '</div>';
+    document.body.appendChild(el);
+
+    function closeOa() {
+      animateModalClose(el);
+      var pinEl = document.getElementById('hgOaPin');
+      if (pinEl) pinEl.value = '';
+    }
+    el.addEventListener('click', function (ev) { if (ev.target === el) closeOa(); });
+    document.getElementById('hgOaCloseX').addEventListener('click', closeOa);
+    document.getElementById('hgOaCloseBtn').addEventListener('click', closeOa);
+
+    document.getElementById('hgOaForm').addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var pinVal = (document.getElementById('hgOaPin').value || '').trim();
+      var codeVal = (document.getElementById('hgOa2fa').value || '').trim();
+      var errEl = document.getElementById('hgOaError');
+      var btn = document.getElementById('hgOaSubmitBtn');
+      if (errEl) errEl.style.display = 'none';
+      if (btn) btn.disabled = true;
+
+      try {
+        var payload = ownerAdminTempToken && codeVal
+          ? { tempToken: ownerAdminTempToken, code: codeVal }
+          : { pin: pinVal, totpCode: codeVal || undefined };
+        var ep = ownerAdminTempToken && codeVal ? '/api/admin/auth/login-2fa' : '/api/admin/auth/login';
+        var res = await fetchApiWithFailover(ep, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        var json = await res.json().catch(function () { return {}; });
+        if (res.ok && json && json.data && json.data.requires2FA) {
+          ownerAdminTempToken = json.data.tempToken || null;
+          var f2 = document.getElementById('hgOa2fa');
+          if (f2) f2.style.display = 'block';
+          if (errEl) {
+            errEl.textContent = currentLang === 'mr' ? 'कृपया 2FA कोड प्रविष्ट करा.' : 'Enter your 2FA code to complete verification.';
+            errEl.style.display = 'block';
+          }
+          return;
+        }
+        var tok = (json && json.data && json.data.token) || (json && json.token) || '';
+        if (res.ok && tok) {
+          var ok = await verifyOwnerAdminTokenWithServer(tok);
+          if (ok) {
+            ownerAdminTempToken = null;
+            closeOa();
+            if (typeof showToast === 'function') {
+              showToast(currentLang === 'mr' ? '🛡️ Owner Admin सक्रिय — सर्व OS, लॉक आणि DevTools सुरू!' : '🛡️ Owner Admin verified — All OS, Lock bypass & DevTools unlocked!');
+            }
+            return;
+          }
+        }
+        // Failed login -> explicitly record FAKE_ADMIN_ATTEMPT signal on guard bot
+        sendGuardSignal('FAKE_ADMIN_ATTEMPT', 'invalid_admin_pin');
+        if (errEl) {
+          errEl.textContent = (json && (json.error || json.message)) || 'Verification failed. Attempt logged by guard bot.';
+          errEl.style.display = 'block';
+        }
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = 'Server unreachable. Cannot verify Admin session.';
+          errEl.style.display = 'block';
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+    return el;
+  }
+
+  function openOwnerAdminModal() {
+    if (isVerifiedOwnerAdmin()) {
+      renderOwnerAdminPill();
+      if (typeof showToast === 'function') showToast('🛡️ Owner Admin Mode is already active.');
+      return;
+    }
+    var el = ensureOwnerAdminModal();
+    var errEl = document.getElementById('hgOaError');
+    if (errEl) errEl.style.display = 'none';
+    animateModalOpen(el);
+    setTimeout(function () {
+      var p = document.getElementById('hgOaPin');
+      if (p) p.focus();
+    }, 120);
+  }
+
+  function initOwnerAdminAccess() {
+    // 1. Restore & re-verify sessionStorage token strictly against backend
+    try {
+      var saved = sessionStorage.getItem(OWNER_ADMIN_STORAGE_KEY);
+      if (saved) verifyOwnerAdminTokenWithServer(saved);
+    } catch (e) {}
+
+    // 2. Hidden keyboard shortcut: Ctrl+Shift+A (or Cmd+Shift+A)
+    document.addEventListener('keydown', function (e) {
+      var k = (e.key || '').toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && k === 'a') {
+        e.preventDefault();
+        e.stopPropagation();
+        openOwnerAdminModal();
+      }
+    }, true);
+
+    // 3. Subtle low-visibility footer corner shield icon (nearly invisible to normal visitors)
+    if (!document.getElementById('hgOwnerCornerTrigger')) {
+      var cornerBtn = document.createElement('button');
+      cornerBtn.id = 'hgOwnerCornerTrigger';
+      cornerBtn.type = 'button';
+      cornerBtn.className = 'hg-owner-corner-btn';
+      cornerBtn.setAttribute('aria-label', 'Owner');
+      cornerBtn.title = '';
+      cornerBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+      cornerBtn.addEventListener('click', openOwnerAdminModal);
+      document.body.appendChild(cornerBtn);
+    }
   }
 
   // Export functions to global scope
