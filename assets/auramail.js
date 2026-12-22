@@ -1629,20 +1629,109 @@
     }
   }
 
-  function connectAnnouncementsEventSource() {
-    if (!('EventSource' in window) || announcementsEventSource) return;
-    try {
-      announcementsEventSource = new EventSource(`${getApiBaseUrl()}/api/public/website/events`);
-      announcementsEventSource.addEventListener('change', () => {
-        runRealtimeSyncCycle(true);
-      });
-    } catch (e) {}
+  let sseReconnectTimer = null;
+  let sseReconnectAttempts = 0;
+  let lastKnownFreshnessEtag = null;
+  let initialRealtimeSyncDone = false;
+
+  function formatLiveUpdateToast(evtPayload) {
+    const isMr = currentLang === 'mr';
+    if (evtPayload && (evtPayload.summaryMr || evtPayload.summaryEn)) {
+      return (isMr ? '🔄 थेट अपडेट: ' : '🔄 Live Update: ') +
+        (isMr ? (evtPayload.summaryMr || evtPayload.summaryEn) : (evtPayload.summaryEn || evtPayload.summaryMr));
+    }
+    const type = String((evtPayload && evtPayload.type) || '').toUpperCase();
+    const map = {
+      ANNOUNCEMENT: isMr ? 'नवीन घोषणा / सूचना अपडेट झाली' : 'New announcement / notice updated',
+      CONTENT: isMr ? 'वेबसाईट माहिती अपडेट झाली' : 'Website content updated',
+      RELEASE: isMr ? 'नवीन ॲप / सॉफ्टवेअर रिलीझ अपडेट झाले' : 'App / Software release updated',
+      DOWNLOAD_LOCK: isMr ? 'डाउनलोड स्थिती अपडेट झाली' : 'Download status updated',
+      REVIEWS: isMr ? 'ग्राहक अभिप्राय अपडेट झाले' : 'Customer reviews updated',
+      MANDATORY_POLICY_ACTIVATED: isMr ? 'सक्तीचे अपडेट धोरण सक्रिय झाले' : 'Mandatory update policy activated',
+      MANDATORY_POLICY_DEACTIVATED: isMr ? 'सक्तीचे अपडेट धोरण बदलले' : 'Mandatory update policy updated',
+      MANDATORY_POLICY_REVOKED: isMr ? 'सक्तीचे अपडेट धोरण मागे घेतले' : 'Mandatory update policy revoked',
+      POLICY: isMr ? 'अपडेट धोरण बदलले' : 'Update policy changed'
+    };
+    const msg = map[type] || (isMr ? 'नवीन बदल आपोआप लोड झाले आहेत' : 'Latest ERP changes applied live');
+    return (isMr ? '🔄 थेट अपडेट: ' : '🔄 Live Update: ') + msg;
   }
 
-  async function runRealtimeSyncCycle(force = false) {
+  function scheduleSseReconnect() {
+    if (sseReconnectTimer || isSearchCrawler) return;
+    sseReconnectAttempts = Math.min(sseReconnectAttempts + 1, 5);
+    const delayMs = Math.min(5000 * sseReconnectAttempts, 15000);
+    sseReconnectTimer = setTimeout(() => {
+      sseReconnectTimer = null;
+      if (document.visibilityState === 'visible') {
+        connectAnnouncementsEventSource();
+      }
+    }, delayMs);
+  }
+
+  function connectAnnouncementsEventSource() {
+    if (!('EventSource' in window) || announcementsEventSource || isSearchCrawler) return;
+    try {
+      const es = new EventSource(`${getApiBaseUrl()}/api/public/website/events`);
+      announcementsEventSource = es;
+      es.addEventListener('connected', (e) => {
+        sseReconnectAttempts = 0;
+        try {
+          const data = JSON.parse(e.data || '{}');
+          if (data && data.freshness && data.freshness.etag) {
+            const newEtag = data.freshness.etag;
+            if (initialRealtimeSyncDone && lastKnownFreshnessEtag && newEtag !== lastKnownFreshnessEtag) {
+              lastKnownFreshnessEtag = newEtag;
+              runRealtimeSyncCycle(true, { type: 'CONTENT' }, true);
+            } else {
+              lastKnownFreshnessEtag = newEtag;
+            }
+          }
+        } catch (err) {}
+      });
+      es.addEventListener('change', (e) => {
+        sseReconnectAttempts = 0;
+        let payload = null;
+        try { payload = JSON.parse(e.data || '{}'); } catch (err) {}
+        if (payload && payload.freshness && payload.freshness.etag) {
+          lastKnownFreshnessEtag = payload.freshness.etag;
+        }
+        runRealtimeSyncCycle(true, payload, true);
+      });
+      es.onerror = () => {
+        try { es.close(); } catch (err) {}
+        if (announcementsEventSource === es) announcementsEventSource = null;
+        scheduleSseReconnect();
+      };
+    } catch (e) {
+      scheduleSseReconnect();
+    }
+  }
+
+  async function checkFreshnessAndSync() {
+    if (isSearchCrawler) return;
+    try {
+      const res = await fetchApiWithFailover('/api/public/website/freshness', {
+        method: 'GET',
+        cache: 'no-store'
+      });
+      if (res && res.ok) {
+        const json = await res.json();
+        const etag = json && json.data && json.data.etag;
+        if (etag && lastKnownFreshnessEtag && etag !== lastKnownFreshnessEtag) {
+          lastKnownFreshnessEtag = etag;
+          await runRealtimeSyncCycle(true, { type: 'CONTENT' }, true);
+          return;
+        }
+        if (etag) lastKnownFreshnessEtag = etag;
+      }
+    } catch (e) {}
+    await runRealtimeSyncCycle(false, null, false);
+  }
+
+  async function runRealtimeSyncCycle(force = false, evtPayload = null, notifyUser = false) {
     if (isSearchCrawler) return;
     const now = Date.now();
-    if (!force && now - lastRealtimeSyncAt < 8000) return;
+    if (!force && now - lastRealtimeSyncAt < 6000) return;
     lastRealtimeSyncAt = now;
 
     const releaseHydratedFromActivity = await syncPublicAnnouncements();
@@ -1654,6 +1743,13 @@
     if (pageMode === 'software' || currentPlatform === 'WINDOWS') {
       syncWindowsStatusAndRelease(true);
     }
+    if (typeof fetchLiveReviews === 'function' && (force || !initialRealtimeSyncDone)) {
+      fetchLiveReviews();
+    }
+    if (notifyUser && initialRealtimeSyncDone && typeof showToast === 'function') {
+      showToast(formatLiveUpdateToast(evtPayload));
+    }
+    initialRealtimeSyncDone = true;
   }
 
   function startAnnouncementsRealtimeSync() {
@@ -1662,43 +1758,38 @@
     if (isSearchCrawler) {
       return;
     }
-    runRealtimeSyncCycle(true);
+    runRealtimeSyncCycle(true, null, false);
 
     if (announcementsPollTimer) {
       clearInterval(announcementsPollTimer);
     }
-    // Lightweight 45s poll only while tab is visible (SSE pushes instant changes in between)
+    // Instant SSE pushes changes in <1s; lightweight 15s freshness check acts as safety net while tab is visible
     announcementsPollTimer = setInterval(() => {
       if (document.visibilityState === 'visible') {
-        runRealtimeSyncCycle(false);
+        checkFreshnessAndSync();
       }
-    }, 45000);
+    }, 15000);
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
-        runRealtimeSyncCycle(false);
+        checkFreshnessAndSync();
+        if (!announcementsEventSource) connectAnnouncementsEventSource();
       }
     });
     window.addEventListener('focus', () => {
-      runRealtimeSyncCycle(false);
+      checkFreshnessAndSync();
     });
 
-    // Defer persistent SSE stream past initial crawler render window, activate on interaction or 9s idle, and close on unload
-    let sseStarted = false;
-    function activateSseOnce() {
-      if (sseStarted) return;
-      sseStarted = true;
-      ['pointerdown', 'keydown', 'scroll'].forEach((evt) => {
-        window.removeEventListener(evt, activateSseOnce, { passive: true });
-      });
+    // Connect persistent SSE immediately (300ms post-paint) for real human visitors; close cleanly on unload
+    setTimeout(() => {
       connectAnnouncementsEventSource();
-    }
-    ['pointerdown', 'keydown', 'scroll'].forEach((evt) => {
-      window.addEventListener(evt, activateSseOnce, { passive: true, once: true });
-    });
-    setTimeout(activateSseOnce, 9000);
+    }, 300);
 
     const closeSse = () => {
+      if (sseReconnectTimer) {
+        clearTimeout(sseReconnectTimer);
+        sseReconnectTimer = null;
+      }
       if (announcementsEventSource) {
         try { announcementsEventSource.close(); } catch (e) {}
         announcementsEventSource = null;
