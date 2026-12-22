@@ -13,9 +13,9 @@
   "filename": "HomeGrocery-Setup-v1.0.4-x64.exe",
   "downloadUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest?arch=win10-x64",
   "apkUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest?arch=win10-x64",
-  "sizeBytes": 85439655,
-  "apkSize": 85439655,
-  "sha256": "E32B6FCCA6C977E98DD0191E97A860271591C119F9F490969556CFE5240C0C0C",
+  "sizeBytes": 85441032,
+  "apkSize": 85441032,
+  "sha256": "785431263CE41CB82E78933EE27FCA70FFB663769794C33BB1B45D661ADDC884",
   "releaseNotes": "Home Grocery Windows Software v1.0.4 (Build 1) — Shared winVersionCode 1014 across all 5 installers (Win 7/8/8.1/10/11/12), separate Windows update engine & lock, DPAPI vault modal fix.",
   "releaseNotesMr": "घरगुती किराणा यादी Windows सॉफ्टवेअर v1.0.4 (Build 1) — सर्व ५ इंस्टॉलर्ससाठी समान winVersionCode 1014, स्वतंत्र Windows अपडेट सिस्टीम आणि लॉक, DPAPI डिव्हाइस सुरक्षा सुधारणा.",
   "variants": {
@@ -30,8 +30,8 @@
       "buildNumber": 1,
       "versionCode": 1014,
       "filename": "HomeGrocery-Setup-v1.0.4-x64.exe",
-      "sizeBytes": 85439655,
-      "sha256": "E32B6FCCA6C977E98DD0191E97A860271591C119F9F490969556CFE5240C0C0C",
+      "sizeBytes": 85441032,
+      "sha256": "785431263CE41CB82E78933EE27FCA70FFB663769794C33BB1B45D661ADDC884",
       "downloadUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest?arch=win10-x64",
       "legacyCompat": false
     },
@@ -46,8 +46,8 @@
       "buildNumber": 1,
       "versionCode": 1014,
       "filename": "HomeGrocery-Setup-v1.0.4-ia32.exe",
-      "sizeBytes": 79820110,
-      "sha256": "E39CC7E0062E2D7316C7B6CA475BF020E0E71C13C9CBA1E0B1265BD8B67915C4",
+      "sizeBytes": 79821909,
+      "sha256": "9DF23447CC577FB564A49B9F4AE1E5360D5D5F35B7FFB9F8799A35DD143FB062",
       "downloadUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest?arch=win10-ia32",
       "legacyCompat": false
     },
@@ -62,8 +62,8 @@
       "buildNumber": 1,
       "versionCode": 1014,
       "filename": "HomeGrocery-Setup-v1.0.4-arm64.exe",
-      "sizeBytes": 91596435,
-      "sha256": "F7C3AC2D2DD94240E3F80C8190D638E706529B855427BC37008FC53A0C3670C4",
+      "sizeBytes": 91598023,
+      "sha256": "675CC2512941D4800BD0A21A153F70A6926104B3DA31FAE601C1190F22F18EB5",
       "downloadUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest?arch=win10-arm64",
       "legacyCompat": false
     },
@@ -78,8 +78,8 @@
       "buildNumber": 1,
       "versionCode": 1014,
       "filename": "HomeGrocery-Win7-Setup-v1.0.4-x64.exe",
-      "sizeBytes": 72573496,
-      "sha256": "9EF09AED7936A63F2008FFB2239A2341BC7261FE270F9465FBF3D1FB456941F6",
+      "sizeBytes": 72574948,
+      "sha256": "9BE1059E44999671AFB77D400B8DF36698E910F08201CE12D0ECF13520326240",
       "downloadUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest?arch=win7-x64",
       "legacyCompat": true
     },
@@ -94,11 +94,11 @@
       "buildNumber": 1,
       "versionCode": 1014,
       "filename": "HomeGrocery-Win7-Setup-v1.0.4-ia32.exe",
-      "sizeBytes": 68767626,
-      "sha256": "2653F9199D653D005DC908069D3A03AE93FCE3FCE295AA1BCAADDF7150A1B639",
+      "sizeBytes": 68769207,
+      "sha256": "B7308AD8D5AF1F49D3AD9BF27F63EB476AA0895B1B545EB7C5BD5E516F2BE715",
       "downloadUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest?arch=win7-ia32",
       "legacyCompat": true
     }
   },
-  "publishedAt": "2026-12-22T04:35:00.000Z"
+  "publishedAt": "2026-12-22T06:02:10.000Z"
 }

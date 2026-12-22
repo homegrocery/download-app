@@ -1158,8 +1158,8 @@
       label: 'Win 10/11/12 (64-bit)',
       osSupport: 'Windows 10 / 11 / 12 (64-bit x64)',
       filename: 'HomeGrocery-Setup-v1.0.4-x64.exe',
-      sizeBytes: 85439655,
-      expectedSha256: 'E32B6FCCA6C977E98DD0191E97A860271591C119F9F490969556CFE5240C0C0C',
+      sizeBytes: 85441032,
+      expectedSha256: '785431263CE41CB82E78933EE27FCA70FFB663769794C33BB1B45D661ADDC884',
       binaryAvailable: true
     },
     'win10-ia32': {
@@ -1167,8 +1167,8 @@
       label: 'Win 10/11 (32-bit x86)',
       osSupport: 'Windows 10 / 11 (32-bit x86 / Low RAM)',
       filename: 'HomeGrocery-Setup-v1.0.4-ia32.exe',
-      sizeBytes: 79820110,
-      expectedSha256: 'E39CC7E0062E2D7316C7B6CA475BF020E0E71C13C9CBA1E0B1265BD8B67915C4',
+      sizeBytes: 79821909,
+      expectedSha256: '9DF23447CC577FB564A49B9F4AE1E5360D5D5F35B7FFB9F8799A35DD143FB062',
       binaryAvailable: true
     },
     'win10-arm64': {
@@ -1176,8 +1176,8 @@
       label: 'Win 11/12 (ARM64)',
       osSupport: 'Windows 11 / 12 (ARM64 Snapdragon)',
       filename: 'HomeGrocery-Setup-v1.0.4-arm64.exe',
-      sizeBytes: 91596435,
-      expectedSha256: 'F7C3AC2D2DD94240E3F80C8190D638E706529B855427BC37008FC53A0C3670C4',
+      sizeBytes: 91598023,
+      expectedSha256: '675CC2512941D4800BD0A21A153F70A6926104B3DA31FAE601C1190F22F18EB5',
       binaryAvailable: true
     },
     'win7-x64': {
@@ -1185,8 +1185,8 @@
       label: 'Windows 7 / 8 (64-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (64-bit Legacy LTS)',
       filename: 'HomeGrocery-Win7-Setup-v1.0.4-x64.exe',
-      sizeBytes: 72573496,
-      expectedSha256: '9EF09AED7936A63F2008FFB2239A2341BC7261FE270F9465FBF3D1FB456941F6',
+      sizeBytes: 72574948,
+      expectedSha256: '9BE1059E44999671AFB77D400B8DF36698E910F08201CE12D0ECF13520326240',
       binaryAvailable: true
     },
     'win7-ia32': {
@@ -1194,8 +1194,8 @@
       label: 'Windows 7 / 8 (32-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (32-bit Legacy LTS)',
       filename: 'HomeGrocery-Win7-Setup-v1.0.4-ia32.exe',
-      sizeBytes: 68767626,
-      expectedSha256: '2653F9199D653D005DC908069D3A03AE93FCE3FCE295AA1BCAADDF7150A1B639',
+      sizeBytes: 68769207,
+      expectedSha256: 'B7308AD8D5AF1F49D3AD9BF27F63EB476AA0895B1B545EB7C5BD5E516F2BE715',
       binaryAvailable: true
     }
   };
