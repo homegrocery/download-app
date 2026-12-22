@@ -3,7 +3,7 @@
   "versionCode": 37,
   "build": 1,
   "packageId": "com.homegrocery.app",
-  "isMandatory": false,
+  "isMandatory": true,
   "minSupportedBuild": 1,
   "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.4-build1.apk",
   "apkSize": 7925485,

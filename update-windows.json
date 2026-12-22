@@ -6,7 +6,7 @@
   "build": 1,
   "latestBuild": 1,
   "versionCode": 1014,
-  "isMandatory": false,
+  "isMandatory": true,
   "minSupportedBuild": 1,
   "channel": "STABLE",
   "gitTag": "win-v1.0.4-b1",

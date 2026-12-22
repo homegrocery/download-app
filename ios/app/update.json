@@ -5,7 +5,7 @@
   "build": 1,
   "cacheName": "hg-ios-pwa-v1.0.4-b1",
   "pwaUrl": "https://homegrocery.online/ios/app/",
-  "isMandatory": false,
+  "isMandatory": true,
   "releaseNotes": "Home Grocery iPhone & iPad PWA v1.0.4 (Build 1) — Marathi offline-first web app with platform-specific notices and independent mobile versioning.",
   "releaseNotesMr": "घरगुती किराणा यादी iPhone आणि iPad PWA v1.0.4 (Build 1) — मराठी ऑफलाइन-फर्स्ट वेब ॲप आणि प्लॅटफॉर्म-निहाय सूचना.",
   "publishedAt": "2026-12-22T04:35:00.000Z"

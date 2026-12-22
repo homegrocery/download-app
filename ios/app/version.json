@@ -2,5 +2,7 @@
   "version": "1.0.4",
   "build": 1,
   "platform": "ios-pwa",
-  "publishedAt": "2026-12-21T16:25:00.000Z"
+  "isMandatory": true,
+  "minSupportedVersion": "1.0.4",
+  "publishedAt": "2026-12-22T06:10:00.000Z"
 }
