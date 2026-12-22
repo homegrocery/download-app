@@ -3906,23 +3906,25 @@
     el.setAttribute('aria-modal', 'true');
     el.innerHTML =
       '<div class="ios-gate-card hg-oa-card">' +
-      '  <button type="button" class="ios-gate-close-x" id="hgOaCloseX" aria-label="Close">×</button>' +
+      '  <button type="button" class="bug-close-btn" id="hgOaCloseX" aria-label="Close">×</button>' +
       '  <div class="ios-gate-pill">OWNER ADMIN ACCESS</div>' +
-      '  <div class="ios-gate-icon" aria-hidden="true">' +
-      '    <svg viewBox="0 0 24 24" class="hg-os-svg" width="44" height="44" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '  <div class="ios-gate-icon is-match hg-oa-icon" aria-hidden="true">' +
+      '    <svg viewBox="0 0 24 24" class="hg-os-svg hg-os-glow-windows" width="52" height="52" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
       '      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' +
       '      <path d="M9 12l2 2 4-4"/>' +
       '    </svg>' +
       '  </div>' +
       '  <h3 class="ios-gate-title" id="hgOaTitle">Owner Admin Verification</h3>' +
-      '  <p class="ios-gate-sub" id="hgOaSub">Server verifies real Owner Admin credentials. Fake attempts are blocked &amp; logged by the bot.</p>' +
+      '  <p class="ios-gate-body" id="hgOaSub">Server verifies real Owner Admin credentials. Fake attempts are blocked &amp; logged by the bot.</p>' +
       '  <form id="hgOaForm" class="hg-oa-form" autocomplete="off">' +
       '    <input type="password" id="hgOaPin" class="hg-oa-input" inputmode="numeric" maxlength="10" placeholder="Enter Owner Admin PIN" required />' +
       '    <input type="text" id="hgOa2fa" class="hg-oa-input" inputmode="numeric" maxlength="8" placeholder="2FA / Backup Code (if enabled)" style="display:none;" />' +
       '    <div id="hgOaError" class="hg-oa-error" style="display:none;"></div>' +
       '    <div class="ios-gate-actions">' +
-      '      <button type="submit" id="hgOaSubmitBtn" class="ios-gate-btn-primary">Verify &amp; Unlock Admin Mode</button>' +
-      '      <button type="button" id="hgOaCloseBtn" class="ios-gate-btn-close">Close</button>' +
+      '      <button type="submit" id="hgOaSubmitBtn" class="shimmer-btn shimmer-btn-software ios-gate-primary">' +
+      '        <span>Verify &amp; Unlock Admin Mode</span>' +
+      '      </button>' +
+      '      <button type="button" id="hgOaCloseBtn" class="btn-glass ios-gate-close-btn">Close</button>' +
       '    </div>' +
       '  </form>' +
       '</div>';
@@ -3934,6 +3936,9 @@
       if (pinEl) pinEl.value = '';
     }
     el.addEventListener('click', function (ev) { if (ev.target === el) closeOa(); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && el.style.display === 'flex') closeOa();
+    });
     document.getElementById('hgOaCloseX').addEventListener('click', closeOa);
     document.getElementById('hgOaCloseBtn').addEventListener('click', closeOa);
 
