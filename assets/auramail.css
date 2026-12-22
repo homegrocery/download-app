@@ -4070,20 +4070,34 @@ html.aura-motion .aura-reveal-in {
   gap: 8px;
   padding: 7px 12px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.92);
-  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(56, 189, 248, 0.48);
   color: #e0f2fe;
   font-size: 12px;
   font-weight: 600;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(56, 189, 248, 0.08);
   backdrop-filter: blur(8px);
+  transform-origin: left bottom;
+}
+.hg-owner-admin-pill.is-entering {
+  animation: hgOaPillPopIn 0.36s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+.hg-owner-admin-pill.is-verifying {
+  border-color: rgba(251, 191, 36, 0.55);
 }
 .hg-oa-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: #3ddc84;
-  box-shadow: 0 0 8px rgba(61, 220, 132, 0.8);
+  box-shadow: 0 0 8px rgba(61, 220, 132, 0.85);
+  animation: hgOaDotPulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+.hg-owner-admin-pill.is-verifying .hg-oa-dot {
+  background: #fbbf24;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
+  animation: hgOaDotPulse 0.9s ease-in-out infinite;
 }
 #hgOwnerAdminExitBtn {
   border: 1px solid rgba(248, 113, 113, 0.45);
@@ -4094,6 +4108,27 @@ html.aura-motion .aura-reveal-in {
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+#hgOwnerAdminExitBtn:hover {
+  background: rgba(239, 68, 68, 0.3);
+  border-color: rgba(248, 113, 113, 0.75);
+  transform: translateY(-1px);
+}
+.hg-oa-card {
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.hg-oa-card.is-verifying {
+  border-color: rgba(56, 189, 248, 0.75);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58), 0 0 36px rgba(56, 189, 248, 0.2);
+}
+.hg-oa-card.is-success {
+  border-color: rgba(61, 220, 132, 0.82);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58), 0 0 42px rgba(61, 220, 132, 0.28);
+}
+.hg-oa-card.is-error {
+  border-color: rgba(248, 113, 113, 0.72);
+  animation: hgOaShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 .hg-oa-form {
   display: flex;
@@ -4103,7 +4138,98 @@ html.aura-motion .aura-reveal-in {
   width: 100%;
 }
 .hg-oa-icon {
-  margin-top: 6px;
+  position: relative;
+  margin: 6px auto 12px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hg-oa-icon::before,
+.hg-oa-icon::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+.hg-oa-card.is-verifying .hg-oa-icon::before {
+  opacity: 1;
+  border-top-color: #38bdf8;
+  border-right-color: rgba(56, 189, 248, 0.35);
+  animation: hgOaSpin 0.85s linear infinite;
+}
+.hg-oa-card.is-verifying .hg-oa-icon::after {
+  opacity: 1;
+  inset: -10px;
+  border-color: rgba(56, 189, 248, 0.38);
+  animation: hgOaPulseRing 1.35s ease-out infinite;
+}
+.hg-oa-card.is-success .hg-oa-icon {
+  animation: hgOaSuccessPop 0.42s cubic-bezier(0.22, 1.45, 0.36, 1) both;
+}
+.hg-oa-card.is-success .hg-oa-icon::after {
+  opacity: 1;
+  inset: -8px;
+  border-color: rgba(61, 220, 132, 0.65);
+  animation: hgOaPulseRing 0.9s ease-out both;
+}
+.hg-oa-shield-path {
+  transition: stroke 0.28s ease;
+}
+.hg-oa-card.is-success .hg-oa-shield-path {
+  stroke: #3ddc84;
+}
+.hg-oa-card.is-error .hg-oa-shield-path {
+  stroke: #f87171;
+}
+.hg-oa-check-path {
+  stroke-dasharray: 14;
+  stroke-dashoffset: 0;
+  transition: stroke 0.28s ease;
+}
+.hg-oa-card.is-verifying .hg-oa-check-path {
+  opacity: 0.35;
+}
+.hg-oa-card.is-success .hg-oa-check-path {
+  stroke: #3ddc84;
+  opacity: 1;
+  animation: hgOaCheckDraw 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hg-oa-card.is-error .hg-oa-check-path {
+  stroke: #f87171;
+}
+.hg-oa-spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  animation: hgOaSpin 0.72s linear infinite;
+  flex-shrink: 0;
+}
+.hg-oa-status-badge {
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 9px 12px;
+  text-align: center;
+  animation: bugViewSwitchIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hg-oa-status-badge.is-verifying {
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+}
+.hg-oa-status-badge.is-success {
+  color: #bbf7d0;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(61, 220, 132, 0.48);
 }
 .hg-oa-input {
   width: 100%;
@@ -4117,7 +4243,7 @@ html.aura-motion .aura-reveal-in {
   text-align: center;
   letter-spacing: 0.08em;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 .hg-oa-input::placeholder {
   color: rgba(148, 163, 184, 0.72);
@@ -4126,6 +4252,13 @@ html.aura-motion .aura-reveal-in {
 .hg-oa-input:focus {
   border-color: #38bdf8;
   box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+}
+.hg-oa-card.is-error .hg-oa-input {
+  border-color: rgba(248, 113, 113, 0.75);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+}
+.hg-oa-input.is-revealing {
+  animation: bugViewSwitchIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .hg-oa-card .ios-gate-actions {
   margin-top: 4px;
@@ -4139,9 +4272,14 @@ html.aura-motion .aura-reveal-in {
 }
 .hg-oa-card .ios-gate-primary {
   border: none;
+  transition: background 0.28s ease, opacity 0.2s ease, transform 0.18s ease;
+}
+.hg-oa-card .ios-gate-primary.is-success-btn {
+  background: linear-gradient(135deg, #16a34a, #22c55e) !important;
+  box-shadow: 0 10px 26px rgba(34, 197, 94, 0.38);
 }
 .hg-oa-card .ios-gate-primary:disabled {
-  opacity: 0.65;
+  opacity: 0.88;
   cursor: wait;
 }
 .hg-oa-error {
@@ -4152,5 +4290,55 @@ html.aura-motion .aura-reveal-in {
   border-radius: 12px;
   padding: 9px 12px;
   text-align: center;
+  animation: bugViewSwitchIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hgOaSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes hgOaPulseRing {
+  0% { transform: scale(0.88); opacity: 0.8; }
+  100% { transform: scale(1.24); opacity: 0; }
+}
+@keyframes hgOaCheckDraw {
+  0% { stroke-dashoffset: 14; opacity: 0.4; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes hgOaSuccessPop {
+  0% { transform: scale(0.82); }
+  55% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+@keyframes hgOaShake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-8px); }
+  36% { transform: translateX(8px); }
+  54% { transform: translateX(-5px); }
+  72% { transform: translateX(5px); }
+  88% { transform: translateX(-2px); }
+}
+@keyframes hgOaPillPopIn {
+  0% { opacity: 0; transform: translateY(18px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes hgOaDotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.86); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hg-owner-admin-pill.is-entering,
+  .hg-oa-dot,
+  .hg-oa-card.is-error,
+  .hg-oa-card.is-verifying .hg-oa-icon::before,
+  .hg-oa-card.is-verifying .hg-oa-icon::after,
+  .hg-oa-card.is-success .hg-oa-icon,
+  .hg-oa-card.is-success .hg-oa-icon::after,
+  .hg-oa-card.is-success .hg-oa-check-path,
+  .hg-oa-spinner,
+  .hg-oa-status-badge,
+  .hg-oa-error,
+  .hg-oa-input.is-revealing {
+    animation: none !important;
+  }
 }
 
