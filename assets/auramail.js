@@ -1863,7 +1863,10 @@
       // 1b. Live Sync Public Announcements with backend API
     startAnnouncementsRealtimeSync();
 
-    // 1c. Genuine Customer Reviews (Local Bot Verified) & iPhone PWA Gate Modal
+    // 1c. Restore Owner Admin session FIRST (before platform gate & DevTools listeners)
+    initOwnerAdminAccess();
+
+    // 1d. Genuine Customer Reviews (Local Bot Verified) & iPhone PWA Gate Modal
     initLiveReviewsSystem();
     initIosPwaGateModal();
     initLocalDevToolsGuard();
@@ -2571,12 +2574,7 @@
     }
   }
 
-  // Self-execute reliably whether DOM is ready or loading
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAuraMail);
-  } else {
-    initAuraMail();
-  }
+  // (initAuraMail runs at the bottom of the script after all state constants & modules are initialized)
 
   // ========================================================
   // COMPLAINT & BUG REPORT WINDOW CONTROLLER (LIVE SYNCED)
@@ -3826,6 +3824,30 @@
   var ownerAdminRetryTimer = null;
   var ownerAdminRetryStep = 0;
   var ownerAdminPillAnimated = false;
+  var ownerAdminInitialized = false;
+  var ownerAdminHeartbeatTimer = null;
+  var ownerAdminBotStatus = 'IDLE'; // 'IDLE' | 'SYNCING' | 'ACTIVE' | 'RETRYING'
+  var ownerAdminBotPages = 1;
+  var OWNER_ADMIN_HEARTBEAT_MS = 60000;
+
+  function stopOwnerAdminHeartbeat() {
+    if (ownerAdminHeartbeatTimer) {
+      clearInterval(ownerAdminHeartbeatTimer);
+      ownerAdminHeartbeatTimer = null;
+    }
+  }
+
+  function startOwnerAdminHeartbeat() {
+    if (ownerAdminHeartbeatTimer) return;
+    ownerAdminHeartbeatTimer = setInterval(function () {
+      if (!isValidTokenShape(ownerAdminToken)) {
+        stopOwnerAdminHeartbeat();
+        return;
+      }
+      if (document.hidden) return;
+      verifyOwnerAdminTokenWithServer(ownerAdminToken, { fromRestore: true, silent: true, heartbeat: true });
+    }, OWNER_ADMIN_HEARTBEAT_MS);
+  }
 
   function isValidTokenShape(tok) {
     return typeof tok === 'string' && tok.trim().length > 16;
@@ -3911,6 +3933,16 @@
     if (tokenToRevoke) {
       try {
         var apiBase = getApiBaseUrl();
+        var exitHeaders = {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + tokenToRevoke
+        };
+        fetch(apiBase + '/api/public/security/admin-bot-exit', {
+          method: 'POST',
+          headers: exitHeaders,
+          body: JSON.stringify({ page: window.location.pathname || '/' }),
+          keepalive: true
+        }).catch(function () {});
         fetch(apiBase + '/api/auth/logout', {
           method: 'POST',
           headers: { Authorization: 'Bearer ' + tokenToRevoke },
@@ -3918,6 +3950,8 @@
         }).catch(function () {});
       } catch (e) {}
     }
+    stopOwnerAdminHeartbeat();
+    ownerAdminBotStatus = 'IDLE';
     if (notifyText && typeof showToast === 'function') showToast(notifyText);
   }
 
@@ -3951,16 +3985,26 @@
       pill.classList.add('is-verifying');
       if (txt) {
         txt.textContent = currentLang === 'mr'
-          ? 'Admin Mode • सत्र तपासत आहे...'
-          : 'Admin Mode • Syncing session...';
+          ? '🛡️ Bot Monitor • सत्र तपासत आहे...'
+          : '🛡️ Bot Monitor • Syncing session...';
       }
+      pill.title = 'Website Guard Bot is verifying your Owner Admin session across this page.';
+    } else if (ownerAdminBotStatus === 'RETRYING') {
+      pill.classList.add('is-verifying');
+      if (txt) {
+        txt.textContent = currentLang === 'mr'
+          ? '🛡️ Bot Monitor • पुन्हा जोडत आहे (सत्र सुरू)'
+          : '🛡️ Bot Monitor • Reconnecting (Session Active)';
+      }
+      pill.title = 'Temporary network/server blip — your Owner session stays active while the bot reconnects.';
     } else {
       pill.classList.remove('is-verifying');
       if (txt) {
         txt.textContent = currentLang === 'mr'
-          ? 'Admin Mode • सर्व OS + लॉक बायपास • DevTools सुरू'
-          : 'Admin Mode • All OS + Lock Bypass • DevTools ON';
+          ? '🛡️ Bot ON • Admin Mode • सर्व पेजेस + DevTools सुरू'
+          : '🛡️ Bot ON • Admin Mode • All Pages + DevTools ON';
       }
+      pill.title = 'Owner Admin session monitored by Website Guard Bot (pages tracked: ' + ownerAdminBotPages + '). Active until you click Exit.';
     }
     pill.style.display = 'inline-flex';
     if (!ownerAdminPillAnimated) {
@@ -3988,8 +4032,11 @@
   async function verifyOwnerAdminTokenWithServer(token, opts) {
     if (!isValidTokenShape(token)) return false;
     var isRestore = Boolean(opts && opts.fromRestore);
+    var skipPillRender = Boolean(opts && opts.skipPillRender);
+    var useHeartbeat = Boolean(opts && opts.heartbeat);
+    var reqPath = useHeartbeat ? '/api/public/security/admin-bot-heartbeat' : '/api/public/security/verify-admin';
     try {
-      var res = await fetchApiWithFailover('/api/public/security/verify-admin', {
+      var res = await fetchApiWithFailover(reqPath, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -3997,13 +4044,29 @@
         },
         body: JSON.stringify({ page: window.location.pathname || '/' })
       });
+      // Graceful fallback if heartbeat route is still deploying
+      if (useHeartbeat && res && res.status === 404) {
+        res = await fetchApiWithFailover('/api/public/security/verify-admin', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: 'Bearer ' + token
+          },
+          body: JSON.stringify({ page: window.location.pathname || '/' })
+        });
+      }
       if (res && res.ok) {
         var json = await res.json().catch(function () { return {}; });
         if (json && json.isOwnerAdmin === true) {
           persistOwnerAdminSession(token, json.name || 'Owner Admin');
+          ownerAdminBotStatus = 'ACTIVE';
+          if (typeof json.pagesVisited === 'number' && json.pagesVisited > 0) {
+            ownerAdminBotPages = json.pagesVisited;
+          }
           devToolsShortcutFlag = false;
           hideDevToolsGuardModal();
-          renderOwnerAdminPill();
+          startOwnerAdminHeartbeat();
+          if (!skipPillRender) renderOwnerAdminPill();
           return true;
         }
       }
@@ -4016,11 +4079,13 @@
         );
         return false;
       }
-      // Transient 429 / 503 / 5xx — DO NOT wipe valid Owner session; retry in background
+      // Transient 429 / 503 / 5xx — DO NOT wipe valid Owner session; bot retries in background
       if (isRestore && ownerAdminToken === token) {
         verifiedOwnerAdmin = true;
         pendingOwnerAdminVerify = false;
-        renderOwnerAdminPill();
+        ownerAdminBotStatus = 'RETRYING';
+        startOwnerAdminHeartbeat();
+        if (!skipPillRender) renderOwnerAdminPill();
         scheduleOwnerAdminRetry(token);
       }
       return isRestore && ownerAdminToken === token;
@@ -4029,7 +4094,9 @@
       if (isRestore && ownerAdminToken === token) {
         verifiedOwnerAdmin = true;
         pendingOwnerAdminVerify = false;
-        renderOwnerAdminPill();
+        ownerAdminBotStatus = 'RETRYING';
+        startOwnerAdminHeartbeat();
+        if (!skipPillRender) renderOwnerAdminPill();
         scheduleOwnerAdminRetry(token);
       }
       return isRestore && ownerAdminToken === token;
@@ -4163,7 +4230,7 @@
           body: JSON.stringify(payload)
         });
         var json = await res.json().catch(function () { return {}; });
-        if (res.ok && json && json.data && json.data.requires2FA) {
+        if (res.ok && json && json.data && (json.data.requiresTotp || json.data.requires2FA || json.requiresTotp)) {
           ownerAdminTempToken = json.data.tempToken || null;
           setOaState('idle');
           var f2 = document.getElementById('hgOa2fa');
@@ -4183,7 +4250,8 @@
         }
         var tok = (json && json.data && json.data.token) || (json && json.token) || '';
         if (res.ok && tok) {
-          var ok = await verifyOwnerAdminTokenWithServer(tok, { fromRestore: false });
+          ownerAdminPillAnimated = false;
+          var ok = await verifyOwnerAdminTokenWithServer(tok, { fromRestore: false, skipPillRender: true });
           if (ok) {
             ownerAdminTempToken = null;
             setOaState('success');
@@ -4192,15 +4260,23 @@
               closeOa();
               renderOwnerAdminPill();
               if (typeof showToast === 'function') {
-                showToast(currentLang === 'mr' ? '🛡️ Owner Admin सक्रिय — सर्व OS, लॉक आणि DevTools सुरू!' : '🛡️ Owner Admin verified — All OS, Lock bypass & DevTools unlocked!');
+                showToast(currentLang === 'mr' ? '🛡️ Bot Monitor सुरू — सर्व पेजेस, लॉक आणि DevTools सक्रिय!' : '🛡️ Bot Monitor Active — All pages, Lock bypass & DevTools unlocked!');
               }
             }, waitMs);
             return;
           }
+          setOaState('error', currentLang === 'mr' ? 'सर्व्हर सत्र पडताळणी तात्पुरती अपयशी — कृपया पुन्हा प्रयत्न करा.' : 'Server session verification temporarily unavailable. Please retry.');
+          return;
         }
         // Failed login -> explicitly record FAKE_ADMIN_ATTEMPT signal on guard bot
-        sendGuardSignal('FAKE_ADMIN_ATTEMPT', 'invalid_admin_pin');
-        setOaState('error', (json && (json.error || json.message)) || 'Verification failed. Attempt logged by guard bot.');
+        if (res.status !== 429) {
+          sendGuardSignal('FAKE_ADMIN_ATTEMPT', 'invalid_admin_pin');
+        }
+        var errMsg = (json && (currentLang === 'mr' ? (json.errorMr || json.error || json.message) : (json.error || json.message))) ||
+          (res.status === 429
+            ? (currentLang === 'mr' ? 'खूप जास्त प्रयत्न. कृपया काही वेळाने पुन्हा प्रयत्न करा.' : 'Too many login attempts. Please wait a moment and retry.')
+            : 'Verification failed. Attempt logged by guard bot.');
+        setOaState('error', errMsg);
         var pinRetry = document.getElementById('hgOaPin');
         if (pinRetry) { pinRetry.focus(); pinRetry.select(); }
       } catch (err) {
@@ -4228,7 +4304,10 @@
   }
 
   function initOwnerAdminAccess() {
-    // 1. Restore persistent token immediately across all pages & tabs (no flash/race), then re-verify with backend
+    if (ownerAdminInitialized) return;
+    ownerAdminInitialized = true;
+
+    // 1. Restore persistent token immediately across all pages & tabs (no flash/race), then start Bot Monitor heartbeat
     var saved = readStoredOwnerAdminToken();
     if (saved) {
       var meta = readStoredOwnerAdminMeta();
@@ -4236,12 +4315,28 @@
       ownerAdminName = (meta && meta.name) || 'Owner Admin';
       pendingOwnerAdminVerify = true;
       verifiedOwnerAdmin = false;
+      ownerAdminBotStatus = 'SYNCING';
       ownerAdminPillAnimated = true; // Keep steady across page navigations without re-popping every click
       renderOwnerAdminPill();
-      verifyOwnerAdminTokenWithServer(saved, { fromRestore: true });
+      startOwnerAdminHeartbeat();
+      verifyOwnerAdminTokenWithServer(saved, { fromRestore: true, heartbeat: true });
     }
 
-    // 2. Cross-tab sync: clicking Exit in one tab immediately logs out ALL open tabs
+    // 2. Restore cleanly when browser uses Back/Forward cache (bfcache)
+    window.addEventListener('pageshow', function () {
+      var tok = readStoredOwnerAdminToken();
+      if (tok) {
+        ownerAdminToken = tok;
+        if (!verifiedOwnerAdmin) pendingOwnerAdminVerify = true;
+        renderOwnerAdminPill();
+        startOwnerAdminHeartbeat();
+        verifyOwnerAdminTokenWithServer(tok, { fromRestore: true, silent: true, heartbeat: true });
+      } else if (ownerAdminToken) {
+        clearOwnerAdminSession(null, { skipStorageClear: true });
+      }
+    });
+
+    // 3. Cross-tab sync: clicking Exit in one tab immediately logs out ALL open tabs
     window.addEventListener('storage', function (ev) {
       if (ev.key !== OWNER_ADMIN_STORAGE_KEY) return;
       if (!ev.newValue) {
@@ -4252,15 +4347,22 @@
       } else if (isValidTokenShape(ev.newValue) && ev.newValue !== ownerAdminToken) {
         ownerAdminToken = ev.newValue;
         pendingOwnerAdminVerify = true;
+        ownerAdminBotStatus = 'SYNCING';
         renderOwnerAdminPill();
-        verifyOwnerAdminTokenWithServer(ev.newValue, { fromRestore: true });
+        startOwnerAdminHeartbeat();
+        verifyOwnerAdminTokenWithServer(ev.newValue, { fromRestore: true, heartbeat: true });
       }
     });
 
-    // 3. Soft background freshness check on tab refocus (only if > 2 min since last verify)
+    // 4. Bot keep-alive check when tab becomes visible or regains focus
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && isValidTokenShape(ownerAdminToken) && Date.now() - ownerAdminLastVerifiedAt > 45000) {
+        verifyOwnerAdminTokenWithServer(ownerAdminToken, { fromRestore: true, silent: true, heartbeat: true });
+      }
+    });
     window.addEventListener('focus', function () {
-      if (isValidTokenShape(ownerAdminToken) && Date.now() - ownerAdminLastVerifiedAt > 120000) {
-        verifyOwnerAdminTokenWithServer(ownerAdminToken, { fromRestore: true, silent: true });
+      if (isValidTokenShape(ownerAdminToken) && Date.now() - ownerAdminLastVerifiedAt > 45000) {
+        verifyOwnerAdminTokenWithServer(ownerAdminToken, { fromRestore: true, silent: true, heartbeat: true });
       }
     });
 
@@ -4310,4 +4412,12 @@
     setReviewRating,
     submitUserReview
   };
+
+  // Self-execute reliably ONLY AFTER every state variable & module above is initialized
+  // (Prevents hoisted-undefined bug for OWNER_ADMIN_STORAGE_KEY, Bot Monitor & modals under <script defer>)
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAuraMail);
+  } else {
+    initAuraMail();
+  }
 })();
