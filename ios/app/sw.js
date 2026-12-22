@@ -1,5 +1,5 @@
-/* Home Grocery iOS PWA Service Worker (hg-ios-pwa-v1.0.4-b1) */
-const CACHE_NAME = "hg-ios-pwa-v1.0.4-b1";
+﻿/* Home Grocery iOS PWA Service Worker (hg-ios-pwa-v1.0.4-b2) */
+const CACHE_NAME = "hg-ios-pwa-v1.0.4-b2";
 const SHELL_ASSETS = [
   "./",
   "./brand/apple-touch-icon.png",
@@ -13,18 +13,18 @@ const SHELL_ASSETS = [
   "./version.json",
   "./assets/__vite-browser-external-BIHI7g3E.js",
   "./assets/html2canvas.esm-BfxBtG_O.js",
-  "./assets/index.es-COxtB_h-.js",
-  "./assets/index-C2QbsBpz.css",
-  "./assets/index-DCqnHHln.js",
-  "./assets/jspdf.es.min-CN9_X3bo.js",
+  "./assets/index.es-BgQrX1SK.js",
+  "./assets/index-DTDUjQ65.js",
+  "./assets/index-gL7Ykd88.css",
+  "./assets/jspdf.es.min-BoHYRoDH.js",
   "./assets/purify.es-BwoZCkIS.js",
   "./assets/vendor_firebase-p0jBbKf6.js",
   "./assets/vendor_react-DnQQq7lD.js",
-  "./assets/web-BFGqaOvP.js",
-  "./assets/web-CP3d4Koy.js",
-  "./assets/web-Cuv1PIeZ.js",
-  "./assets/web-Dpr_3pFg.js",
-  "./assets/web-l8enIx24.js"
+  "./assets/web-Bah0PsEJ.js",
+  "./assets/web-BilYOBs7.js",
+  "./assets/web-CNDavLSa.js",
+  "./assets/web-DsDC_xYE.js",
+  "./assets/web-nKU-X-TO.js"
 ];
 
 self.addEventListener('install', (event) => {
