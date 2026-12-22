@@ -16,6 +16,106 @@
   const isSearchCrawler = Boolean(window.__hgIsSearchCrawler) ||
     /googlebot|google-inspectiontool|adsbot-google|apis-google|mediapartners-google|storebot-google|bingbot|bingpreview|msnbot|applebot|duckduckbot|baiduspider|yandexbot|slurp|oai-searchbot|gptbot|chatgpt-user|claudebot|perplexitybot|twitterbot|facebookexternalhit|whatsapp|telegrambot|linkedinbot/i.test((navigator && navigator.userAgent) || '');
 
+  // Theme Engine: 'system' | 'dark' | 'light' (persisted in localStorage)
+  const THEME_STORAGE_KEY = 'hg_site_theme';
+  let currentThemeMode = 'system';
+  try {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'system') {
+      currentThemeMode = savedTheme;
+    }
+  } catch (e) {}
+
+  function resolveEffectiveTheme(mode) {
+    if (mode === 'light') return 'light';
+    if (mode === 'dark') return 'dark';
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        return 'light';
+      }
+    } catch (e) {}
+    return 'dark';
+  }
+
+  function applyTheme(mode) {
+    currentThemeMode = (mode === 'light' || mode === 'dark' || mode === 'system') ? mode : 'system';
+    const effective = resolveEffectiveTheme(currentThemeMode);
+    document.documentElement.setAttribute('data-hg-theme', effective);
+    document.documentElement.setAttribute('data-hg-theme-mode', currentThemeMode);
+    if (document.body) {
+      document.body.setAttribute('data-hg-theme', effective);
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', effective === 'light' ? '#f4f7fb' : '#01050a');
+    }
+    try { localStorage.setItem(THEME_STORAGE_KEY, currentThemeMode); } catch (e) {}
+    updateThemeToggleUi(effective);
+  }
+
+  function updateThemeToggleUi(effective) {
+    const eff = effective || resolveEffectiveTheme(currentThemeMode);
+    const icon = currentThemeMode === 'system' ? '🖥️' : (eff === 'light' ? '☀️' : '🌙');
+    const label = currentThemeMode === 'system'
+      ? (currentLang === 'mr' ? 'सिस्टम' : 'System')
+      : (eff === 'light' ? (currentLang === 'mr' ? 'पांढरा' : 'White') : (currentLang === 'mr' ? 'डार्क' : 'Dark'));
+    document.querySelectorAll('.hg-theme-toggle-btn').forEach((btn) => {
+      const icoEl = btn.querySelector('.hg-theme-badge');
+      const txtEl = btn.querySelector('.hg-theme-text');
+      if (icoEl) icoEl.textContent = icon;
+      if (txtEl) txtEl.textContent = label;
+      btn.setAttribute('title', 'Theme: ' + currentThemeMode + ' (Click to switch System / White / Dark)');
+    });
+  }
+
+  function cycleThemeMode() {
+    const order = ['system', 'light', 'dark'];
+    const idx = order.indexOf(currentThemeMode);
+    const next = order[(idx + 1) % order.length];
+    applyTheme(next);
+    const eff = resolveEffectiveTheme(next);
+    const msg = next === 'system'
+      ? (currentLang === 'mr' ? '🖥️ सिस्टम थीम सुरू (' + (eff === 'light' ? 'White' : 'Dark') + ')' : '🖥️ System theme active (' + eff + ')')
+      : (next === 'light' ? (currentLang === 'mr' ? '☀️ White थीम सुरू' : '☀️ White / Light theme active') : (currentLang === 'mr' ? '🌙 Dark थीम सुरू' : '🌙 Dark Cyber theme active'));
+    showToast(msg);
+  }
+
+  function initThemeSwitcherUi() {
+    applyTheme(currentThemeMode);
+    const navActions = document.querySelector('.site-nav .nav-actions');
+    if (navActions && !document.getElementById('hgThemeToggleBtn')) {
+      const btn = document.createElement('button');
+      btn.id = 'hgThemeToggleBtn';
+      btn.type = 'button';
+      btn.className = 'hg-theme-toggle-btn';
+      btn.setAttribute('aria-label', 'Switch Theme (System / White / Dark)');
+      btn.innerHTML = '<span class="hg-theme-badge">🖥️</span><span class="hg-theme-text">System</span>';
+      btn.addEventListener('click', cycleThemeMode);
+      const langBtn = document.getElementById('langToggleBtn');
+      if (langBtn && langBtn.parentNode === navActions) {
+        navActions.insertBefore(btn, langBtn);
+      } else {
+        navActions.insertBefore(btn, navActions.firstChild);
+      }
+      updateThemeToggleUi();
+    }
+    try {
+      if (window.matchMedia) {
+        const mq = window.matchMedia('(prefers-color-scheme: light)');
+        const onSysChange = () => {
+          if (currentThemeMode === 'system') applyTheme('system');
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onSysChange);
+        else if (mq.addListener) mq.addListener(onSysChange);
+      }
+    } catch (e) {}
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === THEME_STORAGE_KEY && ev.newValue) {
+        applyTheme(ev.newValue);
+      }
+    });
+  }
+
   // State: Default strictly to Marathi ('mr')
   let currentLang = 'mr';
   try {
@@ -1887,6 +1987,7 @@
       const label = toggleBtn.querySelector('.lang-text');
       if (label) label.textContent = dict.langBtn;
     }
+    updateThemeToggleUi();
   }
 
   // Toggle Language Handler
@@ -1899,7 +2000,8 @@
 
   // Setup DOM Interactions - Safe for synchronous or deferred execution
   function initAuraMail() {
-    // 1. Initial Language Apply & Platform Sync
+    // 1. Initial Theme, Language Apply & Platform Sync
+    initThemeSwitcherUi();
     selectPlatform(currentPlatform);
     applyLanguage(currentLang);
     updateHeroTelemetryHud();
