@@ -5335,4 +5335,310 @@ html[data-hg-theme="light"] .sha-box a[style*="#6ee7b7"] {
   }
 }
 
+/* ================================================================
+   COMPLETE A-TO-Z PURE WHITE MODE OVERRIDES (v=20261223d)
+   Every card, section, banner, toast, popup, modal & widget is
+   strictly white/light when html[data-hg-theme="light"] is active.
+   DARK MODE IS 100% UNTOUCHED.
+   ================================================================ */
+html[data-hg-theme="light"],
+html[data-hg-theme="light"] body {
+  background: #f8fafc !important;
+  background-image: none !important;
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .site-nav,
+html[data-hg-theme="light"] .mobile-drawer {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+html[data-hg-theme="light"] .site-nav a,
+html[data-hg-theme="light"] .nav-brand span,
+html[data-hg-theme="light"] .mobile-drawer a,
+html[data-hg-theme="light"] .mobile-menu-btn {
+  color: #0f172a !important;
+}
+
+/* Core Cards & Sections (including media-query parity) */
+html[data-hg-theme="light"] .stat-card,
+html[data-hg-theme="light"] .bento-card,
+html[data-hg-theme="light"] .portal-card,
+html[data-hg-theme="light"] .topic-card,
+html[data-hg-theme="light"] .step-card,
+html[data-hg-theme="light"] .workflow-step,
+html[data-hg-theme="light"] .faq-item,
+html[data-hg-theme="light"] .review-card,
+html[data-hg-theme="light"] .review-card-live,
+html[data-hg-theme="light"] .review-empty-card,
+html[data-hg-theme="light"] .download-hub-card,
+html[data-hg-theme="light"] .download-qr-card,
+html[data-hg-theme="light"] .win-edition-row,
+html[data-hg-theme="light"] .win-edition-card {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #0f172a !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+}
+html[data-hg-theme="light"] .workflow-section {
+  background: #f1f5f9 !important;
+}
+html[data-hg-theme="light"] .bento-preview-widget {
+  background: #f8fafc !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .site-footer {
+  background: #f1f5f9 !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.1) !important;
+  color: #334155 !important;
+}
+
+/* Windows Arch Selector Bar & iOS Back Pill */
+html[data-hg-theme="light"] .win-arch-bar {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05) !important;
+}
+html[data-hg-theme="light"] .win-arch-label {
+  color: #334155 !important;
+}
+html[data-hg-theme="light"] .win-detected-badge {
+  background: rgba(16, 185, 129, 0.14) !important;
+  color: #047857 !important;
+  border-color: rgba(5, 150, 105, 0.35) !important;
+}
+html[data-hg-theme="light"] .win-arch-pill {
+  background: #f1f5f9 !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .win-arch-pill:hover {
+  background: #e2e8f0 !important;
+}
+html[data-hg-theme="light"] .win-arch-pill.active {
+  background: #0284c7 !important;
+  border-color: #0284c7 !important;
+  color: #ffffff !important;
+}
+html[data-hg-theme="light"] .ios-back-pill {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .ios-back-pill:hover {
+  background: #f1f5f9 !important;
+  border-color: #0284c7 !important;
+}
+
+/* Light-Theme Clean Device Mockups (no black boxes in White Mode) */
+html[data-hg-theme="light"] .mockup-device-frame,
+html[data-hg-theme="light"] .phone-frame {
+  background: linear-gradient(145deg, #ffffff, #e2e8f0) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14) !important;
+}
+html[data-hg-theme="light"] .phone-speaker-notch {
+  background: #cbd5e1 !important;
+}
+html[data-hg-theme="light"] .mockup-inner-screen,
+html[data-hg-theme="light"] .phone-screen {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  --text-white: #0f172a;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+}
+html[data-hg-theme="light"] .mockup-budget-card {
+  background: linear-gradient(135deg, #e0f2fe, #ecfdf5) !important;
+  border-color: rgba(2, 132, 199, 0.25) !important;
+}
+html[data-hg-theme="light"] .phone-screen .mockup-title-text,
+html[data-hg-theme="light"] .phone-screen .budget-values,
+html[data-hg-theme="light"] .phone-screen .item-name,
+html[data-hg-theme="light"] .phone-screen .item-price {
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .phone-screen .budget-label,
+html[data-hg-theme="light"] .phone-screen .item-qty,
+html[data-hg-theme="light"] .phone-screen .mockup-action-pill {
+  color: #475569 !important;
+}
+
+/* Toast, Status Banners, Install Banner & Corner Owner Button */
+html[data-hg-theme="light"] .toast {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+  box-shadow: 0 14px 38px rgba(15, 23, 42, 0.16) !important;
+}
+html[data-hg-theme="light"] .dl-lock-banner,
+html[data-hg-theme="light"] .review-feedback-banner {
+  background: #fff7ed !important;
+  border-color: rgba(234, 88, 12, 0.35) !important;
+  color: #9a3412 !important;
+}
+html[data-hg-theme="light"] .dl-lock-banner-title {
+  color: #9a3412 !important;
+}
+html[data-hg-theme="light"] .dl-lock-banner-reason {
+  color: #7c2d12 !important;
+}
+html[data-hg-theme="light"] #hg-ios-install-banner > div {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.14) !important;
+}
+html[data-hg-theme="light"] #hg-ios-install-banner small {
+  color: #475569 !important;
+}
+html[data-hg-theme="light"] #hg-ios-install-banner button {
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .hg-owner-corner-btn:hover {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #0369a1 !important;
+}
+
+/* Modal Backdrops — Bright Frosted White Veil (no black screen overlay) */
+html[data-hg-theme="light"] .dl-modal-backdrop,
+html[data-hg-theme="light"] .bug-modal-backdrop,
+html[data-hg-theme="light"] .ios-gate-backdrop,
+html[data-hg-theme="light"] .hg-oa-backdrop,
+html[data-hg-theme="light"] .dt-guard-backdrop {
+  background: rgba(241, 245, 249, 0.78) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+/* Download Modal (#downloadModal) — Every Inner Element White/Light */
+html[data-hg-theme="light"] .dl-modal-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(2, 132, 199, 0.25) !important;
+  color: #0f172a !important;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18) !important;
+}
+html[data-hg-theme="light"] .dl-modal-header {
+  background: #f8fafc !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+}
+html[data-hg-theme="light"] .dl-meta-pill-box,
+html[data-hg-theme="light"] .dl-meta-item,
+html[data-hg-theme="light"] .dl-progress-container,
+html[data-hg-theme="light"] .dl-checksum-card,
+html[data-hg-theme="light"] .dl-cs-row,
+html[data-hg-theme="light"] .dl-install-guide {
+  background: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .dl-meta-label,
+html[data-hg-theme="light"] .dl-cs-label,
+html[data-hg-theme="light"] .dl-progress-footer,
+html[data-hg-theme="light"] .dl-guide-content ol,
+html[data-hg-theme="light"] .dl-status-label {
+  color: #334155 !important;
+}
+html[data-hg-theme="light"] .dl-meta-val,
+html[data-hg-theme="light"] .dl-cs-hash,
+html[data-hg-theme="light"] .dl-guide-content h4,
+html[data-hg-theme="light"] .dl-progress-percent {
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .dl-cs-hash.text-cyan {
+  color: #0369a1 !important;
+}
+html[data-hg-theme="light"] .dl-step-indicator {
+  background: #f1f5f9 !important;
+  border-color: rgba(15, 23, 42, 0.18) !important;
+  color: #334155 !important;
+}
+html[data-hg-theme="light"] .dl-step-line {
+  background: #cbd5e1 !important;
+}
+html[data-hg-theme="light"] .dl-progress-track {
+  background: #e2e8f0 !important;
+}
+html[data-hg-theme="light"] .dl-btn-cancel {
+  background: #f1f5f9 !important;
+  border: 1px solid rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .dl-btn-cancel:hover {
+  background: #e2e8f0 !important;
+}
+html[data-hg-theme="light"] .dl-verdict-badge {
+  background: rgba(16, 185, 129, 0.14) !important;
+  color: #047857 !important;
+  border-color: rgba(5, 150, 105, 0.35) !important;
+}
+
+/* Bug Report Modal (#bugReportModal) — Every Inner Element White/Light */
+html[data-hg-theme="light"] .bug-modal-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(2, 132, 199, 0.25) !important;
+  color: #0f172a !important;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18) !important;
+}
+html[data-hg-theme="light"] .bug-team-highlight {
+  background: #fffbeb !important;
+  border: 1px solid rgba(217, 119, 6, 0.32) !important;
+  color: #92400e !important;
+}
+html[data-hg-theme="light"] .bug-field label {
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .bug-input,
+html[data-hg-theme="light"] .bug-textarea {
+  background: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.18) !important;
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .bug-error-box {
+  background: #fef2f2 !important;
+  border-color: rgba(220, 38, 38, 0.32) !important;
+  color: #b91c1c !important;
+}
+html[data-hg-theme="light"] .bug-success-card,
+html[data-hg-theme="light"] .bug-ticket-box {
+  background: #f0fdf4 !important;
+  border-color: rgba(22, 163, 74, 0.32) !important;
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .bug-success-badge {
+  background: rgba(22, 163, 74, 0.14) !important;
+  color: #15803d !important;
+}
+html[data-hg-theme="light"] .bug-ticket-label {
+  color: #475569 !important;
+}
+html[data-hg-theme="light"] .bug-ticket-code {
+  color: #047857 !important;
+}
+html[data-hg-theme="light"] .bug-direct-contact a {
+  color: #0369a1 !important;
+}
+
+/* iOS Gate, DevTools Guard & Owner Admin Popups */
+html[data-hg-theme="light"] .ios-gate-card,
+html[data-hg-theme="light"] .hg-oa-card,
+html[data-hg-theme="light"] .dt-guard-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(2, 132, 199, 0.28) !important;
+  color: #0f172a !important;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18) !important;
+}
+html[data-hg-theme="light"] .ios-gate-card h3,
+html[data-hg-theme="light"] .hg-oa-card h3,
+html[data-hg-theme="light"] .dt-guard-card h3 {
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .ios-gate-card p,
+html[data-hg-theme="light"] .hg-oa-card p,
+html[data-hg-theme="light"] .dt-guard-card p {
+  color: #334155 !important;
+}
+
+
 
