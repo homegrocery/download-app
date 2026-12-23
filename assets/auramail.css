@@ -5312,4 +5312,27 @@ html[data-hg-theme="light"] .qr-caption code {
   color: #0f172a !important;
 }
 
+/* Final Polish Fixes (v=20261223c): Base .enc-chip, .sha-box links, mobile <=900px bg/nav */
+html[data-hg-theme="light"] .enc-chip {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(5, 150, 105, 0.36) !important;
+  color: #065f46 !important;
+}
+html[data-hg-theme="light"] .sha-box a[style*="#67e8f9"] {
+  color: #0369a1 !important;
+}
+html[data-hg-theme="light"] .sha-box a[style*="#6ee7b7"] {
+  color: #047857 !important;
+}
+@media (max-width: 900px) {
+  html[data-hg-theme="light"] body {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+  }
+  html[data-hg-theme="light"] .site-nav {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-bottom-color: rgba(15, 23, 42, 0.1) !important;
+  }
+}
+
 
