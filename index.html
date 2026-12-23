@@ -328,7 +328,7 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" /></noscript>
 
     <!-- AuraMail Theme Stylesheet -->
-    <link rel="stylesheet" href="./assets/auramail.css?v=20261222k" />
+    <link rel="stylesheet" href="./assets/auramail.css?v=20261223a" />
   </head>
   <body data-hg-page="home">
     <!-- Background Cosmic Aura Mesh (AuraMail Signature) -->
@@ -944,23 +944,23 @@
           </div>
 
           <!-- Rating Submission Form Box -->
-          <div style="position: relative; background: rgba(23, 37, 84, 0.6); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 16px; padding: 30px; max-width: 700px; margin: 0 auto; text-align: center;">
+          <div class="hg-review-form-box">
             <button type="button" id="reviewCloseTopBtn" class="bug-close-btn" aria-label="Close Review Form" title="Close" style="display: none; top: 14px; right: 14px;">×</button>
-            <h3 style="margin-bottom: 12px; color: white;" data-i18n="revFormTitle">तुमचा अनुभव शेअर करा</h3>
-            <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px;" data-i18n="revFormDesc">आम्ही बनावट रेटिंग्स वापरत नाही. आपले खरे मत नोंदवा जेणेकरून ॲप अधिक सुधारता येईल.</p>
+            <h3 class="hg-review-form-title" data-i18n="revFormTitle">तुमचा अनुभव शेअर करा</h3>
+            <p class="hg-review-form-desc" data-i18n="revFormDesc">आम्ही बनावट रेटिंग्स वापरत नाही. आपले खरे मत नोंदवा जेणेकरून ॲप अधिक सुधारता येईल.</p>
             <div id="userRatingStars" style="font-size: 2rem; color: #475569; cursor: pointer; margin-bottom: 16px;">
               <span role="button" tabindex="0" aria-label="1 star">★</span><span role="button" tabindex="0" aria-label="2 stars">★</span><span role="button" tabindex="0" aria-label="3 stars">★</span><span role="button" tabindex="0" aria-label="4 stars">★</span><span role="button" tabindex="0" aria-label="5 stars">★</span>
             </div>
             <div id="ratingFormContainer" style="display: none; flex-direction: column; gap: 12px; max-width: 500px; margin: 0 auto;">
               <!-- Hidden honeypot field for local anti-spam bot -->
               <input type="text" id="reviewerWebsite" name="website" tabindex="-1" autocomplete="off" style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true" />
-              <input type="text" id="reviewerName" class="bug-input" data-i18n-placeholder="revNamePh" placeholder="तुमचे नाव" maxlength="60" style="padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid #334155; color: white;" />
-              <select id="reviewerPlatform" class="bug-input" style="padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid #334155; color: white;">
+              <input type="text" id="reviewerName" class="bug-input hg-review-input" data-i18n-placeholder="revNamePh" placeholder="तुमचे नाव" maxlength="60" />
+              <select id="reviewerPlatform" class="bug-input hg-review-input">
                 <option value="IOS" data-i18n="revPlatformIos">iPhone Safari PWA</option>
                 <option value="ANDROID" data-i18n="revPlatformAndroid">Android APK</option>
                 <option value="WINDOWS" data-i18n="revPlatformWindows">Windows PC Software</option>
               </select>
-              <textarea id="reviewerComment" class="bug-input" rows="3" data-i18n-placeholder="revCommentPh" placeholder="तुमचा खरा अभिप्राय लिहा (किमान १० अक्षरे)..." maxlength="500" style="padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid #334155; color: white;"></textarea>
+              <textarea id="reviewerComment" class="bug-input hg-review-input" rows="3" data-i18n-placeholder="revCommentPh" placeholder="तुमचा खरा अभिप्राय लिहा (किमान १० अक्षरे)..." maxlength="500"></textarea>
               <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
                 <button type="button" id="reviewSubmitBtn" class="shimmer-btn" style="flex: 1; min-width: 180px; justify-content: center;" data-i18n="revSubmitBtn">अभिप्राय सबमिट करा</button>
                 <button type="button" id="reviewCancelBtn" class="btn-glass" style="padding: 12px 22px; justify-content: center; cursor: pointer;" data-i18n="revCloseBtn">बंद करा</button>
@@ -972,26 +972,26 @@
       </section>
 
       <!-- TRANSPARENCY, INDEPENDENT VERIFICATION & FREE UTILITY STATEMENT -->
-      <section class="security-assurance-section" style="padding: 60px 0; background: #070b14;">
+      <section class="security-assurance-section">
         <div class="container">
-          <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(23, 37, 84, 0.8)); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 20px; padding: 40px; text-align: center; max-width: 900px; margin: 0 auto;">
+          <div class="hg-sec-card">
             <div style="font-size: 3rem; margin-bottom: 16px;">🛡️</div>
-            <h2 style="color: #34d399; margin-bottom: 16px;" data-i18n="secTitle">पूर्णपणे मोफत ऑफलाइन युटिलिटी ॲप (ई-कॉमर्स दुकान नाही)</h2>
-            <p style="color: #cbd5e1; font-size: 1.02rem; line-height: 1.65; margin-bottom: 24px;" data-i18n="secDesc">
+            <h2 class="hg-sec-title" data-i18n="secTitle">पूर्णपणे मोफत ऑफलाइन युटिलिटी ॲप (ई-कॉमर्स दुकान नाही)</h2>
+            <p class="hg-sec-desc" data-i18n="secDesc">
               Home Grocery हे कोणतेही ऑनलाइन किराणा विक्रीचे दुकान नाही. आम्ही कोणत्याही वस्तू विकत नाही, कोणतेही पेमेंट/कार्ड/UPI तपशील विचारत नाही आणि यात शून्य जाहिराती आहेत. सुरक्षिततेची खात्री करण्यासाठी खालील अधिकृत VirusTotal व Google Safe Browsing लिंक स्वतः तपासा.
             </p>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; text-align: left; margin-bottom: 24px;">
-              <div style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06);">
-                <span style="color: #34d399; font-weight: bold;" data-i18n="secCard1Title">🚫 कोणतेही पेमेंट किंवा विक्री नाही</span>
-                <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 6px;" data-i18n="secCard1Desc">हे फक्त घरातील किराणा यादी व बजेट ठेवण्याचे मोफत साधन आहे — कार्ड, UPI किंवा बँक माहिती कधीही मागितली जात नाही.</p>
+              <div class="hg-sec-subcard">
+                <span class="hg-sec-subcard-title" data-i18n="secCard1Title">🚫 कोणतेही पेमेंट किंवा विक्री नाही</span>
+                <p class="hg-sec-subcard-desc" data-i18n="secCard1Desc">हे फक्त घरातील किराणा यादी व बजेट ठेवण्याचे मोफत साधन आहे — कार्ड, UPI किंवा बँक माहिती कधीही मागितली जात नाही.</p>
               </div>
-              <div style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06);">
-                <span style="color: #34d399; font-weight: bold;" data-i18n="secCard2Title">🛡️ SHA-256 व VirusTotal पडताळणी</span>
-                <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 6px;" data-i18n="secCard2Desc">प्रत्येक अधिकृत APK व .exe फाईलचा SHA-256 चेकसम जाहीर केला जातो, जो तुम्ही स्वतः VirusTotal वर तपासू शकता.</p>
+              <div class="hg-sec-subcard">
+                <span class="hg-sec-subcard-title" data-i18n="secCard2Title">🛡️ SHA-256 व VirusTotal पडताळणी</span>
+                <p class="hg-sec-subcard-desc" data-i18n="secCard2Desc">प्रत्येक अधिकृत APK व .exe फाईलचा SHA-256 चेकसम जाहीर केला जातो, जो तुम्ही स्वतः VirusTotal वर तपासू शकता.</p>
               </div>
-              <div style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06);">
-                <span style="color: #34d399; font-weight: bold;" data-i18n="secCard3Title">🔒 १००% ऑफलाइन व शून्य जाहिराती</span>
-                <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 6px;" data-i18n="secCard3Desc">तुमचा डेटा तुमच्या स्वतःच्या डिव्हाइसवर सुरक्षित राहतो. कोणतीही थर्ड-पार्टी जाहिरात किंवा ट्रॅकिंग नाही.</p>
+              <div class="hg-sec-subcard">
+                <span class="hg-sec-subcard-title" data-i18n="secCard3Title">🔒 १००% ऑफलाइन व शून्य जाहिराती</span>
+                <p class="hg-sec-subcard-desc" data-i18n="secCard3Desc">तुमचा डेटा तुमच्या स्वतःच्या डिव्हाइसवर सुरक्षित राहतो. कोणतीही थर्ड-पार्टी जाहिरात किंवा ट्रॅकिंग नाही.</p>
               </div>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px;">
@@ -999,7 +999,7 @@
               <a href="https://transparencyreport.google.com/safe-browsing/search?url=https://homegrocery.online" target="_blank" rel="noopener noreferrer" class="btn-glass" style="font-size: 0.84rem; padding: 10px 16px;" data-i18n="secBtnSafeBrowsing">🛡️ Google Safe Browsing तपासा ↗</a>
               <a href="./terms/" class="btn-glass" style="font-size: 0.84rem; padding: 10px 16px;" data-i18n="secBtnTerms">📜 वापर अटी व पारदर्शकता ↗</a>
             </div>
-            <div style="color: #93c5fd; font-weight: 600; font-size: 0.92rem;">
+            <div class="hg-sec-dev">
               Developer: Santosh Koli (Independent Indian Software Developer) | Official Domain: homegrocery.online
             </div>
           </div>
@@ -1155,7 +1155,7 @@
           <div>
             <h3 class="footer-col-title" data-i18n="footerCol3">सपोर्ट व संपर्क</h3>
             <ul class="footer-links">
-              <li style="color: #cbd5e1; font-weight: 600;" data-i18n="footerDev">संतोष कोळी (Santosh Koli)</li>
+              <li class="hg-footer-dev" data-i18n="footerDev">संतोष कोळी (Santosh Koli)</li>
               <li>
                 <a href="#report-bug" id="supportMailLink" rel="noopener noreferrer" style="color: var(--accent-cyan-light); white-space: nowrap; font-size: 0.86rem; text-decoration: underline; display: inline-flex; align-items: center; gap: 6px;">
                   <span>📩</span> <span data-i18n="footerContactUs">Contact Us (संपर्क करा)</span> <span style="font-size: 0.75rem;">↗</span>
@@ -1481,6 +1481,6 @@
     </noscript>
 
     <!-- AuraMail Interactive Script -->
-    <script src="./assets/auramail.js?v=20261222k" defer></script>
+    <script src="./assets/auramail.js?v=20261223a" defer></script>
   </body>
 </html>

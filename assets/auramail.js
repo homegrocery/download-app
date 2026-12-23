@@ -3243,8 +3243,8 @@
       gridEl.innerHTML = `
         <div class="portal-card review-empty-card">
           <div style="font-size:2rem;margin-bottom:8px;">💬</div>
-          <h3 style="color:#ffffff;font-size:1.05rem;margin-bottom:6px;">${escapeReviewHtml(dict.revEmptyTitle)}</h3>
-          <p style="color:#94a3b8;font-size:0.9rem;margin:0;max-width:520px;">${escapeReviewHtml(dict.revEmptyDesc)}</p>
+          <h3 class="review-empty-title">${escapeReviewHtml(dict.revEmptyTitle)}</h3>
+          <p class="review-empty-desc">${escapeReviewHtml(dict.revEmptyDesc)}</p>
         </div>
       `;
       return;
@@ -3265,7 +3265,7 @@
             <span class="review-score-badge">${Number(rev.rating).toFixed(1)} / 5.0</span>
           </div>
           <div style="color:#fbbf24;font-size:1.1rem;letter-spacing:1px;">${renderStarsText(rev.rating)}</div>
-          <p style="font-size:0.92rem;color:#e2e8f0;line-height:1.55;margin:0;">"${escapeReviewHtml(rev.comment)}"</p>
+          <p class="review-card-comment">"${escapeReviewHtml(rev.comment)}"</p>
           <div class="review-card-footer">
             <span>— ${escapeReviewHtml(rev.name)}${dateStr ? ` • ${escapeReviewHtml(dateStr)}` : ''}</span>
             ${rev.verifiedByBot ? `<span class="review-bot-pill">${escapeReviewHtml(dict.revVerifiedBot)}</span>` : ''}

@@ -4838,3 +4838,329 @@ html[data-hg-theme="light"] .bug-highlight-text {
   color: #b45309 !important;
 }
 
+/* ================================================================
+   COMPREHENSIVE DARK / LIGHT PARITY FOR INLINE-STYLED SECTIONS
+   (Reviews, Security Assurance, Software Banner, Footer, Privacy, Terms)
+   ================================================================ */
+.hg-footer-dev {
+  color: #cbd5e1;
+  font-weight: 600;
+}
+html[data-hg-theme="light"] .hg-footer-dev {
+  color: #0f172a !important;
+}
+
+.hg-copy-email-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+html[data-hg-theme="light"] .hg-copy-email-btn {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.2);
+  color: #0f172a;
+}
+
+/* Software Page Detected OS Banner */
+.win-detected-prefix {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6ee7b7;
+  font-weight: 800;
+}
+.win-detected-sysname {
+  color: #ffffff;
+  font-size: 1rem;
+}
+html[data-hg-theme="light"] .win-detected-prefix,
+html[data-hg-theme="light"] [data-i18n="swDetectedPrefix"] {
+  color: #047857 !important;
+}
+html[data-hg-theme="light"] .win-detected-sysname,
+html[data-hg-theme="light"] #winDetectedSysName {
+  color: #0f172a !important;
+}
+
+/* Reviews Form & Live Review Cards */
+.hg-review-form-box {
+  position: relative;
+  background: rgba(23, 37, 84, 0.6);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+.hg-review-form-title {
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+.hg-review-form-desc {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+.hg-review-input {
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid #334155;
+  color: #ffffff;
+}
+.review-empty-title {
+  color: #ffffff;
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+.review-empty-desc {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin: 0;
+  max-width: 520px;
+}
+.review-card-comment {
+  font-size: 0.92rem;
+  color: #e2e8f0;
+  line-height: 1.55;
+  margin: 0;
+}
+html[data-hg-theme="light"] .hg-review-form-box {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(2, 132, 199, 0.28);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+html[data-hg-theme="light"] .hg-review-form-title,
+html[data-hg-theme="light"] .review-empty-title {
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .hg-review-form-desc,
+html[data-hg-theme="light"] .review-empty-desc {
+  color: #475569 !important;
+}
+html[data-hg-theme="light"] .hg-review-input {
+  background: #ffffff;
+  border-color: rgba(2, 132, 199, 0.32);
+  color: #0f172a;
+}
+html[data-hg-theme="light"] .hg-review-input::placeholder {
+  color: #64748b;
+}
+html[data-hg-theme="light"] .review-card-comment {
+  color: #1e293b !important;
+}
+html[data-hg-theme="light"] .review-stat-label {
+  color: #475569 !important;
+}
+html[data-hg-theme="light"] .review-stat-value {
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .review-card-footer {
+  color: #475569 !important;
+}
+
+/* Security Assurance Section (Home page) */
+.security-assurance-section {
+  padding: 60px 0;
+  background: #070b14;
+}
+.hg-sec-card {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(23, 37, 84, 0.8));
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.hg-sec-title {
+  color: #34d399;
+  margin-bottom: 16px;
+}
+.hg-sec-desc {
+  color: #cbd5e1;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+.hg-sec-subcard {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.hg-sec-subcard-title {
+  color: #34d399;
+  font-weight: bold;
+}
+.hg-sec-subcard-desc {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-top: 6px;
+}
+.hg-sec-dev {
+  color: #93c5fd;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+html[data-hg-theme="light"] .security-assurance-section {
+  background: #f1f5f9;
+}
+html[data-hg-theme="light"] .hg-sec-card {
+  background: linear-gradient(135deg, rgba(209, 250, 229, 0.65), rgba(240, 249, 255, 0.96));
+  border-color: rgba(5, 150, 105, 0.32);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+html[data-hg-theme="light"] .hg-sec-title,
+html[data-hg-theme="light"] .hg-sec-subcard-title {
+  color: #047857 !important;
+}
+html[data-hg-theme="light"] .hg-sec-desc {
+  color: #1e293b !important;
+}
+html[data-hg-theme="light"] .hg-sec-subcard {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+html[data-hg-theme="light"] .hg-sec-subcard-desc {
+  color: #475569 !important;
+}
+html[data-hg-theme="light"] .hg-sec-dev {
+  color: #1d4ed8 !important;
+}
+
+/* Privacy Policy Page Light Mode */
+html[data-hg-theme="light"] .policy-card {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06) !important;
+}
+html[data-hg-theme="light"] .policy-card h2 {
+  color: #0f172a !important;
+  border-bottom-color: rgba(15, 23, 42, 0.1) !important;
+}
+html[data-hg-theme="light"] .policy-card h2 .num {
+  color: #ffffff !important;
+}
+html[data-hg-theme="light"] .policy-card p,
+html[data-hg-theme="light"] .policy-card li {
+  color: #334155 !important;
+}
+html[data-hg-theme="light"] .highlight-box {
+  background: rgba(2, 132, 199, 0.08) !important;
+  border-color: rgba(2, 132, 199, 0.28) !important;
+}
+html[data-hg-theme="light"] .highlight-box p {
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .highlight-box strong {
+  color: #0369a1 !important;
+}
+html[data-hg-theme="light"] .marathi-note {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border-left-color: #0284c7 !important;
+}
+
+/* Terms of Service Page */
+.hg-terms-h1 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+.hg-terms-meta {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin: 0;
+}
+.hg-terms-accent-box {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 14px;
+  padding: 20px;
+}
+.hg-terms-accent-h2 {
+  color: #34d399;
+  font-size: 1.15rem;
+  margin: 0 0 10px;
+}
+.hg-terms-accent-lead {
+  color: #e2e8f0;
+  line-height: 1.65;
+  margin: 0 0 10px;
+}
+.hg-terms-h2 {
+  color: #f8fafc;
+  font-size: 1.15rem;
+  margin: 0 0 8px;
+}
+.hg-terms-body {
+  color: #cbd5e1;
+  line-height: 1.65;
+  margin: 0;
+}
+.hg-terms-list {
+  color: #cbd5e1;
+  line-height: 1.7;
+  padding-left: 20px;
+  margin: 0;
+}
+.hg-terms-divider {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+html[data-hg-theme="light"] .hg-terms-h1,
+html[data-hg-theme="light"] .hg-terms-h2 {
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] .hg-terms-meta {
+  color: #475569 !important;
+}
+html[data-hg-theme="light"] .hg-terms-accent-box {
+  background: rgba(16, 185, 129, 0.1) !important;
+  border-color: rgba(5, 150, 105, 0.34) !important;
+}
+html[data-hg-theme="light"] .hg-terms-accent-h2 {
+  color: #047857 !important;
+}
+html[data-hg-theme="light"] .hg-terms-accent-lead,
+html[data-hg-theme="light"] .hg-terms-body,
+html[data-hg-theme="light"] .hg-terms-list {
+  color: #334155 !important;
+}
+html[data-hg-theme="light"] .hg-terms-divider {
+  border-top-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Force crisp dark text on any remaining muted/dim elements in light mode */
+html[data-hg-theme="light"] .footer-bottom p,
+html[data-hg-theme="light"] .footer-links a,
+html[data-hg-theme="light"] .footer-brand-desc {
+  color: #334155;
+}
+html[data-hg-theme="light"] .footer-col-title {
+  color: #0f172a;
+}
+html[data-hg-theme="light"] .nav-links a[style*="var(--text-white)"] {
+  color: #0f172a !important;
+}
+html[data-hg-theme="light"] a[style*="var(--accent-cyan-light)"] {
+  color: #0369a1 !important;
+}
+html[data-hg-theme="light"] .portal-card code {
+  background: rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+
