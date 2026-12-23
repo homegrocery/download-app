@@ -1,12 +1,14 @@
 {
-  "platform": "IOS_PWA",
-  "packageId": "com.homegrocery.ios.pwa",
-  "version": "1.0.4",
-  "build": 2,
-  "cacheName": "hg-ios-pwa-v1.0.4-b2",
-  "pwaUrl": "https://homegrocery.online/ios/app/",
-  "isMandatory": true,
-  "releaseNotes": "Home Grocery iPhone & iPad PWA v1.0.4 (Build 2) — Upgraded Google-style Marathi Typing with floating vertical dropdown, numbered suggestions, symbols picker & copy.",
-  "releaseNotesMr": "घरगुती किराणा यादी iPhone आणि iPad PWA v1.0.4 (Build 2) — नवीन Google-स्टाईल मराठी टायपिंग (फ्लोटिंग ड्रॉपडाउन, क्रमांकित सूचना, विशेष चिन्हे आणि कॉपी).",
-  "publishedAt": "2026-12-22T11:02:00.000Z"
+  "version": "1.0.2",
+  "versionCode": 26,
+  "build": 8,
+  "packageId": "com.homegrocery.app",
+  "isMandatory": false,
+  "minSupportedBuild": 1,
+  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.2-build8.apk",
+  "apkSize": 7847321,
+  "sha256": "DB62083B776440BF9759B56E1BBE3C961BA1662288FB99DDE64A4C1E919B55A5",
+  "releaseNotes": "Home Grocery v1.0.2 (Build 8) Production Release",
+  "releaseNotesMr": "घरगुती किराणा यादी v1.0.2 (Build 8) अधिकृत उत्पादन रिलीज",
+  "publishedAt": "2026-11-21T12:00:00.000Z"
 }
