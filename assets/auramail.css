@@ -5640,5 +5640,20 @@ html[data-hg-theme="light"] .dt-guard-card p {
   color: #334155 !important;
 }
 
+/* Mobile Quick Navigation Bottom Dock (final dark surface fix) */
+html[data-hg-theme="light"] .mobile-bottom-bar {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08) !important;
+}
+html[data-hg-theme="light"] .mobile-bottom-bar a,
+html[data-hg-theme="light"] .mobile-bottom-bar button {
+  color: #334155 !important;
+}
+html[data-hg-theme="light"] .mobile-bottom-bar a.active,
+html[data-hg-theme="light"] .mobile-bottom-bar a:hover {
+  color: #0284c7 !important;
+}
+
 
 
