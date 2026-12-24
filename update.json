@@ -1,14 +1,14 @@
 {
   "version": "1.0.4",
-  "versionCode": 39,
-  "build": 3,
+  "versionCode": 40,
+  "build": 4,
   "packageId": "com.homegrocery.app",
   "isMandatory": true,
-  "minSupportedBuild": 3,
-  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.4-build3.apk",
+  "minSupportedBuild": 4,
+  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.4-build4.apk",
   "apkSize": 7937773,
-  "sha256": "DBCBF6BCAAEE7C7C29C5134A4F4BFFAC0F26426D6836135EC9370DBEC69066E3",
-  "releaseNotes": "Home Grocery v1.0.4 (Build 3) Mandatory Release — Animated In-App Smart Guide Bot & A-to-Z Onboarding Tour covering Registration, Email OTP, Login, Forgot PIN, Device Activation & full Dashboard.",
-  "releaseNotesMr": "घरगुती किराणा यादी v1.0.4 (Build 3) अनिवार्य अपडेट — नवीन अ‍ॅनिमेटेड इन-अ‍ॅप गाईड बोट आणि संपूर्ण ट्युटोरियल टूर (नोंदणी, ईमेल OTP, लॉगिन, PIN रीसेट, डिव्हाइस अ‍ॅक्टिव्हेशन व डॅशबोर्ड).",
-  "publishedAt": "2026-12-23T05:18:09.000Z"
+  "sha256": "C71A865CCC364BE9C213B4B88DC0EF1C8F2C250E19237CB4C8744BD51805FD6A",
+  "releaseNotes": "Home Grocery v1.0.4 (Build 4) Mandatory Release — Streamlined In-App & Telegram Support Desk (WhatsApp removed), Animated Smart Guide Bot & A-to-Z Onboarding Tour.",
+  "releaseNotesMr": "घरगुती किराणा यादी v1.0.4 (Build 4) अनिवार्य अपडेट — स्वच्छ इन-अ‍ॅप व Telegram मदत केंद्र (WhatsApp काढून टाकले), अ‍ॅनिमेटेड गाईड बोट आणि संपूर्ण ट्युटोरियल टूर.",
+  "publishedAt": "2026-12-24T08:32:10.000Z"
 }
