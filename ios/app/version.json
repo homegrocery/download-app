@@ -1,9 +1,9 @@
 ﻿{
   "version": "1.0.4",
-  "build": 3,
+  "build": 4,
   "platform": "ios-pwa",
   "isMandatory": true,
   "minSupportedVersion": "1.0.4",
-  "cacheName": "hg-ios-pwa-v1.0.4-b3",
-  "publishedAt": "2026-12-23T05:15:00.000Z"
+  "cacheName": "hg-ios-pwa-v1.0.4-b4",
+  "publishedAt": "2026-12-24T08:30:00.000Z"
 }
