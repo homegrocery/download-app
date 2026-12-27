@@ -1,14 +1,14 @@
 {
   "version": "1.0.4",
-  "versionCode": 40,
-  "build": 4,
+  "versionCode": 41,
+  "build": 5,
   "packageId": "com.homegrocery.app",
-  "isMandatory": true,
+  "isMandatory": false,
   "minSupportedBuild": 4,
-  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.4-build4.apk",
+  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.4-build5.apk",
   "apkSize": 7937773,
-  "sha256": "C71A865CCC364BE9C213B4B88DC0EF1C8F2C250E19237CB4C8744BD51805FD6A",
-  "releaseNotes": "Home Grocery v1.0.4 (Build 4) Mandatory Release — Streamlined In-App & Telegram Support Desk (WhatsApp removed), Animated Smart Guide Bot & A-to-Z Onboarding Tour.",
-  "releaseNotesMr": "घरगुती किराणा यादी v1.0.4 (Build 4) अनिवार्य अपडेट — स्वच्छ इन-अ‍ॅप व Telegram मदत केंद्र (WhatsApp काढून टाकले), अ‍ॅनिमेटेड गाईड बोट आणि संपूर्ण ट्युटोरियल टूर.",
-  "publishedAt": "2026-12-24T08:32:10.000Z"
+  "sha256": "089F9BDDA81717331E051AC25651D1FE3C51937E0162CE21C86D71F9316DE928",
+  "releaseNotes": "Home Grocery v1.0.4 (Build 5) — New In-App AI Guide Bot (with offline FAQ), Strict Marathi / Hinglish / English Language Lock, Upgraded @homegrocerysupportbot Telegram Support & Performance Polish.",
+  "releaseNotesMr": "घरगुती किराणा यादी v1.0.4 (Build 5) — नवीन इन-अ‍ॅप AI Guide Bot (ऑफलाइन FAQ सह), मराठी / Hinglish / English भाषा लॉक, अपग्रेडेड @homegrocerysupportbot Telegram सपोर्ट व वेग सुधारणा.",
+  "publishedAt": "2026-12-27T13:42:55.000Z"
 }
