@@ -1,5 +1,5 @@
-/* Home Grocery iOS PWA Service Worker (hg-ios-pwa-v1.0.4-b5) */
-const CACHE_NAME = "hg-ios-pwa-v1.0.4-b5";
+/* Home Grocery iOS PWA Service Worker (hg-ios-pwa-v1.0.4-b6) */
+const CACHE_NAME = "hg-ios-pwa-v1.0.4-b6";
 const SHELL_ASSETS = [
   "./",
   "./brand/apple-touch-icon.png",
