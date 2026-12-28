@@ -5869,6 +5869,254 @@ html[data-hg-theme="light"] .hg-gbw-chip {
   }
 }
 
+/* ============================================================================
+   VIDEO 2 INSPIRED: SEGMENTED 6-BOX PIN / 2FA MORPH-TO-CHECKMARK (CTRL+SHIFT+A)
+   Pure CSS + GPU-composited transitions, synced with Admin ERP LoginView
+   ============================================================================ */
+.hg-oa-erp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.14);
+  color: #bae6fd;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+.hg-oa-erp-link:hover {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: rgba(56, 189, 248, 0.8);
+  transform: translateY(-1px);
+}
+.hg-oa-seg-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: -2px;
+}
+.hg-oa-seg-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+.hg-oa-seg-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hg-oa-len-toggle {
+  display: inline-flex;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 8px;
+  padding: 2px;
+}
+.hg-oa-len-btn {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.hg-oa-len-btn.is-active {
+  background: rgba(16, 185, 129, 0.24);
+  color: #6ee7b7;
+}
+.hg-oa-eye-btn {
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.65);
+  color: #cbd5e1;
+  border-radius: 8px;
+  width: 26px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+.hg-oa-eye-btn:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #f8fafc;
+}
+.hg-oa-morph-stage {
+  position: relative;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0;
+}
+.hg-oa-boxes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+.hg-oa-card.is-verifying .hg-oa-boxes,
+.hg-oa-card.is-success .hg-oa-boxes {
+  opacity: 0;
+  transform: scale(0.55);
+  pointer-events: none;
+  position: absolute;
+}
+.hg-oa-digit {
+  width: 44px;
+  height: 54px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(148, 163, 184, 0.28);
+  background: rgba(2, 6, 23, 0.72);
+  color: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 21px;
+  font-weight: 800;
+  text-align: center;
+  outline: none;
+  caret-color: #10b981;
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.hg-oa-digit:focus {
+  border-color: #10b981;
+  background: rgba(15, 23, 42, 0.92);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22), 0 0 22px rgba(16, 185, 129, 0.24);
+  transform: translateY(-1px) scale(1.04);
+}
+.hg-oa-digit.has-val {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(15, 23, 42, 0.88);
+}
+.hg-oa-card.is-error .hg-oa-digit {
+  border-color: rgba(248, 113, 113, 0.82);
+  background: rgba(69, 10, 10, 0.45);
+  box-shadow: 0 0 18px rgba(244, 63, 94, 0.28);
+}
+.hg-oa-morph-orb {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  animation: hgOaSuccessPop 0.36s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+.hg-oa-card.is-verifying .hg-oa-morph-orb,
+.hg-oa-card.is-success .hg-oa-morph-orb {
+  display: flex;
+}
+.hg-oa-orb-ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(56, 189, 248, 0.65);
+  background: rgba(56, 189, 248, 0.14);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.26);
+  transition: all 0.28s ease;
+}
+.hg-oa-card.is-success .hg-oa-orb-ring {
+  border-color: rgba(52, 211, 153, 0.85);
+  background: rgba(16, 185, 129, 0.2);
+  box-shadow: 0 0 34px rgba(16, 185, 129, 0.4);
+}
+.hg-oa-orb-spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(186, 230, 253, 0.3);
+  border-top-color: #38bdf8;
+  animation: hgOaSpin 0.72s linear infinite;
+}
+.hg-oa-orb-check {
+  display: none;
+  width: 28px;
+  height: 28px;
+  stroke: #34d399;
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+}
+.hg-oa-card.is-success .hg-oa-orb-spinner {
+  display: none;
+}
+.hg-oa-card.is-success .hg-oa-orb-check {
+  display: block;
+  animation: hgOaOrbCheckDraw 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes hgOaOrbCheckDraw {
+  to { stroke-dashoffset: 0; }
+}
+.hg-oa-orb-caption {
+  font-size: 12px;
+  font-weight: 700;
+  color: #bae6fd;
+  letter-spacing: 0.02em;
+}
+.hg-oa-card.is-success .hg-oa-orb-caption {
+  color: #6ee7b7;
+}
+.hg-oa-open-erp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.14);
+  color: #e0f2fe;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+.hg-oa-open-erp-btn:hover {
+  background: rgba(56, 189, 248, 0.26);
+  border-color: rgba(56, 189, 248, 0.8);
+  transform: translateY(-1px);
+}
+@media (max-width: 440px) {
+  .hg-oa-digit {
+    width: 38px;
+    height: 48px;
+    font-size: 18px;
+  }
+  .hg-oa-boxes {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hg-oa-boxes,
+  .hg-oa-morph-orb,
+  .hg-oa-orb-spinner,
+  .hg-oa-orb-check {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hg-oa-card.is-success .hg-oa-orb-check {
+    stroke-dashoffset: 0;
+  }
+}
+
 
 
 

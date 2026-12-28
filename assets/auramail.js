@@ -158,7 +158,7 @@
       heroSoftwareBtn: 'Get Software (Windows)',
       heroLearnBtn: 'वैशिष्ट्ये पहा',
       heroMeta1: 'Android 5.1+ सुसंगत',
-      heroMeta2: '7.55 MB लाईटवेट',
+      heroMeta2: '7.57 MB लाईटवेट',
       heroMeta3: 'RSA-4096 सहीसह सुरक्षित',
 
       // Mockup App
@@ -232,8 +232,8 @@
       platformWindowsTab: 'Windows PC (.exe) • Win 7–12',
       dlTitle: 'आताच Android साठी डाऊनलोड करा',
       dlDesc: 'अधिकृत क्रिप्टोग्राफिक SHA-256 पडताळणीसह थेट सुरक्षित APK डाऊनलोड करा. तृतीय-पक्ष ॲप स्टोअरवर अवलंबून राहण्याची गरज नाही.',
-      dlBtnText: 'अधिकृत APK डाऊनलोड करा (v1.0.4 Build 2)',
-      dlBtnSub: 'आकार: 7.55 MB • Android 5.1+',
+      dlBtnText: 'अधिकृत APK डाऊनलोड करा (v1.0.4 Build 6)',
+      dlBtnSub: 'आकार: 7.57 MB • Android 5.1+',
       shaTitle: 'अधिकृत SHA-256 क्रिप्टोग्राफिक चेकसम',
       shaCopyBtn: 'हॅश कॉपी करा',
       qrCaption: 'कॅमेऱ्याने स्कॅन करून थेट मोबाईलवर डाऊनलोड करा',
@@ -252,10 +252,10 @@
       softDlBtnLabel: 'डाऊनलोड करा (.exe)',
 
       // Dedicated /android/ Page
-      andHeroPill: 'ANDROID PRODUCTION • v1.0.4 (BUILD 2) • SHA-256 & RSA-4096',
+      andHeroPill: 'ANDROID PRODUCTION • v1.0.4 (BUILD 6) • SHA-256 & RSA-4096',
       andHeroTitle1: 'Home Grocery ',
       andHeroTitleGrad: 'Android APK डाऊनलोड',
-      andHeroSub: 'Android 5.1 ते Android 15+ साठी फक्त 7.55 MB चे १००% ऑफलाइन, मोफत आणि जाहिरातमुक्त किराणा यादी व मासिक बजेट ॲप.',
+      andHeroSub: 'Android 5.1 ते Android 15+ साठी फक्त 7.57 MB चे १००% ऑफलाइन, मोफत आणि जाहिरातमुक्त किराणा यादी व मासिक बजेट ॲप.',
 
       // FAQ
       faqBadge: 'नेहमी विचारले जाणारे प्रश्न',
@@ -287,7 +287,7 @@
 
       // Verified Downloader Window
       dlModalTitle: 'अधिकृत उत्पादन डाऊनलोडर',
-      dlModalSub: 'क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.4 (Build 2)',
+      dlModalSub: 'क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.4 (Build 6)',
       dlMetaVer: 'आवृत्ती:',
       dlMetaCode: 'versionCode:',
       dlMetaChannel: 'चॅनेल:',
@@ -306,7 +306,7 @@
       dlComputedHashLabel: 'मोजलेला SHA-256 (गणित):',
       dlVerdictSuccess: '१००% क्रिप्टोग्राफिक हॅश पडताळणी यशस्वी',
       dlGuideTitle: 'APK यशस्वीरित्या डाऊनलोड झाला! इन्स्टॉल कसे करावे:',
-      dlGuide1: 'डाऊनलोड्स फोल्डरमधील HomeGrocery-v1.0.4-build2.apk उघडा.',
+      dlGuide1: 'डाऊनलोड्स फोल्डरमधील HomeGrocery-v1.0.4-build6.apk उघडा.',
       dlGuide2: 'Google Play Protect सूचना आल्यास \'More details\' वर टॅप करून \'Install anyway\' निवडा.',
       dlBtnCancel: 'रद्द करा (थांबवा)',
       dlBtnStart: 'डाऊनलोड सुरू करा',
@@ -347,10 +347,10 @@
       bugTrackTelegramLink: 'Telegram मदत ↗',
       navHome: 'मुख्य पृष्ठ',
       navKiranaGuide: 'किराणा गाइड',
-      androidHeroPill: 'अधिकृत Android रिलीज • v1.0.4 (Build 2)',
+      androidHeroPill: 'अधिकृत Android रिलीज • v1.0.4 (Build 6)',
       androidHeroTitle1: 'Android फोनसाठी सुरक्षित',
       androidHeroTitleGrad: 'ऑफलाइन APK डाऊनलोड करा',
-      androidHeroDesc: 'Android 5.1 ते Android 15+ सर्व स्मार्टफोनवर चालणारे 7.55 MB चे हलके, १००% मोफत आणि जाहिरातमुक्त किराणा यादी व बजेट ॲप. क्रिप्टोग्राफिक AES-256-GCM व SHA-256 पडताळणीसह.',
+      androidHeroDesc: 'Android 5.1 ते Android 15+ सर्व स्मार्टफोनवर चालणारे 7.57 MB चे हलके, १००% मोफत आणि जाहिरातमुक्त किराणा यादी व बजेट ॲप. क्रिप्टोग्राफिक AES-256-GCM व SHA-256 पडताळणीसह.',
       androidSpecTitle: 'तांत्रिक तपशील (Specifications)',
       androidInstallTitle: 'Android वर APK कसे इन्स्टॉल करावे? (३ सोप्या पायऱ्या)',
       androidSecurityTitle: 'AES-256-GCM व RSA-4096 सुरक्षितता',
@@ -370,7 +370,7 @@
       iosNavLaunch: 'ॲप उघडा',
       iosBackBtn: 'मुख्य वेबसाइटवर परत जा (Back)',
       iosBackShort: 'परत जा (Back)',
-      iosHeroPill: 'iPhone व iPad PWA • v1.0.4 (Build 2) • App Store शिवाय',
+      iosHeroPill: 'iPhone व iPad PWA • v1.0.4 (Build 6) • App Store शिवाय',
       iosHeroTitle1: 'iPhone आणि iPad साठी',
       iosHeroTitleGrad: 'ऑफलाइन Home Grocery PWA',
       iosHeroDesc: 'कोणत्याही App Store डाउनलोडशिवाय तुमच्या iPhone वर थेट Safari मधून Add to Home Screen करा आणि संपूर्ण मराठी किराणा यादी, Google मराठी टायपिंग, मासिक बजेट व A4 PDF अनुभव घ्या.',
@@ -423,27 +423,27 @@
       stepNum1: '१',
       stepNum2: '२',
       stepNum3: '३',
-      guideBotPill: '🤖 नवीन • अ‍ॅपमधील स्मार्ट गाईड बोट (Offline)',
-      guideBotTitle: 'नोंदणीपासून A4 बिल प्रिंटपर्यंत — अ‍ॅपमधील बोट प्रत्येक पावलावर मदत करेल!',
-      guideBotDesc: 'नवीन वापरकर्त्यांसाठी आता Android APK, Windows PC (.exe) आणि iPhone Safari PWA या तिन्ही अ‍ॅप्समध्ये अ‍ॅनिमेटेड फ्लोटिंग गाईड बोट व स्वयंचलित ट्युटोरियल टूर जोडली आहे — इंटरनेटशिवायही झटपट मदत!',
+      guideBotPill: '🤖 v1.0.4 (Build 6) • सेंटर केलेला AI असिस्टंट + वन-टाइम टूर',
+      guideBotTitle: 'नोंदणीपासून A4 बिल प्रिंटपर्यंत — AI असिस्टंट आणि वन-टाइम अ‍ॅप टूर प्रत्येक पावलावर सोबत!',
+      guideBotDesc: 'Android APK, Windows PC (.exe) आणि iPhone Safari PWA या तिन्ही आवृत्त्यांमध्ये आता जुना स्टॅटिक गाईड काढून नवीन सेंटर केलेला AI असिस्टंट (MR/HI/EN भाषा लॉक), वन-टाइम अ‍ॅप टूर आणि @homegrocerysupportbot मदत जोडली आहे.',
       guideStep1Title: '१. नोंदणी & ईमेल OTP',
       guideStep1Desc: 'खाते तयार करा, OTP पडताळा आणि Recovery Code सुरक्षित ठेवा.',
-      guideStep2Title: '२. लॉगिन & PIN रीसेट',
-      guideStep2Desc: 'मोबाईल + PIN लॉगिन आणि Forgot PIN / लॉक मदत.',
-      guideStep3Title: '३. डिव्हाइस अ‍ॅक्टिव्हेशन',
-      guideStep3Desc: 'नवीन फोन किंवा PC सुरक्षितपणे खात्याशी जोडा.',
-      guideStep4Title: '४. पूर्ण डॅशबोर्ड & A4 बिल',
-      guideStep4Desc: 'मराठी ड्रॉपडाऊन, बजेट, प्रिंट चेकबॉक्स व PDF शेअर.',
-      guideChipAndroid: '🤖 Android APK गाईड',
-      guideChipWindows: '💻 Windows (.exe) गाईड',
-      guideChipIos: '📱 iPhone Safari PWA गाईड',
-      guideBotWinTitle: 'किराणा मदतनीस बोट',
-      guideBotWinSub: 'Online • ऑफलाईन तयार',
-      guideBotMsg: '👋 नवीन आहात? नोंदणी, OTP, डिव्हाइस अ‍ॅक्टिव्हेशन किंवा A4 बिलासाठी मला विचारा!',
-      guideBotChip1: '📝 नवीन नोंदणी कशी करावी?',
-      guideBotChip2: '🛡️ डिव्हाइस अ‍ॅक्टिव्हेशन म्हणजे काय?',
-      guideBotChip3: '🛒 Google मराठी ड्रॉपडाऊन टिप्स',
-      guideBotChip4: '🖨️ A4 बिल / PDF प्रिंट करा',
+      guideStep2Title: '२. वन-टाइम टूर (लॉगिन / डॅशबोर्ड)',
+      guideStep2Desc: 'नवीन डिव्हाइसवर फक्त एकदाच मध्यभागी दिसणारी सोपी टूर.',
+      guideStep3Title: '३. AI असिस्टंट (MR / HI / EN)',
+      guideStep3Desc: 'फक्त निवडलेल्या भाषेतच अचूक उत्तर — डिव्हाइस अ‍ॅक्टिव्हेशन व बिल मदत.',
+      guideStep4Title: '४. @homegrocerysupportbot मदत',
+      guideStep4Desc: 'अधिक मदतीसाठी लॉगिनवरून थेट Telegram किंवा Help Center तिकीट.',
+      guideChipAndroid: '🤖 Android APK (Build 6)',
+      guideChipWindows: '💻 Windows (.exe) (Build 6)',
+      guideChipIos: '📱 iPhone Safari PWA (Build 6)',
+      guideBotWinTitle: 'Home Grocery AI असिस्टंट',
+      guideBotWinSub: 'v1.0.4 Build 6 • MR / HI / EN लॉक',
+      guideBotMsg: '👋 नमस्कार! मी तुमचा AI असिस्टंट आहे — नोंदणी, डिव्हाइस अ‍ॅक्टिव्हेशन, टूर किंवा A4 बिलासाठी काहीही विचारा!',
+      guideBotChip1: '▶️ वन-टाइम अ‍ॅप टूर सुरू करा',
+      guideBotChip2: '🛡️ डिव्हाइस अ‍ॅक्टिव्हेशन कसे करावे?',
+      guideBotChip3: '🛒 मराठी ड्रॉपडाऊन व A4 PDF बिल',
+      guideBotChip4: '💬 @homegrocerysupportbot मदत ↗',
       navTerms: 'वापर अटी व पारदर्शकता',
       iosGatePill: 'फक्त iPhone / iPad साठी',
       iosGateTitle: 'हे ॲप फक्त iPhone वापरकर्त्यांसाठी आहे',
@@ -508,7 +508,7 @@
       heroSoftwareBtn: 'Get Software (Windows)',
       heroLearnBtn: 'Explore Features',
       heroMeta1: 'Android 5.1+ Compatible',
-      heroMeta2: '7.55 MB Lightweight',
+      heroMeta2: '7.57 MB Lightweight',
       heroMeta3: 'RSA-4096 Production Signed',
 
       // Mockup App
@@ -582,8 +582,8 @@
       platformWindowsTab: 'Windows PC (.exe) • Win 7–12',
       dlTitle: 'Download Home Grocery for Android',
       dlDesc: 'Download the cryptographically verified APK directly. No middleman app store, no hidden tracking, and instant installation.',
-      dlBtnText: 'Download Official APK (v1.0.4 Build 2)',
-      dlBtnSub: 'Size: 7.55 MB • Android 5.1+',
+      dlBtnText: 'Download Official APK (v1.0.4 Build 6)',
+      dlBtnSub: 'Size: 7.57 MB • Android 5.1+',
       shaTitle: 'Official SHA-256 Cryptographic Checksum',
       shaCopyBtn: 'Copy Hash',
       qrCaption: 'Scan with your mobile camera to download directly',
@@ -602,10 +602,10 @@
       softDlBtnLabel: 'Download (.exe)',
 
       // Dedicated /android/ Page
-      andHeroPill: 'ANDROID PRODUCTION • v1.0.4 (BUILD 2) • SHA-256 & RSA-4096',
+      andHeroPill: 'ANDROID PRODUCTION • v1.0.4 (BUILD 6) • SHA-256 & RSA-4096',
       andHeroTitle1: 'Home Grocery ',
       andHeroTitleGrad: 'Android APK Download',
-      andHeroSub: '100% offline, free, and ad-free household kirana list & monthly budget app (7.55 MB) for Android 5.1 through Android 15+.',
+      andHeroSub: '100% offline, free, and ad-free household kirana list & monthly budget app (7.57 MB) for Android 5.1 through Android 15+.',
 
       // FAQ
       faqBadge: 'Frequently Asked Questions',
@@ -637,7 +637,7 @@
 
       // Verified Downloader Window
       dlModalTitle: 'Official Production Downloader',
-      dlModalSub: 'Cryptographic Integrity Gateway • v1.0.4 (Build 2)',
+      dlModalSub: 'Cryptographic Integrity Gateway • v1.0.4 (Build 6)',
       dlMetaVer: 'Version:',
       dlMetaCode: 'versionCode:',
       dlMetaChannel: 'Channel:',
@@ -656,7 +656,7 @@
       dlComputedHashLabel: 'Computed SHA-256 (Calculated):',
       dlVerdictSuccess: '100% Cryptographic Checksum Match Verified',
       dlGuideTitle: 'APK delivered successfully! How to install:',
-      dlGuide1: 'Open HomeGrocery-v1.0.4-build2.apk from your Downloads folder.',
+      dlGuide1: 'Open HomeGrocery-v1.0.4-build6.apk from your Downloads folder.',
       dlGuide2: 'If Google Play Protect alert appears, tap \'More details\' and select \'Install anyway\'.',
       dlBtnCancel: 'Cancel (Stop)',
       dlBtnStart: 'Start Download',
@@ -697,10 +697,10 @@
       bugTrackTelegramLink: 'Telegram Help ↗',
       navHome: 'Home',
       navKiranaGuide: 'Kirana Guide',
-      androidHeroPill: 'Official Android Release • v1.0.4 (Build 2)',
+      androidHeroPill: 'Official Android Release • v1.0.4 (Build 6)',
       androidHeroTitle1: 'Download Official Secure',
       androidHeroTitleGrad: 'Offline Android APK',
-      androidHeroDesc: 'Lightweight 7.55 MB offline-first kirana list and monthly family budget app for Android 5.1 through Android 15+. Protected with AES-256-GCM encryption, RSA-4096 signing, and SHA-256 verification.',
+      androidHeroDesc: 'Lightweight 7.57 MB offline-first kirana list and monthly family budget app for Android 5.1 through Android 15+. Protected with AES-256-GCM encryption, RSA-4096 signing, and SHA-256 verification.',
       androidSpecTitle: 'Technical Specifications',
       androidInstallTitle: 'How to Install APK on Android (3 Easy Steps)',
       androidSecurityTitle: 'AES-256-GCM & RSA-4096 Security',
@@ -720,7 +720,7 @@
       iosNavLaunch: 'Open App',
       iosBackBtn: 'Back to Home Website',
       iosBackShort: 'Back',
-      iosHeroPill: 'iPhone & iPad PWA • v1.0.4 (Build 2) • No App Store Needed',
+      iosHeroPill: 'iPhone & iPad PWA • v1.0.4 (Build 6) • No App Store Needed',
       iosHeroTitle1: 'Offline Home Grocery PWA for',
       iosHeroTitleGrad: 'iPhone & iPad Safari',
       iosHeroDesc: 'Add Home Grocery directly to your iPhone Home Screen from Safari without an App Store download — featuring Google Marathi phonetic typing, offline lists, budget tracking, and A4 PDF receipts.',
@@ -773,27 +773,27 @@
       stepNum1: '1',
       stepNum2: '2',
       stepNum3: '3',
-      guideBotPill: '🤖 NEW • In-App Smart Guide Bot (Offline)',
-      guideBotTitle: 'From Registration to A4 Receipt — Our In-App Bot Guides Every Step!',
-      guideBotDesc: 'For new users, Android APK, Windows PC (.exe), and iPhone Safari PWA now include an animated floating Guide Bot and an automatic step-by-step Onboarding Tour — instant help even offline!',
+      guideBotPill: '🤖 v1.0.4 (Build 6) • Centered AI Assistant + One-Time App Tour',
+      guideBotTitle: 'From Sign-Up to A4 Receipt — Centered AI Assistant & One-Time Tour Guide Every Step!',
+      guideBotDesc: 'Android APK, Windows PC (.exe), and iPhone Safari PWA now feature the upgraded centered AI Assistant (strict MR/HI/EN language lock), a clean one-time App Tour (no cluttered static Guide tab), and instant @homegrocerysupportbot escalation!',
       guideStep1Title: '1. Registration & Email OTP',
       guideStep1Desc: 'Create your account, verify OTP, and safely save your Recovery Code.',
-      guideStep2Title: '2. Login & PIN Reset',
-      guideStep2Desc: 'Mobile + PIN login with Forgot PIN & account lock recovery help.',
-      guideStep3Title: '3. Device Activation',
-      guideStep3Desc: 'Securely link and activate your new phone or Windows PC.',
-      guideStep4Title: '4. Full Dashboard & A4 Bill',
-      guideStep4Desc: 'Marathi dropdown, budget tracking, print checkboxes & PDF share.',
-      guideChipAndroid: '🤖 Android APK Guide',
-      guideChipWindows: '💻 Windows (.exe) Guide',
-      guideChipIos: '📱 iPhone Safari PWA Guide',
-      guideBotWinTitle: 'Smart Guide Bot',
-      guideBotWinSub: 'Online • Offline Ready',
-      guideBotMsg: '👋 New here? Ask me about registration, OTP, device activation, or A4 receipts!',
-      guideBotChip1: '📝 How to register a new account?',
+      guideStep2Title: '2. One-Time Centered App Tour',
+      guideStep2Desc: 'Shows once per device on Login and again on first Dashboard entry.',
+      guideStep3Title: '3. AI Assistant (MR / HI / EN Lock)',
+      guideStep3Desc: 'Replies strictly in your selected language for activation, PIN & PDF help.',
+      guideStep4Title: '4. @homegrocerysupportbot Support',
+      guideStep4Desc: 'Direct Telegram link from Login or Help Center ticket from Dashboard.',
+      guideChipAndroid: '🤖 Android APK (Build 6)',
+      guideChipWindows: '💻 Windows (.exe) (Build 6)',
+      guideChipIos: '📱 iPhone Safari PWA (Build 6)',
+      guideBotWinTitle: 'Home Grocery AI Assistant',
+      guideBotWinSub: 'v1.0.4 Build 6 • MR / HI / EN Lock',
+      guideBotMsg: '👋 Hi! Ask me about registration, device activation, the one-time tour, or A4 receipts!',
+      guideBotChip1: '▶️ Launch One-Time App Tour',
       guideBotChip2: '🛡️ How does device activation work?',
-      guideBotChip3: '🛒 Google-style Marathi dropdown tips',
-      guideBotChip4: '🖨️ Print & share A4 PDF receipt',
+      guideBotChip3: '🛒 Marathi dropdown & A4 PDF bill',
+      guideBotChip4: '💬 Chat on @homegrocerysupportbot ↗',
       navTerms: 'Terms & Transparency',
       iosGatePill: 'iPhone / iPad Only',
       iosGateTitle: 'This PWA is Only for iPhone Users',
@@ -1515,7 +1515,7 @@
     const isMr = currentLang === 'mr';
     const isWin = currentPlatform === 'WINDOWS';
     const rel = getActiveReleaseObj();
-    const mb = rel.sizeBytes > 0 ? getDynamicSizeMb(rel) : (isWin ? 'Desktop .exe' : '7.55 MB');
+    const mb = rel.sizeBytes > 0 ? getDynamicSizeMb(rel) : (isWin ? 'Desktop .exe' : '7.57 MB');
     const verLabel = `v${rel.versionName} (Build ${rel.buildNumber})`;
     const btnVerLabel = `v${rel.versionName} Build ${rel.buildNumber}`;
 
@@ -2369,21 +2369,21 @@
 
   const OFFICIAL_RELEASE = {
     versionName: '1.0.4',
-    buildNumber: 2,
-    versionCode: 38,
-    apkFilename: 'HomeGrocery-v1.0.4-build2.apk',
-    downloadUrl: '/HomeGrocery-v1.0.4-build2.apk',
-    sizeBytes: 7925485,
-    expectedSha256: '26D9F730CDC7F0EF00F9F2D4AD47B94A8579D8AD2F641E6EF677CC134B0610EF'
+    buildNumber: 6,
+    versionCode: 42,
+    apkFilename: 'HomeGrocery-v1.0.4-build6.apk',
+    downloadUrl: '/HomeGrocery-v1.0.4-build6.apk',
+    sizeBytes: 7937773,
+    expectedSha256: 'A3152F109AD76CB6E3A803D41ACC7B6C66189D2D23D2FA739D4183E52459111C'
   };
 
   const OFFICIAL_WINDOWS_RELEASE = {
     versionName: '1.0.4',
-    buildNumber: 2,
-    versionCode: 1015,
+    buildNumber: 6,
+    versionCode: 1019,
     filename: 'HomeGrocery-Setup-v1.0.4-x64.exe',
-    sizeBytes: 85442085,
-    expectedSha256: 'B798789A753CB906B23E9D793F270896EA9B09057C6BB17C553DFC0AEDC1E808',
+    sizeBytes: 85451499,
+    expectedSha256: '0AF639F55DBB932714F80417EFC73DFF73C7B045ECA5FA179BC873786573DD03',
     binaryAvailable: true
   };
 
@@ -4220,6 +4220,7 @@
       pill.innerHTML =
         '<span class="hg-oa-dot"></span>' +
         '<span id="hgOwnerAdminPillText">Admin Mode • All OS + Lock Bypass • DevTools ON</span>' +
+        '<a href="https://home-grocery-admin.onrender.com" target="_blank" rel="noopener noreferrer" class="hg-oa-erp-link" title="Open Owner Admin ERP">ERP ↗</a>' +
         '<button type="button" id="hgOwnerAdminExitBtn">Exit</button>';
       document.body.appendChild(pill);
       var exitBtn = document.getElementById('hgOwnerAdminExitBtn');
@@ -4377,10 +4378,32 @@
       '  <h3 class="ios-gate-title" id="hgOaTitle">Owner Admin Verification</h3>' +
       '  <p class="ios-gate-body" id="hgOaSub">Server verifies real Owner Admin credentials. Fake attempts are blocked &amp; logged by the bot.</p>' +
       '  <form id="hgOaForm" class="hg-oa-form" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other">' +
-      '    <input type="password" id="hgOaPin" name="hg_oa_verify_code" class="hg-oa-input" inputmode="numeric" maxlength="10" autocomplete="one-time-code" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="Enter Owner Admin PIN" required />' +
-      '    <input type="text" id="hgOa2fa" name="hg_oa_2fa_code" class="hg-oa-input" inputmode="numeric" maxlength="8" autocomplete="one-time-code" data-lpignore="true" placeholder="2FA / Backup Code (if enabled)" style="display:none;" />' +
+      '    <div class="hg-oa-seg-toolbar" id="hgOaSegToolbar">' +
+      '      <span class="hg-oa-seg-label" id="hgOaSegLabel">Owner Admin PIN</span>' +
+      '      <div class="hg-oa-seg-controls">' +
+      '        <div class="hg-oa-len-toggle" id="hgOaLenToggle">' +
+      '          <button type="button" class="hg-oa-len-btn" data-len="4">4D</button>' +
+      '          <button type="button" class="hg-oa-len-btn is-active" data-len="6">6D</button>' +
+      '        </div>' +
+      '        <button type="button" class="hg-oa-eye-btn" id="hgOaEyeBtn" aria-label="Show or hide PIN" title="Show / Hide PIN">👁</button>' +
+      '      </div>' +
+      '    </div>' +
+      '    <div class="hg-oa-morph-stage" id="hgOaMorphStage">' +
+      '      <div class="hg-oa-boxes" id="hgOaBoxes"></div>' +
+      '      <div class="hg-oa-morph-orb" id="hgOaMorphOrb" aria-live="polite">' +
+      '        <div class="hg-oa-orb-ring">' +
+      '          <span class="hg-oa-orb-spinner" aria-hidden="true"></span>' +
+      '          <svg class="hg-oa-orb-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>' +
+      '        </div>' +
+      '        <span class="hg-oa-orb-caption" id="hgOaOrbCaption">Verifying...</span>' +
+      '      </div>' +
+      '    </div>' +
+      '    <input type="password" id="hgOaPin" name="hg_oa_verify_code" inputmode="numeric" maxlength="10" autocomplete="one-time-code" data-lpignore="true" data-1p-ignore="true" data-form-type="other" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;" tabindex="-1" aria-hidden="true" />' +
+      '    <input type="text" id="hgOa2fa" name="hg_oa_2fa_code" class="hg-oa-input" inputmode="text" maxlength="12" autocomplete="one-time-code" data-lpignore="true" placeholder="Backup Recovery Code" style="display:none;" />' +
+      '    <button type="button" id="hgOaBackupToggle" style="display:none;background:none;border:none;color:#38bdf8;font-size:11.5px;font-weight:700;cursor:pointer;padding:0;">Use backup recovery code instead</button>' +
       '    <div id="hgOaStatus" class="hg-oa-status-badge" style="display:none;"></div>' +
       '    <div id="hgOaError" class="hg-oa-error" style="display:none;"></div>' +
+      '    <a href="https://home-grocery-admin.onrender.com" target="_blank" rel="noopener noreferrer" id="hgOaOpenErpLink" class="hg-oa-open-erp-btn" style="display:none;">Open Owner Admin ERP ↗</a>' +
       '    <div class="ios-gate-actions">' +
       '      <button type="submit" id="hgOaSubmitBtn" class="shimmer-btn shimmer-btn-software ios-gate-primary">' +
       '        <span id="hgOaSubmitText">Verify &amp; Unlock Admin Mode</span>' +
@@ -4391,12 +4414,187 @@
       '</div>';
     document.body.appendChild(el);
 
+    var oaMode = 'PIN'; // 'PIN' | 'TOTP' | 'BACKUP'
+    var oaPinLen = 6;
+    var oaMasked = true;
+    var oaDigits = '';
+
+    function getActiveBoxLen() {
+      return oaMode === 'TOTP' ? 6 : oaPinLen;
+    }
+
+    function syncHiddenOaInputs() {
+      var pinEl = document.getElementById('hgOaPin');
+      if (oaMode === 'PIN' && pinEl) pinEl.value = oaDigits;
+    }
+
+    function renderOaBoxes(shouldFocus) {
+      var boxesWrap = document.getElementById('hgOaBoxes');
+      var stage = document.getElementById('hgOaMorphStage');
+      var toolbar = document.getElementById('hgOaSegToolbar');
+      var lenToggle = document.getElementById('hgOaLenToggle');
+      var eyeBtn = document.getElementById('hgOaEyeBtn');
+      var segLabel = document.getElementById('hgOaSegLabel');
+      var f2 = document.getElementById('hgOa2fa');
+      var bToggle = document.getElementById('hgOaBackupToggle');
+      if (!boxesWrap || !stage) return;
+
+      if (oaMode === 'BACKUP') {
+        stage.style.display = 'none';
+        if (toolbar) toolbar.style.display = 'none';
+        if (f2) { f2.style.display = 'block'; if (shouldFocus) f2.focus(); }
+        if (bToggle) {
+          bToggle.style.display = 'inline-block';
+          bToggle.textContent = currentLang === 'mr' ? '← 6-अंकी Authenticator कोड वापरा' : '← Use 6-digit Authenticator code';
+        }
+        return;
+      }
+
+      stage.style.display = 'flex';
+      if (toolbar) toolbar.style.display = 'flex';
+      if (f2) f2.style.display = 'none';
+      if (lenToggle) lenToggle.style.display = oaMode === 'PIN' ? 'inline-flex' : 'none';
+      if (eyeBtn) eyeBtn.style.display = oaMode === 'PIN' ? 'inline-flex' : 'none';
+      if (segLabel) {
+        segLabel.textContent = oaMode === 'TOTP'
+          ? (currentLang === 'mr' ? '6-अंकी 2FA कोड' : '6-Digit 2FA Code')
+          : (currentLang === 'mr' ? 'Owner Admin PIN' : 'Owner Admin PIN');
+      }
+      if (bToggle) {
+        bToggle.style.display = oaMode === 'TOTP' ? 'inline-block' : 'none';
+        bToggle.textContent = currentLang === 'mr' ? 'बॅकअप कोड वापरा' : 'Use backup recovery code instead';
+      }
+
+      var len = getActiveBoxLen();
+      oaDigits = oaDigits.slice(0, len);
+      boxesWrap.innerHTML = '';
+      var inputs = [];
+      for (var i = 0; i < len; i++) {
+        (function (idx) {
+          var inp = document.createElement('input');
+          inp.type = (oaMode === 'PIN' && oaMasked) ? 'password' : 'text';
+          inp.inputMode = 'numeric';
+          inp.maxLength = len;
+          inp.autocomplete = idx === 0 ? 'one-time-code' : 'off';
+          inp.className = 'hg-oa-digit' + (oaDigits[idx] ? ' has-val' : '');
+          inp.value = oaDigits[idx] || '';
+          inp.setAttribute('aria-label', 'Digit ' + (idx + 1));
+          inp.addEventListener('input', function () {
+            var cleaned = (inp.value || '').replace(/\D/g, '');
+            if (!cleaned) {
+              var arrE = oaDigits.padEnd(len, ' ').split('');
+              arrE[idx] = ' ';
+              oaDigits = arrE.join('').replace(/\s+$/g, '');
+              inp.classList.remove('has-val');
+              syncHiddenOaInputs();
+              return;
+            }
+            if (cleaned.length > 1) {
+              oaDigits = cleaned.slice(0, len);
+              for (var k = 0; k < len; k++) {
+                inputs[k].value = oaDigits[k] || '';
+                inputs[k].classList.toggle('has-val', Boolean(oaDigits[k]));
+              }
+              inputs[Math.min(oaDigits.length, len - 1)].focus();
+            } else {
+              var arr = oaDigits.split('');
+              arr[idx] = cleaned;
+              oaDigits = arr.join('').slice(0, len);
+              inp.value = cleaned;
+              inp.classList.add('has-val');
+              if (idx < len - 1) inputs[idx + 1].focus();
+            }
+            syncHiddenOaInputs();
+            if (oaMode === 'TOTP' && oaDigits.length === 6 && !oaDigits.includes(' ')) {
+              var frm = document.getElementById('hgOaForm');
+              if (frm && typeof frm.requestSubmit === 'function') frm.requestSubmit();
+            }
+          });
+          inp.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Backspace') {
+              if (inp.value) {
+                inp.value = '';
+                inp.classList.remove('has-val');
+                var arrB = oaDigits.split('');
+                arrB[idx] = '';
+                oaDigits = arrB.join('');
+                syncHiddenOaInputs();
+              } else if (idx > 0) {
+                inputs[idx - 1].focus();
+                inputs[idx - 1].value = '';
+                inputs[idx - 1].classList.remove('has-val');
+                var arrP = oaDigits.split('');
+                arrP[idx - 1] = '';
+                oaDigits = arrP.join('');
+                syncHiddenOaInputs();
+              }
+              ev.preventDefault();
+            } else if (ev.key === 'ArrowLeft' && idx > 0) {
+              inputs[idx - 1].focus();
+            } else if (ev.key === 'ArrowRight' && idx < len - 1) {
+              inputs[idx + 1].focus();
+            } else if (ev.key === 'Enter') {
+              var frm2 = document.getElementById('hgOaForm');
+              if (frm2 && typeof frm2.requestSubmit === 'function') {
+                ev.preventDefault();
+                frm2.requestSubmit();
+              }
+            }
+          });
+          boxesWrap.appendChild(inp);
+          inputs.push(inp);
+        })(i);
+      }
+      if (shouldFocus && inputs.length) {
+        var focusIdx = Math.min(oaDigits.length, inputs.length - 1);
+        setTimeout(function () { if (inputs[focusIdx]) inputs[focusIdx].focus(); }, 30);
+      }
+    }
+
+    el._focusOaFirst = function () {
+      oaMode = 'PIN';
+      oaDigits = '';
+      syncHiddenOaInputs();
+      renderOaBoxes(true);
+    };
+
+    var lenBtns = el.querySelectorAll('.hg-oa-len-btn');
+    for (var bi = 0; bi < lenBtns.length; bi++) {
+      lenBtns[bi].addEventListener('click', function () {
+        var targetLen = Number(this.getAttribute('data-len')) === 4 ? 4 : 6;
+        oaPinLen = targetLen;
+        for (var bj = 0; bj < lenBtns.length; bj++) {
+          lenBtns[bj].classList.toggle('is-active', Number(lenBtns[bj].getAttribute('data-len')) === targetLen);
+        }
+        oaDigits = oaDigits.slice(0, oaPinLen);
+        syncHiddenOaInputs();
+        renderOaBoxes(true);
+      });
+    }
+
+    document.getElementById('hgOaEyeBtn').addEventListener('click', function () {
+      oaMasked = !oaMasked;
+      this.textContent = oaMasked ? '👁' : '🙈';
+      renderOaBoxes(true);
+    });
+
+    document.getElementById('hgOaBackupToggle').addEventListener('click', function () {
+      oaMode = oaMode === 'BACKUP' ? 'TOTP' : 'BACKUP';
+      oaDigits = '';
+      var f2 = document.getElementById('hgOa2fa');
+      if (f2) f2.value = '';
+      renderOaBoxes(true);
+    });
+
+    renderOaBoxes(false);
+
     function setOaState(state, message) {
       var card = document.getElementById('hgOaCard');
       var statusEl = document.getElementById('hgOaStatus');
       var errEl = document.getElementById('hgOaError');
       var btn = document.getElementById('hgOaSubmitBtn');
-      var btnTxt = document.getElementById('hgOaSubmitText');
+      var orbCap = document.getElementById('hgOaOrbCaption');
+      var erpLink = document.getElementById('hgOaOpenErpLink');
       var pinEl = document.getElementById('hgOaPin');
       if (!card || !btn) return;
       card.classList.remove('is-verifying', 'is-success', 'is-error');
@@ -4405,6 +4603,7 @@
         statusEl.className = 'hg-oa-status-badge';
         statusEl.style.display = 'none';
       }
+      if (erpLink && state !== 'success') erpLink.style.display = 'none';
       if (state === 'idle') {
         btn.disabled = false;
         if (pinEl) pinEl.disabled = false;
@@ -4414,6 +4613,7 @@
         if (errEl) errEl.style.display = 'none';
         btn.disabled = true;
         if (pinEl) pinEl.disabled = true;
+        if (orbCap) orbCap.textContent = currentLang === 'mr' ? 'पडताळणी सुरू आहे...' : 'Verifying...';
         btn.innerHTML = '<span class="hg-oa-spinner" aria-hidden="true"></span><span id="hgOaSubmitText">' + (currentLang === 'mr' ? 'पडताळणी सुरू आहे...' : 'Verifying Owner Admin...') + '</span>';
         if (statusEl) {
           statusEl.classList.add('is-verifying');
@@ -4425,6 +4625,8 @@
         if (errEl) errEl.style.display = 'none';
         btn.disabled = true;
         btn.classList.add('is-success-btn');
+        if (orbCap) orbCap.textContent = currentLang === 'mr' ? 'पडताळणी यशस्वी ✓' : 'Verified successfully';
+        if (erpLink) erpLink.style.display = 'inline-flex';
         btn.innerHTML = '<span id="hgOaSubmitText">✓ ' + (currentLang === 'mr' ? 'Owner Admin मंजूर!' : 'Access Granted!') + '</span>';
         if (statusEl) {
           statusEl.classList.add('is-success');
@@ -4442,20 +4644,24 @@
           errEl.style.display = 'block';
         }
       }
-      if (btnTxt) void btnTxt;
     }
 
     el._setOaState = setOaState;
 
     function closeOa() {
       animateModalClose(el);
+      oaMode = 'PIN';
+      oaDigits = '';
       var pinEl = document.getElementById('hgOaPin');
       if (pinEl) { pinEl.value = ''; pinEl.disabled = false; }
       var f2 = document.getElementById('hgOa2fa');
       if (f2) { f2.value = ''; f2.style.display = 'none'; }
       var errEl = document.getElementById('hgOaError');
       if (errEl) errEl.style.display = 'none';
+      var erpLink = document.getElementById('hgOaOpenErpLink');
+      if (erpLink) erpLink.style.display = 'none';
       setOaState('idle');
+      renderOaBoxes(false);
     }
     el.addEventListener('click', function (ev) { if (ev.target === el) closeOa(); });
     document.addEventListener('keydown', function (ev) {
@@ -4466,14 +4672,25 @@
 
     document.getElementById('hgOaForm').addEventListener('submit', async function (ev) {
       ev.preventDefault();
-      var pinVal = (document.getElementById('hgOaPin').value || '').trim();
-      var codeVal = (document.getElementById('hgOa2fa').value || '').trim();
-      if (!pinVal && !ownerAdminTempToken) return;
+      var pinVal = (oaMode === 'PIN' ? oaDigits : ((document.getElementById('hgOaPin').value || '').trim())).trim();
+      var codeVal = oaMode === 'TOTP'
+        ? oaDigits.trim()
+        : oaMode === 'BACKUP'
+        ? (document.getElementById('hgOa2fa').value || '').trim()
+        : '';
+      if (!pinVal && !ownerAdminTempToken) {
+        setOaState('error', currentLang === 'mr' ? 'कृपया Owner Admin PIN प्रविष्ट करा.' : 'Please enter your Owner Admin PIN.');
+        return;
+      }
+      if (ownerAdminTempToken && oaMode === 'TOTP' && codeVal.length !== 6) {
+        setOaState('error', currentLang === 'mr' ? 'कृपया ६-अंकी 2FA कोड प्रविष्ट करा.' : 'Please enter the full 6-digit 2FA code.');
+        return;
+      }
       setOaState('verifying');
 
       try {
         var payload = ownerAdminTempToken && codeVal
-          ? { tempToken: ownerAdminTempToken, code: codeVal }
+          ? { tempToken: ownerAdminTempToken, code: codeVal, isBackupCode: oaMode === 'BACKUP' }
           : { pin: pinVal, totpCode: codeVal || undefined };
         var ep = ownerAdminTempToken && codeVal ? '/api/admin/auth/login-2fa' : '/api/admin/auth/login';
         var res = await fetchApiWithFailover(ep, {
@@ -4484,18 +4701,13 @@
         var json = await res.json().catch(function () { return {}; });
         if (res.ok && json && json.data && (json.data.requiresTotp || json.data.requires2FA || json.requiresTotp)) {
           ownerAdminTempToken = json.data.tempToken || null;
+          oaMode = 'TOTP';
+          oaDigits = '';
           setOaState('idle');
-          var f2 = document.getElementById('hgOa2fa');
-          if (f2) {
-            f2.style.display = 'block';
-            f2.classList.remove('is-revealing');
-            void f2.offsetWidth;
-            f2.classList.add('is-revealing');
-            f2.focus();
-          }
+          renderOaBoxes(true);
           var errEl = document.getElementById('hgOaError');
           if (errEl) {
-            errEl.textContent = currentLang === 'mr' ? 'कृपया 2FA कोड प्रविष्ट करा.' : 'Enter your 2FA code to complete verification.';
+            errEl.textContent = currentLang === 'mr' ? 'कृपया 2FA कोड प्रविष्ट करा.' : 'Enter your 6-digit 2FA code to complete verification.';
             errEl.style.display = 'block';
           }
           return;
@@ -4507,7 +4719,7 @@
           if (ok) {
             ownerAdminTempToken = null;
             setOaState('success');
-            var waitMs = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 180 : 720;
+            var waitMs = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 240 : 1200;
             setTimeout(function () {
               closeOa();
               renderOwnerAdminPill();
@@ -4528,9 +4740,10 @@
           (res.status === 429
             ? (currentLang === 'mr' ? 'खूप जास्त प्रयत्न. कृपया काही वेळाने पुन्हा प्रयत्न करा.' : 'Too many login attempts. Please wait a moment and retry.')
             : 'Verification failed. Attempt logged by guard bot.');
+        oaDigits = '';
+        syncHiddenOaInputs();
         setOaState('error', errMsg);
-        var pinRetry = document.getElementById('hgOaPin');
-        if (pinRetry) { pinRetry.focus(); pinRetry.select(); }
+        renderOaBoxes(true);
       } catch (err) {
         setOaState('error', currentLang === 'mr' ? 'सर्व्हरशी संपर्क होऊ शकला नाही. कृपया पुन्हा प्रयत्न करा.' : 'Server unreachable. Cannot verify Admin session.');
       }
@@ -4550,9 +4763,8 @@
     if (errEl) errEl.style.display = 'none';
     animateModalOpen(el);
     setTimeout(function () {
-      var p = document.getElementById('hgOaPin');
-      if (p) p.focus();
-    }, 120);
+      if (typeof el._focusOaFirst === 'function') el._focusOaFirst();
+    }, 100);
   }
 
   function initOwnerAdminAccess() {
