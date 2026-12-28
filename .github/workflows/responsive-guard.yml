@@ -1,0 +1,73 @@
+name: Website Mobile Responsive & Integrity Guard Bot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'android/index.html'
+      - 'software/index.html'
+      - 'ios/index.html'
+      - 'assets/auramail.css'
+      - 'assets/auramail.js'
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  responsive-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+
+      - name: Run Multi-Viewport Responsive Overflow Guard
+        run: |
+          node -e "
+            const { chromium } = require('playwright');
+            const viewports = [
+              { width: 320, height: 640 },
+              { width: 360, height: 780 },
+              { width: 390, height: 844 },
+              { width: 412, height: 915 },
+              { width: 768, height: 1024 }
+            ];
+            const pages = ['/', '/android/', '/software/', '/ios/'];
+            (async () => {
+              const browser = await chromium.launch();
+              const failures = [];
+              for (const vp of viewports) {
+                const ctx = await browser.newContext({ viewport: vp, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36' });
+                const page = await ctx.newPage();
+                for (const p of pages) {
+                  await page.goto('https://homegrocery.online' + p + '?cb=' + Date.now(), { waitUntil: 'domcontentloaded', timeout: 30000 });
+                  await page.waitForTimeout(800);
+                  const res = await page.evaluate(() => ({
+                    scrollWidth: document.documentElement.scrollWidth,
+                    innerWidth: window.innerWidth,
+                    overflow: document.documentElement.scrollWidth - window.innerWidth
+                  }));
+                  console.log(vp.width + 'x' + vp.height + ' ' + p + ' overflow=' + res.overflow + 'px');
+                  if (res.overflow > 2) failures.push(vp.width + 'x' + vp.height + ' ' + p + ' overflow=' + res.overflow + 'px');
+                }
+                await ctx.close();
+              }
+              await browser.close();
+              if (failures.length) {
+                console.error('RESPONSIVE FAILURES:', failures);
+                process.exit(1);
+              }
+              console.log('ALL 20 MOBILE/TABLET VIEWPORT CHECKS PASSED');
+            })();
+          "

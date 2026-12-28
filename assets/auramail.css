@@ -6611,6 +6611,114 @@ html[data-hg-theme="light"] .hg-tg-share-btn {
   }
 }
 
+/* ============================================================================
+   RESPONSIVE MOBILE GUARD HARDENING (320px / 360px / 390px / 412px / 768px)
+   Prevents horizontal overflow, SHA-256 blowout, and floating-pill overlap
+   ============================================================================ */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+.hg-hud-val,
+.sha-hash-code,
+.dl-cs-hash,
+.win-edition-meta code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.site-footer {
+  padding-bottom: max(92px, calc(76px + env(safe-area-inset-bottom, 0px)));
+}
+@media (max-width: 640px) {
+  .container {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-cta-group .shimmer-btn,
+  .hero-cta-group .btn-glass {
+    width: 100%;
+    justify-content: center;
+  }
+  .hg-hud-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .hg-hud-val {
+    text-align: left;
+  }
+  .hg-viral-strip {
+    padding: 14px;
+  }
+  .hg-viral-btns {
+    width: 100%;
+    flex-direction: column;
+  }
+  .hg-viral-btns > * {
+    width: 100%;
+    justify-content: center;
+  }
+  .hg-guide-float-bubble {
+    right: 4px;
+    bottom: 6px;
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+  }
+  .hg-guide-preview {
+    padding-bottom: 54px;
+  }
+  .portal-card,
+  .bento-card,
+  .hg-demo-panel,
+  .hg-guide-card {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+@media (max-width: 480px) {
+  .hg-demo-custom-form {
+    grid-template-columns: 1fr;
+  }
+  .hg-demo-custom-form input,
+  .hg-demo-custom-form .hg-demo-add-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .hg-demo-chip {
+    font-size: 0.75rem;
+    padding: 6px 10px;
+  }
+  .hg-owner-admin-pill {
+    left: 8px;
+    right: 8px;
+    bottom: 72px;
+    max-width: calc(100vw - 16px);
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 10.5px;
+  }
+}
+@media (max-width: 360px) {
+  .hg-oa-digit {
+    width: 34px;
+    height: 44px;
+    font-size: 16px;
+    border-radius: 10px;
+  }
+  .hg-oa-boxes {
+    gap: 5px;
+  }
+  .hero-title {
+    font-size: 1.65rem !important;
+  }
+}
+
 
 
 

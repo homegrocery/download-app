@@ -232,7 +232,7 @@
       platformWindowsTab: 'Windows PC (.exe) • Win 7–12',
       dlTitle: 'आताच Android साठी डाऊनलोड करा',
       dlDesc: 'अधिकृत क्रिप्टोग्राफिक SHA-256 पडताळणीसह थेट सुरक्षित APK डाऊनलोड करा. तृतीय-पक्ष ॲप स्टोअरवर अवलंबून राहण्याची गरज नाही.',
-      dlBtnText: 'अधिकृत APK डाऊनलोड करा (v1.0.4 Build 7)',
+      dlBtnText: 'अधिकृत APK डाऊनलोड करा (v1.0.4 Build 8)',
       dlBtnSub: 'आकार: 7.57 MB • Android 5.1+',
       shaTitle: 'अधिकृत SHA-256 क्रिप्टोग्राफिक चेकसम',
       shaCopyBtn: 'हॅश कॉपी करा',
@@ -252,7 +252,7 @@
       softDlBtnLabel: 'डाऊनलोड करा (.exe)',
 
       // Dedicated /android/ Page
-      andHeroPill: 'ANDROID PRODUCTION • v1.0.4 (BUILD 7) • SHA-256 & RSA-4096',
+      andHeroPill: 'ANDROID PRODUCTION • v1.0.4 (BUILD 8) • SHA-256 & RSA-4096',
       andHeroTitle1: 'Home Grocery ',
       andHeroTitleGrad: 'Android APK डाऊनलोड',
       andHeroSub: 'Android 5.1 ते Android 15+ साठी फक्त 7.57 MB चे १००% ऑफलाइन, मोफत आणि जाहिरातमुक्त किराणा यादी व मासिक बजेट ॲप.',
@@ -287,7 +287,7 @@
 
       // Verified Downloader Window
       dlModalTitle: 'अधिकृत उत्पादन डाऊनलोडर',
-      dlModalSub: 'क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.4 (Build 7)',
+      dlModalSub: 'क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.4 (Build 8)',
       dlMetaVer: 'आवृत्ती:',
       dlMetaCode: 'versionCode:',
       dlMetaChannel: 'चॅनेल:',
@@ -306,7 +306,7 @@
       dlComputedHashLabel: 'मोजलेला SHA-256 (गणित):',
       dlVerdictSuccess: '१००% क्रिप्टोग्राफिक हॅश पडताळणी यशस्वी',
       dlGuideTitle: 'APK यशस्वीरित्या डाऊनलोड झाला! इन्स्टॉल कसे करावे:',
-      dlGuide1: 'डाऊनलोड्स फोल्डरमधील HomeGrocery-v1.0.4-build7.apk उघडा.',
+      dlGuide1: 'डाऊनलोड्स फोल्डरमधील HomeGrocery-v1.0.4-build8.apk उघडा.',
       dlGuide2: 'Google Play Protect सूचना आल्यास \'More details\' वर टॅप करून \'Install anyway\' निवडा.',
       dlBtnCancel: 'रद्द करा (थांबवा)',
       dlBtnStart: 'डाऊनलोड सुरू करा',
@@ -347,7 +347,7 @@
       bugTrackTelegramLink: 'Telegram मदत ↗',
       navHome: 'मुख्य पृष्ठ',
       navKiranaGuide: 'किराणा गाइड',
-      androidHeroPill: 'अधिकृत Android रिलीज • v1.0.4 (Build 7)',
+      androidHeroPill: 'अधिकृत Android रिलीज • v1.0.4 (Build 8)',
       androidHeroTitle1: 'Android फोनसाठी सुरक्षित',
       androidHeroTitleGrad: 'ऑफलाइन APK डाऊनलोड करा',
       androidHeroDesc: 'Android 5.1 ते Android 15+ सर्व स्मार्टफोनवर चालणारे 7.57 MB चे हलके, १००% मोफत आणि जाहिरातमुक्त किराणा यादी व बजेट ॲप. क्रिप्टोग्राफिक AES-256-GCM व SHA-256 पडताळणीसह.',
@@ -370,7 +370,7 @@
       iosNavLaunch: 'ॲप उघडा',
       iosBackBtn: 'मुख्य वेबसाइटवर परत जा (Back)',
       iosBackShort: 'परत जा (Back)',
-      iosHeroPill: 'iPhone व iPad PWA • v1.0.4 (Build 7) • App Store शिवाय',
+      iosHeroPill: 'iPhone व iPad PWA • v1.0.4 (Build 8) • App Store शिवाय',
       iosHeroTitle1: 'iPhone आणि iPad साठी',
       iosHeroTitleGrad: 'ऑफलाइन Home Grocery PWA',
       iosHeroDesc: 'कोणत्याही App Store डाउनलोडशिवाय तुमच्या iPhone वर थेट Safari मधून Add to Home Screen करा आणि संपूर्ण मराठी किराणा यादी, Google मराठी टायपिंग, मासिक बजेट व A4 PDF अनुभव घ्या.',
@@ -423,7 +423,7 @@
       stepNum1: '१',
       stepNum2: '२',
       stepNum3: '३',
-      guideBotPill: '🤖 v1.0.4 (Build 7) • सेंटर केलेला AI असिस्टंट + वन-टाइम टूर',
+      guideBotPill: '🤖 v1.0.4 (Build 8) • सेंटर केलेला AI असिस्टंट + वन-टाइम टूर',
       guideBotTitle: 'नोंदणीपासून A4 बिल प्रिंटपर्यंत — AI असिस्टंट आणि वन-टाइम अ‍ॅप टूर प्रत्येक पावलावर सोबत!',
       guideBotDesc: 'Android APK, Windows PC (.exe) आणि iPhone Safari PWA या तिन्ही आवृत्त्यांमध्ये आता जुना स्टॅटिक गाईड काढून नवीन सेंटर केलेला AI असिस्टंट (MR/HI/EN भाषा लॉक), वन-टाइम अ‍ॅप टूर आणि @homegrocerysupportbot मदत जोडली आहे.',
       guideStep1Title: '१. नोंदणी & ईमेल OTP',
@@ -434,11 +434,11 @@
       guideStep3Desc: 'फक्त निवडलेल्या भाषेतच अचूक उत्तर — डिव्हाइस अ‍ॅक्टिव्हेशन व बिल मदत.',
       guideStep4Title: '४. @homegrocerysupportbot मदत',
       guideStep4Desc: 'अधिक मदतीसाठी लॉगिनवरून थेट Telegram किंवा Help Center तिकीट.',
-      guideChipAndroid: '🤖 Android APK (Build 7)',
-      guideChipWindows: '💻 Windows (.exe) (Build 7)',
-      guideChipIos: '📱 iPhone Safari PWA (Build 7)',
+      guideChipAndroid: '🤖 Android APK (Build 8)',
+      guideChipWindows: '💻 Windows (.exe) (Build 8)',
+      guideChipIos: '📱 iPhone Safari PWA (Build 8)',
       guideBotWinTitle: 'Home Grocery AI असिस्टंट',
-      guideBotWinSub: 'v1.0.4 Build 7 • MR / HI / EN लॉक',
+      guideBotWinSub: 'v1.0.4 Build 8 • MR / HI / EN लॉक',
       guideBotMsg: '👋 नमस्कार! मी तुमचा AI असिस्टंट आहे — नोंदणी, डिव्हाइस अ‍ॅक्टिव्हेशन, टूर किंवा A4 बिलासाठी काहीही विचारा!',
       guideBotChip1: '▶️ वन-टाइम अ‍ॅप टूर सुरू करा',
       guideBotChip2: '🛡️ डिव्हाइस अ‍ॅक्टिव्हेशन कसे करावे?',
@@ -606,7 +606,7 @@
       platformWindowsTab: 'Windows PC (.exe) • Win 7–12',
       dlTitle: 'Download Home Grocery for Android',
       dlDesc: 'Download the cryptographically verified APK directly. No middleman app store, no hidden tracking, and instant installation.',
-      dlBtnText: 'Download Official APK (v1.0.4 Build 7)',
+      dlBtnText: 'Download Official APK (v1.0.4 Build 8)',
       dlBtnSub: 'Size: 7.57 MB • Android 5.1+',
       shaTitle: 'Official SHA-256 Cryptographic Checksum',
       shaCopyBtn: 'Copy Hash',
@@ -626,7 +626,7 @@
       softDlBtnLabel: 'Download (.exe)',
 
       // Dedicated /android/ Page
-      andHeroPill: 'ANDROID PRODUCTION • v1.0.4 (BUILD 7) • SHA-256 & RSA-4096',
+      andHeroPill: 'ANDROID PRODUCTION • v1.0.4 (BUILD 8) • SHA-256 & RSA-4096',
       andHeroTitle1: 'Home Grocery ',
       andHeroTitleGrad: 'Android APK Download',
       andHeroSub: '100% offline, free, and ad-free household kirana list & monthly budget app (7.57 MB) for Android 5.1 through Android 15+.',
@@ -661,7 +661,7 @@
 
       // Verified Downloader Window
       dlModalTitle: 'Official Production Downloader',
-      dlModalSub: 'Cryptographic Integrity Gateway • v1.0.4 (Build 7)',
+      dlModalSub: 'Cryptographic Integrity Gateway • v1.0.4 (Build 8)',
       dlMetaVer: 'Version:',
       dlMetaCode: 'versionCode:',
       dlMetaChannel: 'Channel:',
@@ -680,7 +680,7 @@
       dlComputedHashLabel: 'Computed SHA-256 (Calculated):',
       dlVerdictSuccess: '100% Cryptographic Checksum Match Verified',
       dlGuideTitle: 'APK delivered successfully! How to install:',
-      dlGuide1: 'Open HomeGrocery-v1.0.4-build7.apk from your Downloads folder.',
+      dlGuide1: 'Open HomeGrocery-v1.0.4-build8.apk from your Downloads folder.',
       dlGuide2: 'If Google Play Protect alert appears, tap \'More details\' and select \'Install anyway\'.',
       dlBtnCancel: 'Cancel (Stop)',
       dlBtnStart: 'Start Download',
@@ -721,7 +721,7 @@
       bugTrackTelegramLink: 'Telegram Help ↗',
       navHome: 'Home',
       navKiranaGuide: 'Kirana Guide',
-      androidHeroPill: 'Official Android Release • v1.0.4 (Build 7)',
+      androidHeroPill: 'Official Android Release • v1.0.4 (Build 8)',
       androidHeroTitle1: 'Download Official Secure',
       androidHeroTitleGrad: 'Offline Android APK',
       androidHeroDesc: 'Lightweight 7.57 MB offline-first kirana list and monthly family budget app for Android 5.1 through Android 15+. Protected with AES-256-GCM encryption, RSA-4096 signing, and SHA-256 verification.',
@@ -744,7 +744,7 @@
       iosNavLaunch: 'Open App',
       iosBackBtn: 'Back to Home Website',
       iosBackShort: 'Back',
-      iosHeroPill: 'iPhone & iPad PWA • v1.0.4 (Build 7) • No App Store Needed',
+      iosHeroPill: 'iPhone & iPad PWA • v1.0.4 (Build 8) • No App Store Needed',
       iosHeroTitle1: 'Offline Home Grocery PWA for',
       iosHeroTitleGrad: 'iPhone & iPad Safari',
       iosHeroDesc: 'Add Home Grocery directly to your iPhone Home Screen from Safari without an App Store download — featuring Google Marathi phonetic typing, offline lists, budget tracking, and A4 PDF receipts.',
@@ -797,7 +797,7 @@
       stepNum1: '1',
       stepNum2: '2',
       stepNum3: '3',
-      guideBotPill: '🤖 v1.0.4 (Build 7) • Centered AI Assistant + One-Time App Tour',
+      guideBotPill: '🤖 v1.0.4 (Build 8) • Centered AI Assistant + One-Time App Tour',
       guideBotTitle: 'From Sign-Up to A4 Receipt — Centered AI Assistant & One-Time Tour Guide Every Step!',
       guideBotDesc: 'Android APK, Windows PC (.exe), and iPhone Safari PWA now feature the upgraded centered AI Assistant (strict MR/HI/EN language lock), a clean one-time App Tour (no cluttered static Guide tab), and instant @homegrocerysupportbot escalation!',
       guideStep1Title: '1. Registration & Email OTP',
@@ -808,11 +808,11 @@
       guideStep3Desc: 'Replies strictly in your selected language for activation, PIN & PDF help.',
       guideStep4Title: '4. @homegrocerysupportbot Support',
       guideStep4Desc: 'Direct Telegram link from Login or Help Center ticket from Dashboard.',
-      guideChipAndroid: '🤖 Android APK (Build 7)',
-      guideChipWindows: '💻 Windows (.exe) (Build 7)',
-      guideChipIos: '📱 iPhone Safari PWA (Build 7)',
+      guideChipAndroid: '🤖 Android APK (Build 8)',
+      guideChipWindows: '💻 Windows (.exe) (Build 8)',
+      guideChipIos: '📱 iPhone Safari PWA (Build 8)',
       guideBotWinTitle: 'Home Grocery AI Assistant',
-      guideBotWinSub: 'v1.0.4 Build 7 • MR / HI / EN Lock',
+      guideBotWinSub: 'v1.0.4 Build 8 • MR / HI / EN Lock',
       guideBotMsg: '👋 Hi! Ask me about registration, device activation, the one-time tour, or A4 receipts!',
       guideBotChip1: '▶️ Launch One-Time App Tour',
       guideBotChip2: '🛡️ How does device activation work?',
@@ -2417,21 +2417,21 @@
 
   const OFFICIAL_RELEASE = {
     versionName: '1.0.4',
-    buildNumber: 7,
-    versionCode: 43,
-    apkFilename: 'HomeGrocery-v1.0.4-build7.apk',
-    downloadUrl: '/HomeGrocery-v1.0.4-build7.apk',
+    buildNumber: 8,
+    versionCode: 44,
+    apkFilename: 'HomeGrocery-v1.0.4-build8.apk',
+    downloadUrl: '/HomeGrocery-v1.0.4-build8.apk',
     sizeBytes: 7937773,
-    expectedSha256: 'D28DA69EAECA6E2E8EDF1D24943975219F13ED0E01B83815A831F48DFEC6FE92'
+    expectedSha256: '45076002EE9014958B209EDFA36F41F49500A1B721734BB60F1D09E2DA80B14C'
   };
 
   const OFFICIAL_WINDOWS_RELEASE = {
     versionName: '1.0.4',
-    buildNumber: 7,
-    versionCode: 1020,
+    buildNumber: 8,
+    versionCode: 1021,
     filename: 'HomeGrocery-Setup-v1.0.4-x64.exe',
-    sizeBytes: 85455047,
-    expectedSha256: '1B5E5E79EC43EEF8B396D1799DD7D188D33527D9E6EDADB1A98E8912EB32C4FB',
+    sizeBytes: 85454962,
+    expectedSha256: 'EDD1CEA112E05BAACC2C1A16BCEE96FB892F68C590543D8A795E743AB1845BAA',
     binaryAvailable: true
   };
 
@@ -3634,14 +3634,52 @@
       '</svg>';
   }
 
+  var cachedRefinedOs = null;
+
   function detectClientOs() {
+    if (cachedRefinedOs && cachedRefinedOs !== 'other') return cachedRefinedOs;
     var ua = (navigator.userAgent || '').toLowerCase();
-    var chPlatform = (navigator.userAgentData && navigator.userAgentData.platform ? navigator.userAgentData.platform : '').toLowerCase();
-    var isIpadDesktopUa = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-    if (/iphone|ipad|ipod/.test(ua) || isIpadDesktopUa) return 'ios';
-    if (/android/.test(ua) || chPlatform === 'android') return 'android';
+    var chData = navigator.userAgentData || null;
+    var chPlatform = (chData && chData.platform ? chData.platform : '').toLowerCase();
+    var chMobile = Boolean(chData && chData.mobile === true);
+    var navPlat = (navigator.platform || '').toLowerCase();
+    var maxTouch = Number(navigator.maxTouchPoints || 0);
+    var isIpadDesktopUa = navigator.platform === 'MacIntel' && maxTouch > 1;
+    var minScreen = Math.min(window.screen && window.screen.width ? window.screen.width : 9999, window.screen && window.screen.height ? window.screen.height : 9999);
+
+    // 1. iOS / iPadOS
+    if (/iphone|ipad|ipod/.test(ua) || isIpadDesktopUa || chPlatform === 'ios') return 'ios';
+
+    // 2. Direct Android signals (standard browsers, WebViews, Chrome Client Hints)
+    if (/android|dalvik|wv\)|; wv\b|samsungbrowser|miuibrowser|ucbrowser|heytapbrowser|vivobrowser|oppobrowser|huaweibrowser|silk|firefox focus|duckduckgo.*android/.test(ua) || chPlatform === 'android') {
+      return 'android';
+    }
+
+    // 3. Android device-model & Desktop-Site / Reduced-UA Linux+Touch heuristics
+    var isAndroidVendorToken = /\b(pixel|redmi|poco|oneplus|realme|xiaomi|oppo|vivo|iqoo|motorola|infinix|tecno|nokia|sm-[a-z0-9]{3,}|aarch64|armv[78])\b/.test(ua);
+    var isLinuxLike = /linux|x11/.test(ua) || navPlat.indexOf('linux') >= 0;
+    if (chMobile || (isLinuxLike && maxTouch >= 1 && (minScreen <= 960 || isAndroidVendorToken)) || (isAndroidVendorToken && maxTouch >= 1)) {
+      return 'android';
+    }
+
+    // 4. Windows PC
     if (/windows|win32|win64|wow64|winnt/.test(ua) || chPlatform === 'windows') return 'windows';
+
     return 'other';
+  }
+
+  // Refine Android/Windows/iOS asynchronously via Chromium high-entropy Client Hints
+  if (typeof navigator !== 'undefined' && navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
+    navigator.userAgentData.getHighEntropyValues(['platform', 'mobile', 'model']).then(function (hints) {
+      var p = String(hints && hints.platform ? hints.platform : '').toLowerCase();
+      if (p === 'android' || (hints && hints.mobile === true && p !== 'ios' && !/iphone|ipad|ipod/i.test(navigator.userAgent || ''))) {
+        cachedRefinedOs = 'android';
+      } else if (p === 'ios') {
+        cachedRefinedOs = 'ios';
+      } else if (p === 'windows') {
+        cachedRefinedOs = 'windows';
+      }
+    }).catch(function () {});
   }
 
   function getDetectedDeviceLabel(os, dict) {
