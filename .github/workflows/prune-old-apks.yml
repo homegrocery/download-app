@@ -1,0 +1,59 @@
+name: Auto-Prune Old APKs (Keep Latest 3)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'HomeGrocery-v*.apk'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prune-apks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Keep strictly latest 3 production APKs (and active update.json APK)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const { execSync } = require("child_process");
+            const KEEP = 3;
+            let activeApk = "";
+            try {
+              const u = JSON.parse(fs.readFileSync("update.json", "utf8"));
+              const m = String(u.apkUrl || "").match(/(HomeGrocery-v[\d.]+-build\d+\.apk)/);
+              if (m) activeApk = m[1];
+            } catch {}
+            const files = fs.readdirSync(".")
+              .filter(f => /^HomeGrocery-v\d+\.\d+\.\d+-build\d+\.apk$/.test(f));
+            const parse = f => {
+              const m = f.match(/^HomeGrocery-v(\d+)\.(\d+)\.(\d+)-build(\d+)\.apk$/);
+              return [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4])];
+            };
+            files.sort((a, b) => {
+              const pa = parse(a), pb = parse(b);
+              for (let i = 0; i < 4; i++) if (pa[i] !== pb[i]) return pb[i] - pa[i];
+              return 0;
+            });
+            const keepSet = new Set(files.slice(0, KEEP));
+            if (activeApk) keepSet.add(activeApk);
+            const toDelete = files.filter(f => !keepSet.has(f));
+            console.log("Keeping APKs:", Array.from(keepSet));
+            if (!toDelete.length) {
+              console.log("Nothing to prune.");
+              process.exit(0);
+            }
+            for (const f of toDelete) {
+              console.log("Removing old APK:", f);
+              execSync(`git rm -f -- "${f}"`, { stdio: "inherit" });
+            }
+            execSync("git config user.name \"github-actions[bot]\"");
+            execSync("git config user.email \"github-actions[bot]@users.noreply.github.com\"");
+            execSync("git commit -m \"chore(retention): auto-prune APKs older than latest 3 builds\"");
+            execSync("git push origin main", { stdio: "inherit" });
+          '
