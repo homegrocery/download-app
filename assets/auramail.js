@@ -444,6 +444,30 @@
       guideBotChip2: '🛡️ डिव्हाइस अ‍ॅक्टिव्हेशन कसे करावे?',
       guideBotChip3: '🛒 मराठी ड्रॉपडाऊन व A4 PDF बिल',
       guideBotChip4: '💬 @homegrocerysupportbot मदत ↗',
+      demoBadge: '⚡ डाऊनलोड न करता आत्ताच ट्राय करा',
+      demoTitle: '६० सेकंदात तुमची स्वतःची किराणा यादी व A4 बिल तयार करा',
+      demoDesc: 'अ‍ॅप खरोखर कसे चालते ते आधी येथेच वापरून पहा — शून्य डाउनलोड, शून्य लॉगिन, १००% मोफत!',
+      demoPickTitle: '१. वस्तू निवडा (एका टॅपवर जोडा)',
+      demoBudgetLabel: 'बजेट (₹):',
+      demoNamePh: 'इतर वस्तू (उदा. पोहे १ किलो)',
+      demoAddBtn: '+ जोडा',
+      cmpOldHead: '❌ कागदी चिठ्ठी / Notes',
+      cmpOld1: 'बेरीज व बजेट हाताने मोजावे लागते',
+      cmpOld2: 'जुनी यादी हरवते, पुन्हा लिहावी लागते',
+      cmpOld3: 'दुकानदाराला स्पष्ट A4 बिल देता येत नाही',
+      cmpNewHead: '✅ Home Grocery अ‍ॅप',
+      cmpNew1: 'स्वयंचलित बजेट अलर्ट व बचत ट्रॅकर',
+      cmpNew2: 'ऑफलाइन AES-256 एन्क्रिप्टेड सुरक्षित यादी',
+      cmpNew3: 'एका टॅपवर मराठी A4 PDF बिल व शेअर',
+      demoListTitle: '२. तुमची थेट यादी व बजेट',
+      demoResetBtn: 'रीसेट',
+      demoBillBtn: '🖨️ सॅम्पल A4 बिल पहा / प्रिंट करा',
+      demoWaBtn: '📲 ही यादी WhatsApp वर पाठवा',
+      viralTitle: 'उपयुक्त वाटले का? तुमच्या कुटुंबातील WhatsApp ग्रुपवर शेअर करा!',
+      viralSub: '१००% मोफत, शून्य जाहिराती आणि सुरक्षित घरगुती किराणा साधन — प्रत्येक कुटुंबासाठी.',
+      viralWaBtn: '📲 WhatsApp वर शेअर करा',
+      viralCopyBtn: '🔗 लिंक कॉपी करा',
+      viralTgBtn: '💬 Telegram मदत ↗',
       navTerms: 'वापर अटी व पारदर्शकता',
       iosGatePill: 'फक्त iPhone / iPad साठी',
       iosGateTitle: 'हे ॲप फक्त iPhone वापरकर्त्यांसाठी आहे',
@@ -794,6 +818,30 @@
       guideBotChip2: '🛡️ How does device activation work?',
       guideBotChip3: '🛒 Marathi dropdown & A4 PDF bill',
       guideBotChip4: '💬 Chat on @homegrocerysupportbot ↗',
+      demoBadge: '⚡ Try Live — No Download Needed',
+      demoTitle: 'Build Your Kirana List & A4 Bill in 60 Seconds',
+      demoDesc: 'See how Home Grocery really works right here before downloading — zero sign-up, zero ads, 100% free!',
+      demoPickTitle: '1. Tap Items to Add Instantly',
+      demoBudgetLabel: 'Budget (₹):',
+      demoNamePh: 'Custom item (e.g. Poha 1 kg)',
+      demoAddBtn: '+ Add',
+      cmpOldHead: '❌ Paper Slip / Notes',
+      cmpOld1: 'Manual math & zero budget alerts',
+      cmpOld2: 'Old lists get lost every month',
+      cmpOld3: 'No clean A4 printable bill',
+      cmpNewHead: '✅ Home Grocery App',
+      cmpNew1: 'Live budget meter & savings tracker',
+      cmpNew2: 'Offline AES-256 encrypted local vault',
+      cmpNew3: '1-tap Marathi A4 PDF bill & share',
+      demoListTitle: '2. Your Live List & Budget',
+      demoResetBtn: 'Reset',
+      demoBillBtn: '🖨️ Preview / Print Sample A4 Bill',
+      demoWaBtn: '📲 Share List on WhatsApp',
+      viralTitle: 'Found this helpful? Share with your family WhatsApp group!',
+      viralSub: '100% free forever, zero ads, safe & encrypted kirana planner for every household.',
+      viralWaBtn: '📲 Share on WhatsApp',
+      viralCopyBtn: '🔗 Copy Link',
+      viralTgBtn: '💬 Telegram Help ↗',
       navTerms: 'Terms & Transparency',
       iosGatePill: 'iPhone / iPad Only',
       iosGateTitle: 'This PWA is Only for iPhone Users',
@@ -4877,11 +4925,226 @@
     submitUserReview
   };
 
+  // ============================================================================
+  // INTERACTIVE 60-SECOND LIVE DEMO + SAMPLE A4 BILL + FAMILY WHATSAPP SHARE
+  // ============================================================================
+  function initLiveDemoAndShare() {
+    var chipsEl = document.getElementById('hgDemoQuickChips');
+    var listEl = document.getElementById('hgDemoList');
+    var budgetInp = document.getElementById('hgDemoBudgetInput');
+    var spentEl = document.getElementById('hgDemoSpentText');
+    var remainEl = document.getElementById('hgDemoRemainText');
+    var barFill = document.getElementById('hgDemoBarFill');
+    var customForm = document.getElementById('hgDemoCustomForm');
+    var nameInp = document.getElementById('hgDemoItemName');
+    var priceInp = document.getElementById('hgDemoItemPrice');
+    var resetBtn = document.getElementById('hgDemoResetBtn');
+    var billBtn = document.getElementById('hgDemoBillBtn');
+    var waBtn = document.getElementById('hgDemoWaBtn');
+    var viralWaBtn = document.getElementById('hgViralWaBtn');
+    var viralCopyBtn = document.getElementById('hgViralCopyBtn');
+
+    var QUICK_ITEMS = [
+      { id: 'rice', mr: 'बासमती तांदूळ (५ किलो)', en: 'Basmati Rice (5 kg)', price: 450 },
+      { id: 'oil', mr: 'शेंगदाणा तेल (२ लि.)', en: 'Groundnut Oil (2 L)', price: 380 },
+      { id: 'dal', mr: 'तूर डाळ (१ किलो)', en: 'Toor Dal (1 kg)', price: 165 },
+      { id: 'sugar', mr: 'साखर (२ किलो)', en: 'Sugar (2 kg)', price: 96 },
+      { id: 'atta', mr: 'गहू पीठ (५ किलो)', en: 'Wheat Flour (5 kg)', price: 220 },
+      { id: 'tea', mr: 'चहा पावडर (२५० ग्रॅ.)', en: 'Tea Powder (250 g)', price: 145 },
+      { id: 'milk', mr: 'दूध (२ लि.)', en: 'Milk (2 L)', price: 132 },
+      { id: 'soap', mr: 'साबण व डिटर्जंट', en: 'Soap & Detergent', price: 190 }
+    ];
+
+    var demoItems = [
+      { id: 'rice', mr: 'बासमती तांदूळ (५ किलो)', en: 'Basmati Rice (5 kg)', price: 450 },
+      { id: 'oil', mr: 'शेंगदाणा तेल (२ लि.)', en: 'Groundnut Oil (2 L)', price: 380 },
+      { id: 'dal', mr: 'तूर डाळ (१ किलो)', en: 'Toor Dal (1 kg)', price: 165 }
+    ];
+
+    function escHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function itemLabel(it) {
+      return (currentLang === 'mr' ? (it.mr || it.en) : (it.en || it.mr));
+    }
+
+    function getBudget() {
+      var v = budgetInp ? parseInt(budgetInp.value, 10) : 2500;
+      return (!isNaN(v) && v >= 100) ? v : 2500;
+    }
+
+    function renderDemo() {
+      if (!chipsEl || !listEl) return;
+      var addedIds = {};
+      demoItems.forEach(function (d) { addedIds[d.id] = true; });
+
+      chipsEl.innerHTML = '';
+      QUICK_ITEMS.forEach(function (q) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'hg-demo-chip' + (addedIds[q.id] ? ' is-added' : '');
+        b.textContent = (addedIds[q.id] ? '✓ ' : '+ ') + itemLabel(q) + ' • ₹' + q.price;
+        b.addEventListener('click', function () {
+          var idx = demoItems.findIndex(function (x) { return x.id === q.id; });
+          if (idx >= 0) {
+            demoItems.splice(idx, 1);
+          } else {
+            demoItems.push({ id: q.id, mr: q.mr, en: q.en, price: q.price });
+          }
+          renderDemo();
+        });
+        chipsEl.appendChild(b);
+      });
+
+      var total = 0;
+      listEl.innerHTML = '';
+      if (!demoItems.length) {
+        var emp = document.createElement('div');
+        emp.className = 'hg-demo-empty';
+        emp.textContent = currentLang === 'mr'
+          ? 'डावीकडील वस्तूवर टॅप करून तुमची यादी तयार करा!'
+          : 'Tap any item on the left to start your live list!';
+        listEl.appendChild(emp);
+      } else {
+        demoItems.forEach(function (it, idx) {
+          total += Number(it.price) || 0;
+          var row = document.createElement('div');
+          row.className = 'hg-demo-row';
+          row.innerHTML =
+            '<span>✓ ' + escHtml(itemLabel(it)) + '</span>' +
+            '<span style="display:inline-flex;align-items:center;gap:6px;font-weight:800;">' +
+            '₹' + Number(it.price || 0).toLocaleString('en-IN') +
+            '<button type="button" class="hg-demo-row-del" aria-label="Remove">×</button></span>';
+          row.querySelector('.hg-demo-row-del').addEventListener('click', function () {
+            demoItems.splice(idx, 1);
+            renderDemo();
+          });
+          listEl.appendChild(row);
+        });
+      }
+
+      var budget = getBudget();
+      var pct = Math.min(100, Math.round((total / budget) * 100));
+      var remain = budget - total;
+      if (spentEl) spentEl.textContent = '₹' + total.toLocaleString('en-IN') + ' / ₹' + budget.toLocaleString('en-IN');
+      if (remainEl) {
+        remainEl.classList.toggle('is-over', remain < 0);
+        remainEl.textContent = remain >= 0
+          ? (currentLang === 'mr' ? 'शिल्लक: ₹' : 'Left: ₹') + remain.toLocaleString('en-IN')
+          : (currentLang === 'mr' ? 'बजेट ओलांडले: ₹' : 'Over by: ₹') + Math.abs(remain).toLocaleString('en-IN');
+      }
+      if (barFill) {
+        barFill.style.width = pct + '%';
+        barFill.classList.toggle('is-over', remain < 0);
+      }
+    }
+
+    function openSampleA4Bill() {
+      if (!demoItems.length) {
+        if (typeof showToast === 'function') {
+          showToast(currentLang === 'mr' ? 'कृपया आधी किमान एक वस्तू जोडा.' : 'Please add at least one item first.');
+        }
+        return;
+      }
+      var total = demoItems.reduce(function (acc, it) { return acc + (Number(it.price) || 0); }, 0);
+      var budget = getBudget();
+      var rowsHtml = demoItems.map(function (it, i) {
+        return '<tr><td>' + (i + 1) + '</td><td>' + escHtml(itemLabel(it)) + '</td><td style="text-align:right;">₹' + Number(it.price || 0).toLocaleString('en-IN') + '</td></tr>';
+      }).join('');
+      var title = currentLang === 'mr' ? 'घरगुती किराणा यादी — सॅम्पल A4 बिल' : 'Home Grocery — Sample A4 Kirana Bill';
+      var win = window.open('', '_blank', 'width=760,height=900');
+      if (!win) {
+        if (typeof showToast === 'function') showToast('Please allow popups to preview the sample A4 bill.');
+        return;
+      }
+      win.document.write(
+        '<!doctype html><html><head><meta charset="utf-8"><title>' + title + '</title>' +
+        '<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:680px;margin:28px auto;padding:24px;color:#0f172a;border:1px solid #cbd5e1;border-radius:12px;}' +
+        'h1{margin:0 0 4px;font-size:22px;color:#0369a1;}p.sub{margin:0 0 18px;font-size:12px;color:#475569;}' +
+        'table{width:100%;border-collapse:collapse;margin-bottom:16px;}th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:14px;}' +
+        'th{background:#f1f5f9;}tfoot td{font-weight:800;font-size:15px;border-top:2px solid #0f172a;}' +
+        '.foot{font-size:11px;color:#64748b;text-align:center;margin-top:20px;}' +
+        '.btn{padding:9px 16px;background:#0284c7;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;}' +
+        '@media print{.btn{display:none;}body{border:none;margin:0;}}</style></head><body>' +
+        '<h1>🛒 ' + title + '</h1>' +
+        '<p class="sub">Generated live on homegrocery.online • ' + new Date().toLocaleDateString('en-IN') + ' • 100% Free & Offline App</p>' +
+        '<table><thead><tr><th>#</th><th>' + (currentLang === 'mr' ? 'वस्तू' : 'Item') + '</th><th style="text-align:right;">' + (currentLang === 'mr' ? 'अंदाजे किंमत' : 'Est. Price') + '</th></tr></thead>' +
+        '<tbody>' + rowsHtml + '</tbody>' +
+        '<tfoot><tr><td colspan="2">' + (currentLang === 'mr' ? 'एकूण खर्च (बजेट ₹' + budget.toLocaleString('en-IN') + ')' : 'Total Spent (Budget ₹' + budget.toLocaleString('en-IN') + ')') + '</td><td style="text-align:right;">₹' + total.toLocaleString('en-IN') + '</td></tr></tfoot></table>' +
+        '<div style="text-align:center;"><button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button></div>' +
+        '<p class="foot">Download full Android APK, Windows PC (.exe) & iPhone PWA free at https://homegrocery.online</p>' +
+        '</body></html>'
+      );
+      win.document.close();
+    }
+
+    function shareListOnWhatsApp() {
+      var total = demoItems.reduce(function (acc, it) { return acc + (Number(it.price) || 0); }, 0);
+      var lines = demoItems.map(function (it, i) { return (i + 1) + '. ' + itemLabel(it) + ' — ₹' + it.price; }).join('\n');
+      var msg = currentLang === 'mr'
+        ? '🛒 *घरगुती किराणा यादी*\n' + (lines || '(नवीन यादी)') + '\n\n💰 एकूण: ₹' + total.toLocaleString('en-IN') + '\n\n✅ 100% मोफत, शून्य जाहिराती & ऑफलाइन अ‍ॅप (Android / Windows / iPhone):\nhttps://homegrocery.online'
+        : '🛒 *Home Grocery List*\n' + (lines || '(New list)') + '\n\n💰 Total: ₹' + total.toLocaleString('en-IN') + '\n\n✅ 100% Free, Zero Ads & Offline App (Android / Windows / iPhone):\nhttps://homegrocery.online';
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+    }
+
+    function shareSiteOnWhatsApp() {
+      var msg = currentLang === 'mr'
+        ? 'घरातील किराणा यादी व मासिक बजेटसाठी एकदम भारी 100% मोफत अ‍ॅप सापडलं! ✅\n• शून्य जाहिराती\n• ऑफलाइन चालतं + AES-256 सुरक्षित\n• मराठी A4 PDF बिल बनतं\n• Android, Windows PC & iPhone साठी मोफत\n\nयेथून डाउनलोड करा / आत्ताच ट्राय करा:\nhttps://homegrocery.online'
+        : 'Check out Home Grocery — a 100% free, zero-ads offline kirana list & monthly budget app! ✅\n• Marathi A4 PDF receipts\n• AES-256 encrypted local storage\n• Works on Android, Windows PC & iPhone\n\nTry live before downloading:\nhttps://homegrocery.online';
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+    }
+
+    if (budgetInp) budgetInp.addEventListener('input', renderDemo);
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      demoItems = [];
+      renderDemo();
+    });
+    if (customForm) customForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var n = (nameInp.value || '').trim();
+      var p = parseInt(priceInp.value, 10);
+      if (!n || isNaN(p) || p <= 0) return;
+      demoItems.push({ id: 'c_' + Date.now(), mr: n, en: n, price: p });
+      nameInp.value = '';
+      priceInp.value = '';
+      renderDemo();
+    });
+    if (billBtn) billBtn.addEventListener('click', openSampleA4Bill);
+    if (waBtn) waBtn.addEventListener('click', shareListOnWhatsApp);
+    if (viralWaBtn) viralWaBtn.addEventListener('click', shareSiteOnWhatsApp);
+    if (viralCopyBtn) viralCopyBtn.addEventListener('click', function () {
+      var url = 'https://homegrocery.online';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          if (typeof showToast === 'function') showToast(currentLang === 'mr' ? '✅ लिंक कॉपी झाली — WhatsApp वर पेस्ट करा!' : '✅ Link copied — paste in WhatsApp!');
+        }).catch(function () {});
+      }
+    });
+
+    // Re-render demo labels whenever user switches language
+    document.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('#langToggleBtn, .lang-toggle-btn')) {
+        setTimeout(renderDemo, 30);
+      }
+    });
+
+    renderDemo();
+  }
+
   // Self-execute reliably ONLY AFTER every state variable & module above is initialized
   // (Prevents hoisted-undefined bug for OWNER_ADMIN_STORAGE_KEY, Bot Monitor & modals under <script defer>)
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAuraMail);
+    document.addEventListener('DOMContentLoaded', function () {
+      initAuraMail();
+      initLiveDemoAndShare();
+    });
   } else {
     initAuraMail();
+    initLiveDemoAndShare();
   }
 })();

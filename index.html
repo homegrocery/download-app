@@ -328,7 +328,7 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" /></noscript>
 
     <!-- AuraMail Theme Stylesheet -->
-    <link rel="stylesheet" href="./assets/auramail.css?v=20261228b" />
+    <link rel="stylesheet" href="./assets/auramail.css?v=20261228c" />
   </head>
   <body data-hg-page="home">
     <!-- Background Cosmic Aura Mesh (AuraMail Signature) -->
@@ -619,7 +619,7 @@
               </div>
               <div class="hg-hud-row">
                 <span class="hg-hud-key">APK_SHA256</span>
-                <span class="hg-hud-val" id="hgHudApkRelease">v1.0.4 (b2, vc 38) • 26D9F730...0610EF ✓</span>
+                <span class="hg-hud-val" id="hgHudApkRelease">v1.0.4 (b6, vc 42) • A3152F10...59111C ✓</span>
               </div>
               <div class="hg-hud-row">
                 <span class="hg-hud-key">WIN_EXES_5_ARCH</span>
@@ -662,6 +662,95 @@
         </div>
       </section>
 
+      <!-- 2B. INTERACTIVE LIVE DEMO (TRY BEFORE DOWNLOAD) + FAMILY WHATSAPP SHARE -->
+      <section class="hg-live-demo-section" id="try-live-demo">
+        <div class="container">
+          <div class="hg-demo-card">
+            <div class="section-header" style="margin-bottom: 24px;">
+              <div class="section-pill" data-i18n="demoBadge">⚡ डाऊनलोड न करता आत्ताच ट्राय करा</div>
+              <h2 class="section-title" data-i18n="demoTitle">६० सेकंदात तुमची स्वतःची किराणा यादी व A4 बिल तयार करा</h2>
+              <p class="section-desc" data-i18n="demoDesc">
+                अ‍ॅप खरोखर कसे चालते ते आधी येथेच वापरून पहा — शून्य डाउनलोड, शून्य लॉगिन, १००% मोफत!
+              </p>
+            </div>
+
+            <div class="hg-demo-grid">
+              <!-- Left: Tap-to-add items + custom item -->
+              <div class="hg-demo-panel">
+                <div class="hg-demo-panel-head">
+                  <span class="hg-demo-panel-title" data-i18n="demoPickTitle">१. वस्तू निवडा (एका टॅपवर जोडा)</span>
+                  <div class="hg-demo-budget-ctrl">
+                    <label for="hgDemoBudgetInput" data-i18n="demoBudgetLabel">बजेट (₹):</label>
+                    <input type="number" id="hgDemoBudgetInput" min="500" max="50000" step="100" value="2500" />
+                  </div>
+                </div>
+                <div class="hg-demo-chips" id="hgDemoQuickChips"></div>
+                <form class="hg-demo-custom-form" id="hgDemoCustomForm">
+                  <input type="text" id="hgDemoItemName" maxlength="40" data-i18n-placeholder="demoNamePh" placeholder="इतर वस्तू (उदा. पोहे १ किलो)" />
+                  <input type="number" id="hgDemoItemPrice" min="1" max="25000" placeholder="₹" />
+                  <button type="submit" class="hg-demo-add-btn" data-i18n="demoAddBtn">+ जोडा</button>
+                </form>
+
+                <!-- Paper vs Home Grocery mini proof -->
+                <div class="hg-compare-box">
+                  <div class="hg-compare-col is-old">
+                    <div class="hg-compare-head" data-i18n="cmpOldHead">❌ कागदी चिठ्ठी / Notes</div>
+                    <ul class="hg-compare-list">
+                      <li data-i18n="cmpOld1">बेरीज व बजेट हाताने मोजावे लागते</li>
+                      <li data-i18n="cmpOld2">जुनी यादी हरवते, पुन्हा लिहावी लागते</li>
+                      <li data-i18n="cmpOld3">दुकानदाराला स्पष्ट A4 बिल देता येत नाही</li>
+                    </ul>
+                  </div>
+                  <div class="hg-compare-col is-new">
+                    <div class="hg-compare-head" data-i18n="cmpNewHead">✅ Home Grocery अ‍ॅप</div>
+                    <ul class="hg-compare-list">
+                      <li data-i18n="cmpNew1">स्वयंचलित बजेट अलर्ट व बचत ट्रॅकर</li>
+                      <li data-i18n="cmpNew2">ऑफलाइन AES-256 एन्क्रिप्टेड सुरक्षित यादी</li>
+                      <li data-i18n="cmpNew3">एका टॅपवर मराठी A4 PDF बिल व शेअर</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Live List + Budget Meter + Print/WhatsApp Viral Buttons -->
+              <div class="hg-demo-panel hg-demo-output">
+                <div class="hg-demo-panel-head">
+                  <span class="hg-demo-panel-title" data-i18n="demoListTitle">२. तुमची थेट यादी व बजेट</span>
+                  <button type="button" class="hg-demo-clear-btn" id="hgDemoResetBtn" data-i18n="demoResetBtn">रीसेट</button>
+                </div>
+                <div class="hg-demo-meter">
+                  <div class="hg-demo-meter-row">
+                    <span id="hgDemoSpentText">₹0 / ₹2,500</span>
+                    <span id="hgDemoRemainText" class="hg-demo-remain">शिल्लक: ₹2,500</span>
+                  </div>
+                  <div class="hg-demo-bar-bg">
+                    <div class="hg-demo-bar-fill" id="hgDemoBarFill"></div>
+                  </div>
+                </div>
+                <div class="hg-demo-items" id="hgDemoList"></div>
+                <div class="hg-demo-actions">
+                  <button type="button" class="shimmer-btn hg-demo-act-btn" id="hgDemoBillBtn" data-i18n="demoBillBtn">🖨️ सॅम्पल A4 बिल पहा / प्रिंट करा</button>
+                  <button type="button" class="hg-wa-share-btn" id="hgDemoWaBtn" data-i18n="demoWaBtn">📲 ही यादी WhatsApp वर पाठवा</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Viral Family Share Strip -->
+            <div class="hg-viral-strip">
+              <div class="hg-viral-copy">
+                <strong data-i18n="viralTitle">उपयुक्त वाटले का? तुमच्या कुटुंबातील WhatsApp ग्रुपवर शेअर करा!</strong>
+                <span data-i18n="viralSub">१००% मोफत, शून्य जाहिराती आणि सुरक्षित घरगुती किराणा साधन — प्रत्येक कुटुंबासाठी.</span>
+              </div>
+              <div class="hg-viral-btns">
+                <button type="button" class="hg-wa-share-btn" id="hgViralWaBtn" data-i18n="viralWaBtn">📲 WhatsApp वर शेअर करा</button>
+                <button type="button" class="hg-copy-share-btn" id="hgViralCopyBtn" data-i18n="viralCopyBtn">🔗 लिंक कॉपी करा</button>
+                <a href="https://t.me/homegrocerysupportbot" target="_blank" rel="noopener noreferrer" class="hg-tg-share-btn" data-i18n="viralTgBtn">💬 Telegram मदत ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 3. BENTO GRID FEATURES SECTION -->
       <section class="features-section" id="features">
         <div class="container">
@@ -692,7 +781,7 @@
                 इंटरनेट किंवा मोबाइल डेटा नसला तरीही ॲप अखंड कार्य करते. सर्व नोंदी तुमच्या फोनमधील स्थानिक स्टोरेजमध्ये सुरक्षित राहतात.
               </p>
               <div class="bento-preview-widget" style="display: flex; align-items: center; justify-content: space-between;">
-                <span style="font-size: 0.85rem; color: #94a3b8;" data-i18n="bento1NetStatus">नेटवर्क स्थिती: डिस्कनेक्टेड (ऑफलाइन)</span>
+                <span class="hg-muted-inline" style="font-size: 0.85rem;" data-i18n="bento1NetStatus">नेटवर्क स्थिती: डिस्कनेक्टेड (ऑफलाइन)</span>
                 <span style="font-size: 0.82rem; color: #34d399; font-weight: 700;" data-i18n="bento1NetOk">पूर्णपणे कार्यरत ✓</span>
               </div>
             </div>
@@ -1013,7 +1102,7 @@
           <!-- Dynamic Live Approved Genuine Reviews Grid (ZERO fake/hardcoded names) -->
           <div id="liveReviewsGrid" class="ratings-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 40px;">
             <div class="portal-card review-empty-card">
-              <p style="color: #94a3b8; margin: 0;" data-i18n="revSummaryLoading">वास्तविक अभिप्राय लोड होत आहेत...</p>
+              <p class="hg-muted-inline" style="margin: 0;" data-i18n="revSummaryLoading">वास्तविक अभिप्राय लोड होत आहेत...</p>
             </div>
           </div>
 
@@ -1425,7 +1514,7 @@
             </button>
 
             <div class="bug-telegram-trust-box" style="margin-top: 6px; padding: 12px 14px; border-radius: 12px; background: rgba(34, 158, 217, 0.10); border: 1px solid rgba(34, 158, 217, 0.35); text-align: center;">
-              <p data-i18n="bugTelegramTrustNote" style="margin: 0 0 10px; font-size: 12.5px; line-height: 1.45; color: #cbd5e1;">
+              <p data-i18n="bugTelegramTrustNote" class="bug-telegram-note" style="margin: 0 0 10px; font-size: 12.5px; line-height: 1.45;">
                 १००% मोफत, सुरक्षित व AES-256 एन्क्रिप्टेड • खरा आहे का, फ्री आहे का किंवा कोणताही प्रश्न असल्यास थेट Telegram वर Admin / Bot शी बोला:
               </p>
               <a href="https://t.me/homegrocerysupportbot" target="_blank" rel="noopener noreferrer" class="bug-btn-telegram" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 11px 16px; border-radius: 10px; background: linear-gradient(135deg, #229ED9, #1b8ec4); color: #ffffff; font-weight: 700; font-size: 14px; text-decoration: none; box-sizing: border-box;">
@@ -1567,6 +1656,6 @@
     </noscript>
 
     <!-- AuraMail Interactive Script -->
-    <script src="./assets/auramail.js?v=20261228a" defer></script>
+    <script src="./assets/auramail.js?v=20261228c" defer></script>
   </body>
 </html>
