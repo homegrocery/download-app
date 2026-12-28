@@ -5752,13 +5752,15 @@ html[data-hg-theme="light"] .mobile-bottom-bar a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
   font-size: 1.15rem;
 }
 .hg-gbw-head strong {
   display: block;
   font-size: 0.88rem;
 }
-.hg-gbw-head span {
+.hg-gbw-head > div span {
   display: block;
   font-size: 0.7rem;
   color: #bae6fd;
