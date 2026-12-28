@@ -1,14 +1,14 @@
 {
   "version": "1.0.4",
-  "versionCode": 42,
-  "build": 6,
+  "versionCode": 43,
+  "build": 7,
   "packageId": "com.homegrocery.app",
   "isMandatory": false,
   "minSupportedBuild": 4,
-  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.4-build6.apk",
+  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.4-build7.apk",
   "apkSize": 7937773,
-  "sha256": "A3152F109AD76CB6E3A803D41ACC7B6C66189D2D23D2FA739D4183E52459111C",
-  "releaseNotes": "Home Grocery v1.0.4 (Build 6) — Centered AI Assistant Modal (static Guide removed), New-Device-Style One-Time App Tour, Screen-Aware Help Center & Telegram Support Escalation.",
-  "releaseNotesMr": "घरगुती किराणा यादी v1.0.4 (Build 6) — नवीन सेंटर AI असिस्टंट विंडो (जुनं Guide काढलं), एकदाच दिसणारा अ‍ॅप टूर आणि स्मार्ट Help Center / Telegram सपोर्ट.",
-  "publishedAt": "2026-12-27T16:46:31.000Z"
+  "sha256": "D28DA69EAECA6E2E8EDF1D24943975219F13ED0E01B83815A831F48DFEC6FE92",
+  "releaseNotes": "Home Grocery v1.0.4 (Build 7) — Privacy-hardened Admin/Developer metadata, updated Marathi typing placeholders, centered AI Assistant with One-Time App Tour, and live website interactive demo.",
+  "releaseNotesMr": "घरगुती किराणा यादी v1.0.4 (Build 7) — गोपनीयता सुधारणा (Admin / Developer), अपडेटेड मराठी टायपिंग व सेंटर AI असिस्टंट + वन-टाइम अ‍ॅप टूर!",
+  "publishedAt": "2026-12-28T13:28:31.839Z"
 }
