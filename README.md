@@ -23,7 +23,7 @@ Official public distribution repository for Home Grocery (घरगुती क
 - **Target SDK:** Android 14 (API 34)
 - **Min SDK:** Android 5.1 (API 22)
 - **Release Channel:** STABLE
-- **Author & Developer:** Santosh Koli
+- **Author & Developer:** Admin
 
 ---
 

@@ -14,7 +14,7 @@ Home Grocery (घरगुती किराणा यादी) is a free, pri
 - **Supported Windows OS:** Windows 7 SP1, Windows 8, Windows 10, Windows 11, and Windows 12 (x64, 32-bit, ARM64)
 - **iPhone / iPad PWA Portal:** https://homegrocery.online/ios/
 - **iPhone / iPad Offline Web App:** https://homegrocery.online/ios/app/
-- **Developer:** Santosh Koli (संतोष कोळी) — Independent Indian Software Developer
+- **Developer:** Developer (Admin)
 - **Support Channel:** In-App Help Center & Official Telegram Support Bot (https://t.me/HomeGrocerySupportBot)
 
 ## Core Capabilities

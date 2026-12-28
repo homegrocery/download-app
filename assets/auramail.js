@@ -282,7 +282,7 @@
       footerKiranaGuide: 'किराणा यादी व बजेट गाइड',
       footerCol2: 'सुरक्षा व कायदेशीर',
       footerCol3: 'विकसक',
-      footerDev: 'संतोष कोळी (Santosh Koli)',
+      footerDev: 'डेव्हलपर (Admin)',
       footerRights: 'सर्व हक्क राखीव.',
 
       // Verified Downloader Window
@@ -321,7 +321,7 @@
       bugIntroTitle: 'बग / व्हाईट स्क्रीन / तक्रार नोंदवा',
       bugIntroLine1: 'जर डाऊनलोड लिंक काम करत नसेल, ॲपमध्ये व्हाईट स्क्रीन किंवा त्रुटी येत असेल, किंवा Windows / Android बग असल्यास,',
       bugIntroLine2: 'खालील बटणावरून थेट तक्रार नोंदवा — Administrator कडे तुमचा अहवाल तात्काळ पोहोचेल!',
-      bugTeamHighlight: 'संतोष कोळी व टीम लवकरात लवकर दुरुस्ती करेल! 🔥',
+      bugTeamHighlight: 'Admin व Developer टीम लवकरात लवकर दुरुस्ती करेल! 🔥',
       bugBtnReportNow: 'आताच तक्रार / बग नोंदवा (Report Problem)',
       bugBtnTrackStatus: 'तक्रार स्थिती पहा / मदत (Track Status)',
       bugBtnBack: 'मागे',
@@ -656,7 +656,7 @@
       footerKiranaGuide: 'Kirana List & Budget Guide',
       footerCol2: 'Security & Legal',
       footerCol3: 'Author',
-      footerDev: 'Santosh Koli',
+      footerDev: 'Developer',
       footerRights: 'All rights reserved.',
 
       // Verified Downloader Window
@@ -695,7 +695,7 @@
       bugIntroTitle: 'Report Bug / White Screen / Complaint',
       bugIntroLine1: 'Facing a dead download link, white screen, app crash, or bug in Android APK or Windows PC software?',
       bugIntroLine2: 'Submit your report directly below — it reaches the Home Grocery Administrator immediately!',
-      bugTeamHighlight: 'Santosh Koli & Team will resolve it quickly! 🔥',
+      bugTeamHighlight: 'Admin & Developer Team will resolve it quickly! 🔥',
       bugBtnReportNow: 'Report Problem Now',
       bugBtnTrackStatus: 'Track Report Status / Help',
       bugBtnBack: 'Back',
