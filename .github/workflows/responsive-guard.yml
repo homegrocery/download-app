@@ -17,7 +17,7 @@ on:
 jobs:
   responsive-guard:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - name: Checkout site
         uses: actions/checkout@v4
@@ -32,42 +32,136 @@ jobs:
           npm install --no-save playwright
           npx playwright install chromium
 
-      - name: Run Multi-Viewport Responsive Overflow Guard
+      - name: Run Deep DOM Mobile Clipping, Header & Overflow Guard
+        id: guard
         run: |
-          node -e "
-            const { chromium } = require('playwright');
+          mkdir -p artifacts
+          node -e '
+            const fs = require("fs");
+            const { chromium } = require("playwright");
             const viewports = [
               { width: 320, height: 640 },
               { width: 360, height: 780 },
               { width: 390, height: 844 },
               { width: 412, height: 915 },
-              { width: 768, height: 1024 }
+              { width: 768, height: 1024 },
+              { width: 1280, height: 800 }
             ];
-            const pages = ['/', '/android/', '/software/', '/ios/'];
+            const pages = ["/", "/android/", "/software/", "/ios/"];
+            const n8nWebhook = "https://homegrocery123.app.n8n.cloud/webhook/hg-erp-autofix";
+
             (async () => {
               const browser = await chromium.launch();
               const failures = [];
+
               for (const vp of viewports) {
-                const ctx = await browser.newContext({ viewport: vp, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36' });
+                const isMobile = vp.width <= 768;
+                const ctx = await browser.newContext({
+                  viewport: vp,
+                  isMobile,
+                  hasTouch: isMobile,
+                  userAgent: isMobile
+                    ? "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+                    : "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                });
                 const page = await ctx.newPage();
+
                 for (const p of pages) {
-                  await page.goto('https://homegrocery.online' + p + '?cb=' + Date.now(), { waitUntil: 'domcontentloaded', timeout: 30000 });
-                  await page.waitForTimeout(800);
-                  const res = await page.evaluate(() => ({
-                    scrollWidth: document.documentElement.scrollWidth,
-                    innerWidth: window.innerWidth,
-                    overflow: document.documentElement.scrollWidth - window.innerWidth
-                  }));
-                  console.log(vp.width + 'x' + vp.height + ' ' + p + ' overflow=' + res.overflow + 'px');
-                  if (res.overflow > 2) failures.push(vp.width + 'x' + vp.height + ' ' + p + ' overflow=' + res.overflow + 'px');
+                  await page.goto("https://homegrocery.online" + p + "?cb=" + Date.now(), { waitUntil: "domcontentloaded", timeout: 30000 });
+                  await page.waitForTimeout(900);
+
+                  const report = await page.evaluate(() => {
+                    const vw = window.innerWidth;
+                    const docOverflow = document.documentElement.scrollWidth - vw;
+                    const clipped = [];
+
+                    // 1. Deep check: EVERY visible interactive element inside header.site-nav MUST fit inside viewport!
+                    const header = document.querySelector("header.site-nav");
+                    if (header) {
+                      const items = header.querySelectorAll("a, button");
+                      for (const el of items) {
+                        const cs = getComputedStyle(el);
+                        if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) === 0) continue;
+                        const r = el.getBoundingClientRect();
+                        if (r.width === 0 || r.height === 0) continue;
+                        if (r.right > vw + 1 || r.left < -1) {
+                          clipped.push({
+                            selector: el.id ? ("#" + el.id) : (el.className || el.tagName),
+                            text: (el.innerText || "").trim().slice(0, 30),
+                            left: Math.round(r.left),
+                            right: Math.round(r.right),
+                            vw
+                          });
+                        }
+                      }
+                    }
+
+                    // 2. Check mobile bottom bar stays strictly within viewport
+                    const dock = document.querySelector(".mobile-bottom-bar");
+                    if (dock && getComputedStyle(dock).display !== "none") {
+                      const dr = dock.getBoundingClientRect();
+                      if (dr.right > vw + 1 || dr.left < -1) {
+                        clipped.push({ selector: ".mobile-bottom-bar", left: Math.round(dr.left), right: Math.round(dr.right), vw });
+                      }
+                    }
+
+                    return { docOverflow, clipped, vw };
+                  });
+
+                  const tag = vp.width + "x" + vp.height + " " + p;
+                  console.log(tag + " docOverflow=" + report.docOverflow + "px clipped=" + report.clipped.length);
+                  if (report.docOverflow > 2 || report.clipped.length > 0) {
+                    failures.push({ tag, ...report });
+                  }
+
+                  if (vp.width === 360 && p === "/") {
+                    await page.screenshot({ path: "artifacts/phone_360_home.png" });
+                  }
+                  if (vp.width === 320 && p === "/") {
+                    await page.screenshot({ path: "artifacts/phone_320_home.png" });
+                  }
                 }
                 await ctx.close();
               }
+
               await browser.close();
-              if (failures.length) {
-                console.error('RESPONSIVE FAILURES:', failures);
+              fs.writeFileSync("artifacts/responsive_report.json", JSON.stringify({ checkedAt: new Date().toISOString(), failures }, null, 2));
+
+              if (failures.length > 0) {
+                console.error("RESPONSIVE FAILURES DETECTED:", JSON.stringify(failures, null, 2));
+                try {
+                  await fetch(n8nWebhook, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      source: "responsive_guard_bot",
+                      trigger: "PLAYWRIGHT_DEEP_DOM",
+                      overallHealth: "DRIFT_DETECTED",
+                      failedChecks: failures.slice(0, 8).map(f => ({
+                        id: "responsive_" + f.tag.replace(/[^a-z0-9]/gi, "_"),
+                        label: "Mobile Layout: " + f.tag,
+                        status: "FAIL",
+                        detail: f.clipped.length
+                          ? ("Clipped: " + f.clipped.map(c => c.selector + " right=" + c.right + "px/vw=" + c.vw + "px").join(", "))
+                          : ("docOverflow=" + f.docOverflow + "px")
+                      })),
+                      timestamp: new Date().toISOString()
+                    })
+                  });
+                } catch (e) {
+                  console.warn("Webhook alert failed:", e.message);
+                }
                 process.exit(1);
               }
-              console.log('ALL 20 MOBILE/TABLET VIEWPORT CHECKS PASSED');
+              console.log("ALL 24 DEEP DOM RESPONSIVE CHECKS PASSED (ZERO CLIPPING, ZERO OVERFLOW)!");
             })();
-          "
+          '
+
+      - name: Upload Mobile Verification Screenshots & Report
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-guard-report
+          path: artifacts/
+          retention-days: 3
