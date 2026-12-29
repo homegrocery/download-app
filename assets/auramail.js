@@ -16,30 +16,43 @@
   const isSearchCrawler = Boolean(window.__hgIsSearchCrawler) ||
     /googlebot|google-inspectiontool|adsbot-google|apis-google|mediapartners-google|storebot-google|bingbot|bingpreview|msnbot|applebot|duckduckbot|baiduspider|yandexbot|slurp|oai-searchbot|gptbot|chatgpt-user|claudebot|perplexitybot|twitterbot|facebookexternalhit|whatsapp|telegrambot|linkedinbot/i.test((navigator && navigator.userAgent) || '');
 
-  // Theme Engine: 'system' | 'dark' | 'light' (persisted in localStorage)
+  // Android 5.1+ / Low-RAM Lite Mode Detection (prevents Chrome "Aw, Snap!" GPU OOM crash)
+  const isLegacyOrLowMemDevice = (function () {
+    try {
+      const ua = (navigator && navigator.userAgent) || '';
+      const mem = Number(navigator && navigator.deviceMemory ? navigator.deviceMemory : 0);
+      const lowMem = mem > 0 && mem <= 3;
+      const isOldAndroid = /Android [1-9]\.|Android 1[01]\b/i.test(ua);
+      const isSmallScreen = typeof window !== 'undefined' && window.innerWidth <= 900;
+      return Boolean(lowMem || isOldAndroid || isSmallScreen);
+    } catch (e) {
+      return false;
+    }
+  })();
+  if (isLegacyOrLowMemDevice && document.documentElement) {
+    document.documentElement.classList.add('hg-lite-mode');
+  }
+
+  // Theme Engine: Strictly 2-state 'dark' (default) | 'light' (NO System mode)
   const THEME_STORAGE_KEY = 'hg_site_theme';
-  let currentThemeMode = 'system';
+  let currentThemeMode = 'dark';
   try {
     const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-    if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'system') {
+    if (savedTheme === 'light' || savedTheme === 'dark') {
       currentThemeMode = savedTheme;
+    } else if (savedTheme === 'system') {
+      currentThemeMode = 'dark';
+      localStorage.setItem(THEME_STORAGE_KEY, 'dark');
     }
   } catch (e) {}
 
   function resolveEffectiveTheme(mode) {
-    if (mode === 'light') return 'light';
-    if (mode === 'dark') return 'dark';
-    try {
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-        return 'light';
-      }
-    } catch (e) {}
-    return 'dark';
+    return mode === 'light' ? 'light' : 'dark';
   }
 
   function applyTheme(mode) {
-    currentThemeMode = (mode === 'light' || mode === 'dark' || mode === 'system') ? mode : 'system';
-    const effective = resolveEffectiveTheme(currentThemeMode);
+    currentThemeMode = mode === 'light' ? 'light' : 'dark';
+    const effective = currentThemeMode;
     document.documentElement.setAttribute('data-hg-theme', effective);
     document.documentElement.setAttribute('data-hg-theme-mode', currentThemeMode);
     if (document.body) {
@@ -54,30 +67,25 @@
   }
 
   function updateThemeToggleUi(effective) {
-    const eff = effective || resolveEffectiveTheme(currentThemeMode);
-    const icon = currentThemeMode === 'system' ? '🖥️' : (eff === 'light' ? '☀️' : '🌙');
-    const label = currentThemeMode === 'system'
-      ? (currentLang === 'mr' ? 'सिस्टम' : 'System')
-      : (eff === 'light' ? (currentLang === 'mr' ? 'पांढरा' : 'White') : (currentLang === 'mr' ? 'डार्क' : 'Dark'));
+    const eff = effective === 'light' ? 'light' : currentThemeMode;
+    const icon = eff === 'light' ? '☀️' : '🌙';
+    const label = eff === 'light'
+      ? (currentLang === 'mr' ? 'पांढरी थीम (डार्कसाठी टॅप करा)' : 'White theme (tap for Dark)')
+      : (currentLang === 'mr' ? 'डार्क थीम (व्हाईटसाठी टॅप करा)' : 'Dark theme (tap for White)');
     document.querySelectorAll('.hg-theme-toggle-btn').forEach((btn) => {
       const icoEl = btn.querySelector('.hg-theme-badge');
-      const txtEl = btn.querySelector('.hg-theme-text');
       if (icoEl) icoEl.textContent = icon;
-      if (txtEl) txtEl.textContent = label;
-      btn.setAttribute('title', 'Theme: ' + currentThemeMode + ' (Click to switch System / White / Dark)');
+      btn.setAttribute('title', label);
+      btn.setAttribute('aria-label', label);
     });
   }
 
   function cycleThemeMode() {
-    const order = ['system', 'light', 'dark'];
-    const idx = order.indexOf(currentThemeMode);
-    const next = order[(idx + 1) % order.length];
+    const next = currentThemeMode === 'dark' ? 'light' : 'dark';
     applyTheme(next);
-    const eff = resolveEffectiveTheme(next);
-    const msg = next === 'system'
-      ? (currentLang === 'mr' ? '🖥️ सिस्टम थीम सुरू (' + (eff === 'light' ? 'White' : 'Dark') + ')' : '🖥️ System theme active (' + eff + ')')
-      : (next === 'light' ? (currentLang === 'mr' ? '☀️ White थीम सुरू' : '☀️ White / Light theme active') : (currentLang === 'mr' ? '🌙 Dark थीम सुरू' : '🌙 Dark Cyber theme active'));
-    showToast(msg);
+    showToast(next === 'light'
+      ? (currentLang === 'mr' ? '☀️ White थीम सुरू' : '☀️ White theme active')
+      : (currentLang === 'mr' ? '🌙 Dark थीम सुरू' : '🌙 Dark theme active'));
   }
 
   function initThemeSwitcherUi() {
@@ -87,9 +95,9 @@
       const btn = document.createElement('button');
       btn.id = 'hgThemeToggleBtn';
       btn.type = 'button';
-      btn.className = 'hg-theme-toggle-btn';
-      btn.setAttribute('aria-label', 'Switch Theme (System / White / Dark)');
-      btn.innerHTML = '<span class="hg-theme-badge">🖥️</span><span class="hg-theme-text">System</span>';
+      btn.className = 'hg-theme-toggle-btn hg-symbol-pill';
+      btn.setAttribute('aria-label', 'Switch Theme (Dark / White)');
+      btn.innerHTML = '<span class="hg-theme-badge">🌙</span>';
       btn.addEventListener('click', cycleThemeMode);
       const langBtn = document.getElementById('langToggleBtn');
       if (langBtn && langBtn.parentNode === navActions) {
@@ -99,18 +107,8 @@
       }
       updateThemeToggleUi();
     }
-    try {
-      if (window.matchMedia) {
-        const mq = window.matchMedia('(prefers-color-scheme: light)');
-        const onSysChange = () => {
-          if (currentThemeMode === 'system') applyTheme('system');
-        };
-        if (mq.addEventListener) mq.addEventListener('change', onSysChange);
-        else if (mq.addListener) mq.addListener(onSysChange);
-      }
-    } catch (e) {}
     window.addEventListener('storage', (ev) => {
-      if (ev.key === THEME_STORAGE_KEY && ev.newValue) {
+      if (ev.key === THEME_STORAGE_KEY && (ev.newValue === 'light' || ev.newValue === 'dark')) {
         applyTheme(ev.newValue);
       }
     });
@@ -1914,7 +1912,8 @@
   }
 
   function connectAnnouncementsEventSource() {
-    if (!('EventSource' in window) || announcementsEventSource || isSearchCrawler) return;
+    const lowMem = typeof navigator !== 'undefined' && Number(navigator.deviceMemory || 0) > 0 && Number(navigator.deviceMemory) <= 2;
+    if (!('EventSource' in window) || announcementsEventSource || isSearchCrawler || lowMem) return;
     try {
       const es = new EventSource(`${getApiBaseUrl()}/api/public/website/events`);
       announcementsEventSource = es;
@@ -2085,9 +2084,10 @@
     const toggleBtn = document.getElementById('langToggleBtn');
     if (toggleBtn) {
       const badge = toggleBtn.querySelector('.lang-badge');
-      if (badge) badge.textContent = lang === 'mr' ? 'MR' : 'EN';
+      if (badge) badge.textContent = lang === 'mr' ? '🌐 म' : '🌐 EN';
       const label = toggleBtn.querySelector('.lang-text');
-      if (label) label.textContent = dict.langBtn;
+      if (label) label.textContent = lang === 'mr' ? 'मराठी' : 'EN';
+      toggleBtn.setAttribute('title', lang === 'mr' ? 'भाषा बदला (English साठी टॅप करा)' : 'Switch language (tap for Marathi)');
     }
     updateThemeToggleUi();
   }
@@ -4134,9 +4134,9 @@
     // Capture initial outer/inner diff baseline so sidebars & split-screen panes never false-trigger
     isDevToolsGapDetected();
 
-    // 2. Non-blocking viewport gap-increase monitor (auto-closes modal once DevTools closes)
+    // 2. Non-blocking viewport gap-increase monitor (throttled for low-RAM / Android 5.1+ stability)
     window.setInterval(function () {
-      if (isVerifiedOwnerAdmin()) return;
+      if (document.hidden || isVerifiedOwnerAdmin()) return;
       if (Date.now() < devToolsGapSnoozedUntil) return;
       var gap = isDevToolsGapDetected();
       if (gap) {
@@ -4144,7 +4144,7 @@
       } else if (devToolsGuardOpen && !devToolsShortcutFlag) {
         hideDevToolsGuardModal();
       }
-    }, 1500);
+    }, 4000);
   }
 
   // ============================================================================

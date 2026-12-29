@@ -6842,6 +6842,135 @@ body {
   }
 }
 
+/* ============================================================================
+   COMPACT SYMBOL-ONLY THEME (DARK/WHITE) & LANGUAGE BUTTONS (ALL VIEWPORTS)
+   Removes wasted text width so navbar stays crisp & minimal everywhere
+   ============================================================================ */
+.hg-theme-toggle-btn,
+.hg-theme-toggle-btn.hg-symbol-pill {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  flex-shrink: 0 !important;
+}
+.hg-theme-toggle-btn .hg-theme-text {
+  display: none !important;
+}
+.hg-theme-toggle-btn .hg-theme-badge {
+  font-size: 1rem !important;
+  line-height: 1 !important;
+}
+#langToggleBtn.lang-toggle-btn {
+  padding: 0 10px !important;
+  height: 36px !important;
+  gap: 0 !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#langToggleBtn .lang-badge {
+  font-size: 0.82rem !important;
+  font-weight: 800 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  line-height: 1 !important;
+}
+#langToggleBtn .lang-text {
+  display: none !important;
+}
+
+/* ============================================================================
+   ZERO-LAG, ZERO-"AW, SNAP!" ENGINE FOR ANDROID 5.1+ & LOW-RAM PHONES
+   Eliminates GPU OOM compositor crashes caused by stacked backdrop-filter blurs,
+   fullscreen rotating conic-gradient radar & continuous infinite animations
+   ============================================================================ */
+@media (max-width: 900px) {
+  html *,
+  html *::before,
+  html *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .aura-bg-container::after {
+    display: none !important;
+    animation: none !important;
+  }
+  .aura-bg-container::before {
+    animation: none !important;
+  }
+  .hg-cyber-beam,
+  .hg-guide-float-bubble,
+  .hg-hud-dot,
+  .hg-oa-dot,
+  .phone-frame {
+    animation: none !important;
+    transform: none !important;
+  }
+  .site-nav {
+    background: #070b14 !important;
+  }
+  html[data-hg-theme="light"] .site-nav {
+    background: #ffffff !important;
+  }
+  .mobile-bottom-bar {
+    background: #0d1527 !important;
+  }
+  html[data-hg-theme="light"] .mobile-bottom-bar {
+    background: #ffffff !important;
+  }
+  .ios-gate-backdrop,
+  .dl-modal-backdrop,
+  .bug-modal-backdrop {
+    background: rgba(2, 6, 23, 0.94) !important;
+  }
+  .hg-cyber-hud,
+  .hg-demo-card,
+  .hg-demo-panel,
+  .hg-guide-card,
+  .bento-card,
+  .portal-card,
+  .stat-card {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+  }
+  html[data-hg-theme="light"] .hg-cyber-hud,
+  html[data-hg-theme="light"] .hg-demo-card,
+  html[data-hg-theme="light"] .hg-demo-panel,
+  html[data-hg-theme="light"] .hg-guide-card,
+  html[data-hg-theme="light"] .bento-card,
+  html[data-hg-theme="light"] .portal-card,
+  html[data-hg-theme="light"] .stat-card {
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08) !important;
+  }
+  .aura-glow,
+  .bg-orb,
+  [class*="blur-"] {
+    filter: none !important;
+  }
+}
+
+html.hg-lite-mode *,
+html.hg-lite-mode *::before,
+html.hg-lite-mode *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.hg-lite-mode .aura-bg-container::after {
+  display: none !important;
+  animation: none !important;
+}
+html.hg-lite-mode .hg-cyber-beam,
+html.hg-lite-mode .hg-guide-float-bubble,
+html.hg-lite-mode .phone-frame {
+  animation: none !important;
+}
+
 
 
 

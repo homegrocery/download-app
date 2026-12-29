@@ -32,7 +32,7 @@ jobs:
           npm install --no-save playwright
           npx playwright install chromium
 
-      - name: Run Deep DOM Mobile Clipping, Header & Overflow Guard
+      - name: Run Deep DOM, Scroll-Crash & GPU Blur Guard
         id: guard
         run: |
           mkdir -p artifacts
@@ -61,25 +61,42 @@ jobs:
                   isMobile,
                   hasTouch: isMobile,
                   userAgent: isMobile
-                    ? "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+                    ? "Mozilla/5.0 (Linux; Android 11; Redmi Note 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
                     : "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
                 });
                 const page = await ctx.newPage();
+                let crashed = false;
+                page.on("crash", () => { crashed = true; });
 
                 for (const p of pages) {
+                  crashed = false;
                   await page.goto("https://homegrocery.online" + p + "?cb=" + Date.now(), { waitUntil: "domcontentloaded", timeout: 30000 });
-                  await page.waitForTimeout(900);
+                  await page.waitForTimeout(800);
 
-                  const report = await page.evaluate(() => {
+                  // Step-scroll full page on 360px phone to detect Android OOM / "Aw, Snap!" crashes
+                  if (vp.width === 360 && p === "/") {
+                    const maxScroll = await page.evaluate(() => document.body.scrollHeight);
+                    for (let y = 0; y <= maxScroll; y += 500) {
+                      if (crashed) break;
+                      await page.evaluate((pos) => window.scrollTo(0, pos), y);
+                      await page.waitForTimeout(120);
+                    }
+                    await page.evaluate(() => window.scrollTo(0, 0));
+                  }
+
+                  if (crashed) {
+                    failures.push({ tag: vp.width + "x" + vp.height + " " + p, docOverflow: 0, clipped: [], blurCount: 0, crashed: true });
+                    continue;
+                  }
+
+                  const report = await page.evaluate((checkMobilePerf) => {
                     const vw = window.innerWidth;
                     const docOverflow = document.documentElement.scrollWidth - vw;
                     const clipped = [];
 
-                    // 1. Deep check: EVERY visible interactive element inside header.site-nav MUST fit inside viewport!
                     const header = document.querySelector("header.site-nav");
                     if (header) {
-                      const items = header.querySelectorAll("a, button");
-                      for (const el of items) {
+                      for (const el of header.querySelectorAll("a, button")) {
                         const cs = getComputedStyle(el);
                         if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) === 0) continue;
                         const r = el.getBoundingClientRect();
@@ -87,7 +104,6 @@ jobs:
                         if (r.right > vw + 1 || r.left < -1) {
                           clipped.push({
                             selector: el.id ? ("#" + el.id) : (el.className || el.tagName),
-                            text: (el.innerText || "").trim().slice(0, 30),
                             left: Math.round(r.left),
                             right: Math.round(r.right),
                             vw
@@ -96,7 +112,6 @@ jobs:
                       }
                     }
 
-                    // 2. Check mobile bottom bar stays strictly within viewport
                     const dock = document.querySelector(".mobile-bottom-bar");
                     if (dock && getComputedStyle(dock).display !== "none") {
                       const dr = dock.getBoundingClientRect();
@@ -105,20 +120,25 @@ jobs:
                       }
                     }
 
-                    return { docOverflow, clipped, vw };
-                  });
+                    // GPU OOM Guard: zero active backdrop-filter blurs allowed on mobile <= 768px
+                    let blurCount = 0;
+                    if (checkMobilePerf) {
+                      for (const el of document.querySelectorAll("header, section, div, nav")) {
+                        const cs = getComputedStyle(el);
+                        if ((cs.backdropFilter && cs.backdropFilter !== "none") || (cs.webkitBackdropFilter && cs.webkitBackdropFilter !== "none")) {
+                          blurCount++;
+                        }
+                      }
+                    }
+
+                    const themeDefault = document.documentElement.getAttribute("data-hg-theme-mode");
+                    return { docOverflow, clipped, blurCount, themeDefault, vw };
+                  }, isMobile);
 
                   const tag = vp.width + "x" + vp.height + " " + p;
-                  console.log(tag + " docOverflow=" + report.docOverflow + "px clipped=" + report.clipped.length);
-                  if (report.docOverflow > 2 || report.clipped.length > 0) {
+                  console.log(tag + " overflow=" + report.docOverflow + "px clipped=" + report.clipped.length + " blur=" + report.blurCount + " theme=" + report.themeDefault);
+                  if (report.docOverflow > 2 || report.clipped.length > 0 || (isMobile && report.blurCount > 0)) {
                     failures.push({ tag, ...report });
-                  }
-
-                  if (vp.width === 360 && p === "/") {
-                    await page.screenshot({ path: "artifacts/phone_360_home.png" });
-                  }
-                  if (vp.width === 320 && p === "/") {
-                    await page.screenshot({ path: "artifacts/phone_320_home.png" });
                   }
                 }
                 await ctx.close();
@@ -128,22 +148,26 @@ jobs:
               fs.writeFileSync("artifacts/responsive_report.json", JSON.stringify({ checkedAt: new Date().toISOString(), failures }, null, 2));
 
               if (failures.length > 0) {
-                console.error("RESPONSIVE FAILURES DETECTED:", JSON.stringify(failures, null, 2));
+                console.error("GUARD FAILURES:", JSON.stringify(failures, null, 2));
                 try {
                   await fetch(n8nWebhook, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                      source: "responsive_guard_bot",
-                      trigger: "PLAYWRIGHT_DEEP_DOM",
+                      source: "responsive_crash_guard_bot",
+                      trigger: "PLAYWRIGHT_FULL_SCROLL",
                       overallHealth: "DRIFT_DETECTED",
                       failedChecks: failures.slice(0, 8).map(f => ({
-                        id: "responsive_" + f.tag.replace(/[^a-z0-9]/gi, "_"),
-                        label: "Mobile Layout: " + f.tag,
+                        id: "guard_" + f.tag.replace(/[^a-z0-9]/gi, "_"),
+                        label: "Mobile Guard: " + f.tag,
                         status: "FAIL",
-                        detail: f.clipped.length
-                          ? ("Clipped: " + f.clipped.map(c => c.selector + " right=" + c.right + "px/vw=" + c.vw + "px").join(", "))
-                          : ("docOverflow=" + f.docOverflow + "px")
+                        detail: f.crashed
+                          ? "PAGE CRASHED (Aw, Snap!)"
+                          : f.blurCount > 0
+                          ? ("Heavy backdrop-filter blurCount=" + f.blurCount + " on mobile!")
+                          : f.clipped.length
+                          ? ("Clipped: " + f.clipped.map(c => c.selector + " right=" + c.right + "/" + c.vw).join(", "))
+                          : ("overflow=" + f.docOverflow + "px")
                       })),
                       timestamp: new Date().toISOString()
                     })
@@ -153,11 +177,11 @@ jobs:
                 }
                 process.exit(1);
               }
-              console.log("ALL 24 DEEP DOM RESPONSIVE CHECKS PASSED (ZERO CLIPPING, ZERO OVERFLOW)!");
+              console.log("ALL 24 DEEP DOM + FULL-SCROLL CRASH + ZERO-BLUR CHECKS PASSED!");
             })();
           '
 
-      - name: Upload Mobile Verification Screenshots & Report
+      - name: Upload Report
         if: always()
         continue-on-error: true
         uses: actions/upload-artifact@v4
