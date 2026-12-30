@@ -1,14 +1,14 @@
 {
   "version": "1.0.4",
-  "versionCode": 44,
-  "build": 8,
+  "versionCode": 45,
+  "build": 9,
   "packageId": "com.homegrocery.app",
-  "isMandatory": false,
-  "minSupportedBuild": 4,
-  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.4-build8.apk",
+  "isMandatory": true,
+  "minSupportedBuild": 9,
+  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.4-build9.apk",
   "apkSize": 7937773,
-  "sha256": "45076002EE9014958B209EDFA36F41F49500A1B721734BB60F1D09E2DA80B14C",
-  "releaseNotes": "Home Grocery v1.0.4 (Build 8) — Fixed in-app update check (no Build 1 fallback), resilient APK download retry, fresh iPhone PWA bundle, smarter Android device detection & mobile responsive guard.",
-  "releaseNotesMr": "घरगुती किराणा यादी v1.0.4 (Build 8) — अ‍ॅपमधील अपडेट व डाउनलोड दुरुस्ती, नवीन iPhone PWA बंडल, अचूक Android ओळख आणि सुधारित मोबाइल डिझाइन!",
-  "publishedAt": "2026-12-28T16:08:43.573Z"
+  "sha256": "56C4BCD630642004ACB6C7548A8E4B24B1AF2D5A07EEC7CC7F330B1FDFC24929",
+  "releaseNotes": "Home Grocery v1.0.4 (Build 9) — Instant Help Center SSE live sync, accurate Admin Online/Offline status, Windows 7 device activation fix, faster ERP login & mandatory update active.",
+  "releaseNotesMr": "घरगुती किराणा यादी v1.0.4 (Build 9) — थेट रिअल-टाइम मदत केंद्र सिंक, Admin Online/Offline स्थिती, Windows 7 डिव्हाइस सक्रियकरण दुरुस्ती, वेगवान ERP लॉगिन व अनिवार्य अपडेट सक्रिय!",
+  "publishedAt": "2026-12-30T15:18:00.000Z"
 }
