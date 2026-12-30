@@ -230,7 +230,7 @@
       platformWindowsTab: 'Windows PC (.exe) • Win 7–12',
       dlTitle: 'आताच Android साठी डाऊनलोड करा',
       dlDesc: 'अधिकृत क्रिप्टोग्राफिक SHA-256 पडताळणीसह थेट सुरक्षित APK डाऊनलोड करा. तृतीय-पक्ष ॲप स्टोअरवर अवलंबून राहण्याची गरज नाही.',
-      dlBtnText: 'अधिकृत APK डाऊनलोड करा (v1.0.4 Build 9)',
+      dlBtnText: 'अधिकृत APK डाऊनलोड करा (v1.0.5 Build 1)',
       dlBtnSub: 'आकार: 7.57 MB • Android 5.1+',
       shaTitle: 'अधिकृत SHA-256 क्रिप्टोग्राफिक चेकसम',
       shaCopyBtn: 'हॅश कॉपी करा',
@@ -285,7 +285,7 @@
 
       // Verified Downloader Window
       dlModalTitle: 'अधिकृत उत्पादन डाऊनलोडर',
-      dlModalSub: 'क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.4 (Build 9)',
+      dlModalSub: 'क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.5 (Build 1)',
       dlMetaVer: 'आवृत्ती:',
       dlMetaCode: 'versionCode:',
       dlMetaChannel: 'चॅनेल:',
@@ -304,7 +304,7 @@
       dlComputedHashLabel: 'मोजलेला SHA-256 (गणित):',
       dlVerdictSuccess: '१००% क्रिप्टोग्राफिक हॅश पडताळणी यशस्वी',
       dlGuideTitle: 'APK यशस्वीरित्या डाऊनलोड झाला! इन्स्टॉल कसे करावे:',
-      dlGuide1: 'डाऊनलोड्स फोल्डरमधील HomeGrocery-v1.0.4-build9.apk उघडा.',
+      dlGuide1: 'डाऊनलोड्स फोल्डरमधील HomeGrocery-v1.0.5-build1.apk उघडा.',
       dlGuide2: 'Google Play Protect सूचना आल्यास \'More details\' वर टॅप करून \'Install anyway\' निवडा.',
       dlBtnCancel: 'रद्द करा (थांबवा)',
       dlBtnStart: 'डाऊनलोड सुरू करा',
@@ -345,7 +345,7 @@
       bugTrackTelegramLink: 'Telegram मदत ↗',
       navHome: 'मुख्य पृष्ठ',
       navKiranaGuide: 'किराणा गाइड',
-      androidHeroPill: 'अधिकृत Android रिलीज • v1.0.4 (Build 9)',
+      androidHeroPill: 'अधिकृत Android रिलीज • v1.0.5 (Build 1)',
       androidHeroTitle1: 'Android फोनसाठी सुरक्षित',
       androidHeroTitleGrad: 'ऑफलाइन APK डाऊनलोड करा',
       androidHeroDesc: 'Android 5.1 ते Android 15+ सर्व स्मार्टफोनवर चालणारे 7.57 MB चे हलके, १००% मोफत आणि जाहिरातमुक्त किराणा यादी व बजेट ॲप. क्रिप्टोग्राफिक AES-256-GCM व SHA-256 पडताळणीसह.',
@@ -368,7 +368,7 @@
       iosNavLaunch: 'ॲप उघडा',
       iosBackBtn: 'मुख्य वेबसाइटवर परत जा (Back)',
       iosBackShort: 'परत जा (Back)',
-      iosHeroPill: 'iPhone व iPad PWA • v1.0.4 (Build 9) • App Store शिवाय',
+      iosHeroPill: 'iPhone व iPad PWA • v1.0.5 (Build 1) • App Store शिवाय',
       iosHeroTitle1: 'iPhone आणि iPad साठी',
       iosHeroTitleGrad: 'ऑफलाइन Home Grocery PWA',
       iosHeroDesc: 'कोणत्याही App Store डाउनलोडशिवाय तुमच्या iPhone वर थेट Safari मधून Add to Home Screen करा आणि संपूर्ण मराठी किराणा यादी, Google मराठी टायपिंग, मासिक बजेट व A4 PDF अनुभव घ्या.',
@@ -421,7 +421,7 @@
       stepNum1: '१',
       stepNum2: '२',
       stepNum3: '३',
-      guideBotPill: '🤖 v1.0.4 (Build 9) • सेंटर केलेला AI असिस्टंट + वन-टाइम टूर',
+      guideBotPill: '🤖 v1.0.5 (Build 1) • सेंटर केलेला AI असिस्टंट + वन-टाइम टूर',
       guideBotTitle: 'नोंदणीपासून A4 बिल प्रिंटपर्यंत — AI असिस्टंट आणि वन-टाइम अ‍ॅप टूर प्रत्येक पावलावर सोबत!',
       guideBotDesc: 'Android APK, Windows PC (.exe) आणि iPhone Safari PWA या तिन्ही आवृत्त्यांमध्ये आता जुना स्टॅटिक गाईड काढून नवीन सेंटर केलेला AI असिस्टंट (MR/HI/EN भाषा लॉक), वन-टाइम अ‍ॅप टूर आणि @homegrocerysupportbot मदत जोडली आहे.',
       guideStep1Title: '१. नोंदणी & ईमेल OTP',
@@ -432,11 +432,11 @@
       guideStep3Desc: 'फक्त निवडलेल्या भाषेतच अचूक उत्तर — डिव्हाइस अ‍ॅक्टिव्हेशन व बिल मदत.',
       guideStep4Title: '४. @homegrocerysupportbot मदत',
       guideStep4Desc: 'अधिक मदतीसाठी लॉगिनवरून थेट Telegram किंवा Help Center तिकीट.',
-      guideChipAndroid: '🤖 Android APK (Build 9)',
-      guideChipWindows: '💻 Windows (.exe) (Build 9)',
-      guideChipIos: '📱 iPhone Safari PWA (Build 9)',
+      guideChipAndroid: '🤖 Android APK (Build 1)',
+      guideChipWindows: '💻 Windows (.exe) (vHGPC-30.12.26.01)',
+      guideChipIos: '📱 iPhone Safari PWA (Build 1)',
       guideBotWinTitle: 'Home Grocery AI असिस्टंट',
-      guideBotWinSub: 'v1.0.4 Build 9 • MR / HI / EN लॉक',
+      guideBotWinSub: 'vHGPC-30.12.26.01 • MR / HI / EN लॉक',
       guideBotMsg: '👋 नमस्कार! मी तुमचा AI असिस्टंट आहे — नोंदणी, डिव्हाइस अ‍ॅक्टिव्हेशन, टूर किंवा A4 बिलासाठी काहीही विचारा!',
       guideBotChip1: '▶️ वन-टाइम अ‍ॅप टूर सुरू करा',
       guideBotChip2: '🛡️ डिव्हाइस अ‍ॅक्टिव्हेशन कसे करावे?',
@@ -604,7 +604,7 @@
       platformWindowsTab: 'Windows PC (.exe) • Win 7–12',
       dlTitle: 'Download Home Grocery for Android',
       dlDesc: 'Download the cryptographically verified APK directly. No middleman app store, no hidden tracking, and instant installation.',
-      dlBtnText: 'Download Official APK (v1.0.4 Build 9)',
+      dlBtnText: 'Download Official APK (v1.0.5 Build 1)',
       dlBtnSub: 'Size: 7.57 MB • Android 5.1+',
       shaTitle: 'Official SHA-256 Cryptographic Checksum',
       shaCopyBtn: 'Copy Hash',
@@ -659,7 +659,7 @@
 
       // Verified Downloader Window
       dlModalTitle: 'Official Production Downloader',
-      dlModalSub: 'Cryptographic Integrity Gateway • v1.0.4 (Build 9)',
+      dlModalSub: 'Cryptographic Integrity Gateway • v1.0.5 (Build 1)',
       dlMetaVer: 'Version:',
       dlMetaCode: 'versionCode:',
       dlMetaChannel: 'Channel:',
@@ -678,7 +678,7 @@
       dlComputedHashLabel: 'Computed SHA-256 (Calculated):',
       dlVerdictSuccess: '100% Cryptographic Checksum Match Verified',
       dlGuideTitle: 'APK delivered successfully! How to install:',
-      dlGuide1: 'Open HomeGrocery-v1.0.4-build9.apk from your Downloads folder.',
+      dlGuide1: 'Open HomeGrocery-v1.0.5-build1.apk from your Downloads folder.',
       dlGuide2: 'If Google Play Protect alert appears, tap \'More details\' and select \'Install anyway\'.',
       dlBtnCancel: 'Cancel (Stop)',
       dlBtnStart: 'Start Download',
@@ -719,7 +719,7 @@
       bugTrackTelegramLink: 'Telegram Help ↗',
       navHome: 'Home',
       navKiranaGuide: 'Kirana Guide',
-      androidHeroPill: 'Official Android Release • v1.0.4 (Build 9)',
+      androidHeroPill: 'Official Android Release • v1.0.5 (Build 1)',
       androidHeroTitle1: 'Download Official Secure',
       androidHeroTitleGrad: 'Offline Android APK',
       androidHeroDesc: 'Lightweight 7.57 MB offline-first kirana list and monthly family budget app for Android 5.1 through Android 15+. Protected with AES-256-GCM encryption, RSA-4096 signing, and SHA-256 verification.',
@@ -742,7 +742,7 @@
       iosNavLaunch: 'Open App',
       iosBackBtn: 'Back to Home Website',
       iosBackShort: 'Back',
-      iosHeroPill: 'iPhone & iPad PWA • v1.0.4 (Build 9) • No App Store Needed',
+      iosHeroPill: 'iPhone & iPad PWA • v1.0.5 (Build 1) • No App Store Needed',
       iosHeroTitle1: 'Offline Home Grocery PWA for',
       iosHeroTitleGrad: 'iPhone & iPad Safari',
       iosHeroDesc: 'Add Home Grocery directly to your iPhone Home Screen from Safari without an App Store download — featuring Google Marathi phonetic typing, offline lists, budget tracking, and A4 PDF receipts.',
@@ -795,7 +795,7 @@
       stepNum1: '1',
       stepNum2: '2',
       stepNum3: '3',
-      guideBotPill: '🤖 v1.0.4 (Build 9) • Centered AI Assistant + One-Time App Tour',
+      guideBotPill: '🤖 v1.0.5 (Build 1) • Centered AI Assistant + One-Time App Tour',
       guideBotTitle: 'From Sign-Up to A4 Receipt — Centered AI Assistant & One-Time Tour Guide Every Step!',
       guideBotDesc: 'Android APK, Windows PC (.exe), and iPhone Safari PWA now feature the upgraded centered AI Assistant (strict MR/HI/EN language lock), a clean one-time App Tour (no cluttered static Guide tab), and instant @homegrocerysupportbot escalation!',
       guideStep1Title: '1. Registration & Email OTP',
@@ -806,11 +806,11 @@
       guideStep3Desc: 'Replies strictly in your selected language for activation, PIN & PDF help.',
       guideStep4Title: '4. @homegrocerysupportbot Support',
       guideStep4Desc: 'Direct Telegram link from Login or Help Center ticket from Dashboard.',
-      guideChipAndroid: '🤖 Android APK (Build 9)',
-      guideChipWindows: '💻 Windows (.exe) (Build 9)',
-      guideChipIos: '📱 iPhone Safari PWA (Build 9)',
+      guideChipAndroid: '🤖 Android APK (Build 1)',
+      guideChipWindows: '💻 Windows (.exe) (vHGPC-30.12.26.01)',
+      guideChipIos: '📱 iPhone Safari PWA (Build 1)',
       guideBotWinTitle: 'Home Grocery AI Assistant',
-      guideBotWinSub: 'v1.0.4 Build 9 • MR / HI / EN Lock',
+      guideBotWinSub: 'vHGPC-30.12.26.01 • MR / HI / EN Lock',
       guideBotMsg: '👋 Hi! Ask me about registration, device activation, the one-time tour, or A4 receipts!',
       guideBotChip1: '▶️ Launch One-Time App Tour',
       guideBotChip2: '🛡️ How does device activation work?',
@@ -1358,7 +1358,7 @@
       variantId: 'win10-x64',
       label: 'Win 10/11/12 (64-bit)',
       osSupport: 'Windows 10 / 11 / 12 (64-bit x64)',
-      filename: 'HomeGrocery-Setup-v1.0.4-x64.exe',
+      filename: 'HomeGrocery-Setup-v1.0.5-x64.exe',
       sizeBytes: 85442085,
       expectedSha256: 'B798789A753CB906B23E9D793F270896EA9B09057C6BB17C553DFC0AEDC1E808',
       binaryAvailable: true
@@ -1367,7 +1367,7 @@
       variantId: 'win10-ia32',
       label: 'Win 10/11 (32-bit x86)',
       osSupport: 'Windows 10 / 11 (32-bit x86 / Low RAM)',
-      filename: 'HomeGrocery-Setup-v1.0.4-ia32.exe',
+      filename: 'HomeGrocery-Setup-v1.0.5-ia32.exe',
       sizeBytes: 79822421,
       expectedSha256: 'A5D54BDF90E6D2DCB988A15C36BF63A71680057BA5D49DC786CEF5758458727A',
       binaryAvailable: true
@@ -1376,7 +1376,7 @@
       variantId: 'win10-arm64',
       label: 'Win 11/12 (ARM64)',
       osSupport: 'Windows 11 / 12 (ARM64 Snapdragon)',
-      filename: 'HomeGrocery-Setup-v1.0.4-arm64.exe',
+      filename: 'HomeGrocery-Setup-v1.0.5-arm64.exe',
       sizeBytes: 91598900,
       expectedSha256: '7CF7AA085335FF8743CE06E8C3D6C338E538AB0C251A97F55D0D66D7D7BF8703',
       binaryAvailable: true
@@ -1385,7 +1385,7 @@
       variantId: 'win7-x64',
       label: 'Windows 7 / 8 (64-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (64-bit Legacy LTS)',
-      filename: 'HomeGrocery-Win7-Setup-v1.0.4-x64.exe',
+      filename: 'HomeGrocery-Win7-Setup-v1.0.5-x64.exe',
       sizeBytes: 72575876,
       expectedSha256: '02C17AB4FB5453A91EB6A2CC5672087FE6C26DEDDC22636088EA1081CE969856',
       binaryAvailable: true
@@ -1394,7 +1394,7 @@
       variantId: 'win7-ia32',
       label: 'Windows 7 / 8 (32-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (32-bit Legacy LTS)',
-      filename: 'HomeGrocery-Win7-Setup-v1.0.4-ia32.exe',
+      filename: 'HomeGrocery-Win7-Setup-v1.0.5-ia32.exe',
       sizeBytes: 68770135,
       expectedSha256: 'AD3B18C45280C397A18529850B43C7123BF3398468FD5AB32833AB8D490673FC',
       binaryAvailable: true
@@ -1404,6 +1404,12 @@
   function detectClientWindowsVariant() {
     try {
       const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const isMac = /Macintosh|Mac OS X/i.test(ua);
+      if (isAndroid || isIOS || isMac) {
+        return 'win10-x64';
+      }
       const isWin7Or8 = /Windows NT 6\.[123]/i.test(ua);
       const isArm = /ARM64|aarch64/i.test(ua);
       const is64Bit = /WOW64|Win64|x64|amd64/i.test(ua);
@@ -1414,6 +1420,108 @@
       if (/Windows NT/i.test(ua) && !is64Bit) return 'win10-ia32';
     } catch (e) {}
     return 'win10-x64';
+  }
+
+  // Real Smart Windows System Detection (async Client Hints High-Entropy + live manifest sync)
+  async function runSmartWindowsDetection() {
+    const sysNameEl = document.getElementById('winDetectedSysName');
+    const quickBtn = document.getElementById('winDetectedQuickBtn');
+    const ua = (navigator && navigator.userAgent) || '';
+    const isWindowsUa = /Windows/i.test(ua);
+    let isWindows = isWindowsUa;
+    let detectedOsLabel = 'Windows PC';
+    let arch = /ARM64|aarch64/i.test(ua) ? 'arm' : 'x86';
+    let bitness = /WOW64|Win64|x64|amd64/i.test(ua) ? '64' : '32';
+    let platformMajor = 0;
+
+    if (/Windows NT 6\.1/i.test(ua)) detectedOsLabel = 'Windows 7 SP1';
+    else if (/Windows NT 6\.2/i.test(ua)) detectedOsLabel = 'Windows 8';
+    else if (/Windows NT 6\.3/i.test(ua)) detectedOsLabel = 'Windows 8.1';
+    else if (/Windows NT 10\.0/i.test(ua)) detectedOsLabel = 'Windows 10 / 11';
+
+    let highEntropyUsed = false;
+    try {
+      if (navigator && navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
+        const he = await navigator.userAgentData.getHighEntropyValues(['platform', 'platformVersion', 'architecture', 'bitness', 'wow64']);
+        if (he.platform) {
+          isWindows = /win/i.test(he.platform);
+          highEntropyUsed = true;
+        }
+        if (isWindows && he.platformVersion) {
+          platformMajor = parseInt(String(he.platformVersion).split('.')[0], 10) || 0;
+          if (platformMajor >= 19) detectedOsLabel = 'Windows 11 / 12';
+          else if (platformMajor >= 13) detectedOsLabel = 'Windows 11';
+          else if (platformMajor >= 1) detectedOsLabel = 'Windows 10';
+        }
+        if (he.architecture) arch = String(he.architecture).toLowerCase();
+        if (he.bitness) bitness = String(he.bitness);
+        if (he.wow64) bitness = '64';
+      }
+    } catch (e) {}
+
+    let recommended = 'win10-x64';
+    if (!isWindows) {
+      recommended = 'win10-x64';
+    } else if (/Windows NT 6\.[123]/i.test(ua)) {
+      recommended = bitness === '64' ? 'win7-x64' : 'win7-ia32';
+    } else if (arch.includes('arm')) {
+      recommended = 'win10-arm64';
+    } else if (bitness !== '64') {
+      recommended = 'win10-ia32';
+    } else {
+      recommended = 'win10-x64';
+    }
+
+    let liveWinVersion = 'vHGPC-30.12.26.01';
+    try {
+      const mRes = await fetch('../update-windows.json?t=' + Date.now(), { cache: 'no-store' });
+      if (mRes.ok) {
+        const manifest = await mRes.json();
+        if (manifest.displayVersion) liveWinVersion = manifest.displayVersion;
+        if (manifest.variants && WINDOWS_VARIANTS_CATALOG) {
+          for (const [vid, mv] of Object.entries(manifest.variants)) {
+            if (WINDOWS_VARIANTS_CATALOG[vid] && mv) {
+              WINDOWS_VARIANTS_CATALOG[vid].filename = mv.filename || WINDOWS_VARIANTS_CATALOG[vid].filename;
+              WINDOWS_VARIANTS_CATALOG[vid].sizeBytes = mv.sizeBytes || WINDOWS_VARIANTS_CATALOG[vid].sizeBytes;
+              WINDOWS_VARIANTS_CATALOG[vid].expectedSha256 = mv.sha256 || WINDOWS_VARIANTS_CATALOG[vid].expectedSha256;
+              WINDOWS_VARIANTS_CATALOG[vid].serverAvailable = Boolean(mv.available);
+            }
+          }
+          windowsManifestSynced = true;
+          hasServerVariantMatrix = true;
+        }
+      }
+    } catch (e) {}
+
+    if (isWindows) {
+      currentWindowsVariant = recommended;
+    }
+
+    const vMeta = WINDOWS_VARIANTS_CATALOG[recommended] || {};
+    if (sysNameEl) {
+      if (!isWindows) {
+        sysNameEl.textContent = 'Non-Windows device detected — Choose your Windows edition manually below (' + liveWinVersion + ')';
+      } else {
+        const modeTag = highEntropyUsed ? 'AI Verified ✓' : 'UA Check';
+        sysNameEl.textContent = `${detectedOsLabel} (${bitness}-bit ${arch.toUpperCase()}) • ${modeTag} — ${vMeta.filename || 'HomeGrocery-Setup-v1.0.5-x64.exe'} [${liveWinVersion}]`;
+      }
+    }
+    if (quickBtn) {
+      quickBtn.setAttribute('data-win-download', recommended);
+      if (!isWindows) {
+        quickBtn.textContent = 'Download Windows x64 (' + liveWinVersion + ')';
+      }
+    }
+    if (typeof renderWindowsVariantUi === 'function') {
+      try { renderWindowsVariantUi(); } catch (e) {}
+    }
+  }
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => { if (document.getElementById('winDetectedSysName')) void runSmartWindowsDetection(); });
+    } else if (document.getElementById('winDetectedSysName')) {
+      void runSmartWindowsDetection();
+    }
   }
 
   const pageMode = (document.body && document.body.dataset && document.body.dataset.hgPage) || 'home';
@@ -1610,7 +1718,7 @@
     if (dlBtnSub) {
       if (isWin) {
         const osSupportText = rel.osSupport || 'Windows 7 SP1 / 8 / 10 / 11 / 12 (x64, x86, ARM64)';
-        const fname = rel.filename || 'HomeGrocery-Setup-v1.0.4-x64.exe';
+        const fname = rel.filename || 'HomeGrocery-Setup-v1.0.5-x64.exe';
         dlBtnSub.textContent = isMr
           ? `आकार: ${mb} • ${osSupportText} • ${fname}`
           : `Size: ${mb} • ${osSupportText} • ${fname}`;
@@ -2419,8 +2527,8 @@
     versionName: '1.0.4',
     buildNumber: 8,
     versionCode: 44,
-    apkFilename: 'HomeGrocery-v1.0.4-build9.apk',
-    downloadUrl: '/HomeGrocery-v1.0.4-build9.apk',
+    apkFilename: 'HomeGrocery-v1.0.5-build1.apk',
+    downloadUrl: '/HomeGrocery-v1.0.5-build1.apk',
     sizeBytes: 7937773,
     expectedSha256: '56C4BCD630642004ACB6C7548A8E4B24B1AF2D5A07EEC7CC7F330B1FDFC24929'
   };
@@ -2428,8 +2536,8 @@
   const OFFICIAL_WINDOWS_RELEASE = {
     versionName: '1.0.4',
     buildNumber: 8,
-    versionCode: 1022,
-    filename: 'HomeGrocery-Setup-v1.0.4-x64.exe',
+    versionCode: 1023,
+    filename: 'HomeGrocery-Setup-v1.0.5-x64.exe',
     sizeBytes: 85454962,
     expectedSha256: 'EF4BD8FA77697F90E1403231E2383AF170DFAD264512DBE3AF5ED2D2AFBBBCDE',
     binaryAvailable: true

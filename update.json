@@ -1,14 +1,14 @@
 {
-  "version": "1.0.4",
-  "versionCode": 45,
-  "build": 9,
+  "version": "1.0.5",
+  "versionCode": 46,
+  "build": 1,
   "packageId": "com.homegrocery.app",
   "isMandatory": true,
-  "minSupportedBuild": 9,
-  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.4-build9.apk",
+  "minSupportedBuild": 1,
+  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.5-build1.apk",
   "apkSize": 7937773,
-  "sha256": "56C4BCD630642004ACB6C7548A8E4B24B1AF2D5A07EEC7CC7F330B1FDFC24929",
-  "releaseNotes": "Home Grocery v1.0.4 (Build 9) — Instant Help Center SSE live sync, accurate Admin Online/Offline status, Windows 7 device activation fix, faster ERP login & mandatory update active.",
-  "releaseNotesMr": "घरगुती किराणा यादी v1.0.4 (Build 9) — थेट रिअल-टाइम मदत केंद्र सिंक, Admin Online/Offline स्थिती, Windows 7 डिव्हाइस सक्रियकरण दुरुस्ती, वेगवान ERP लॉगिन व अनिवार्य अपडेट सक्रिय!",
-  "publishedAt": "2026-12-30T15:18:00.000Z"
+  "sha256": "BB3421318A07DD4C76930E3C2E4C16105DE77D6FE3B159E2D87FD04DB1FBFAB4",
+  "releaseNotes": "Home Grocery v1.0.5 (Build 1) — Instant real-time ticket sync & chat wipe on IN_PROGRESS/RESOLVED, simplified 4-field 16-category report form, PC horizontal nav, real Windows detection (vHGPC-30.12.26.01) & zero blocking ERP popups.",
+  "releaseNotesMr": "घरगुती किराणा यादी v1.0.5 (Build 1) — थेट तिकीट सिंक व चॅट साफ/लॉक, सोपा ४-रकाने १६-वर्गवारी तक्रार फॉर्म, PC आडवा मेनू आणि अचूक Windows ओळख (vHGPC-30.12.26.01)!",
+  "publishedAt": "2026-12-30T17:25:00.000Z"
 }
