@@ -1180,6 +1180,73 @@
     return null;
   }
 
+  let hgIstClockTimer = null;
+  function formatLiveIstDateTime(isMr, activeList) {
+    const now = new Date();
+    const locale = isMr ? 'mr-IN' : 'en-IN';
+    const dateShort = new Intl.DateTimeFormat(locale, {
+      timeZone: 'Asia/Kolkata',
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      weekday: 'short'
+    }).format(now);
+    const dateCompact = new Intl.DateTimeFormat(locale, {
+      timeZone: 'Asia/Kolkata',
+      day: '2-digit',
+      month: 'short'
+    }).format(now);
+    const timeStr = new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    }).format(now).toUpperCase();
+
+    let countdownStr = '';
+    const withExpiry = (activeList || []).find((a) => {
+      const target = a && (a.expiresAt || a.expires_at || a.startsAt || a.starts_at);
+      return target && new Date(target).getTime() > now.getTime();
+    });
+    if (withExpiry) {
+      const rawT = withExpiry.expiresAt || withExpiry.expires_at || withExpiry.startsAt || withExpiry.starts_at;
+      const diff = Math.max(0, Math.floor((new Date(rawT).getTime() - now.getTime()) / 1000));
+      const d = Math.floor(diff / 86400);
+      const h = Math.floor((diff % 86400) / 3600);
+      const m = Math.floor((diff % 3600) / 60);
+      const s = diff % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      countdownStr = d > 0 ? `${d}d ${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
+    return { dateShort, dateCompact, timeStr, countdownStr };
+  }
+
+  function ensureLiveIstClockInBar(bar, validList) {
+    if (!bar) return;
+    const badge = bar.querySelector('.announcement-badge-fixed');
+    if (!badge) return;
+    let clockEl = document.getElementById('hgLiveIstClock');
+    if (!clockEl) {
+      clockEl = document.createElement('span');
+      clockEl.id = 'hgLiveIstClock';
+      clockEl.className = 'hg-ist-clock-strip';
+      badge.appendChild(clockEl);
+    }
+    const updateClock = () => {
+      const el = document.getElementById('hgLiveIstClock');
+      if (!el) return;
+      const isMr = currentLang === 'mr';
+      const { dateShort, dateCompact, timeStr, countdownStr } = formatLiveIstDateTime(isMr, validList || liveAnnouncements);
+      const isMobile = typeof window !== 'undefined' && window.innerWidth <= 640;
+      const baseText = isMobile ? `${dateCompact} • ${timeStr} IST` : `${dateShort} • ${timeStr} IST`;
+      el.textContent = countdownStr ? `${baseText} • ⏳ ${countdownStr}` : baseText;
+    };
+    updateClock();
+    if (hgIstClockTimer) clearInterval(hgIstClockTimer);
+    hgIstClockTimer = setInterval(updateClock, 1000);
+  }
+
   function renderAnnouncementsBar() {
     const bar = document.getElementById('liveAnnouncementBar');
     const track = document.getElementById('announcementMarqueeTrack');
@@ -1204,6 +1271,8 @@
       bar.style.display = 'none';
       return;
     }
+
+    ensureLiveIstClockInBar(bar, valid);
 
     let marqueeItems = valid;
     if (valid.length === 1) {
