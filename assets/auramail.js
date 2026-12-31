@@ -1432,8 +1432,8 @@
       label: 'Win 10/11/12 (64-bit)',
       osSupport: 'Windows 10 / 11 / 12 (64-bit x64)',
       filename: 'HomeGrocery-Setup-v1.0.5-x64.exe',
-      sizeBytes: 85457303,
-      expectedSha256: 'CB8637D5F84FF6EBDCB99EA8A4E401601471CAE37BC73028319B1C8FC3985697',
+      sizeBytes: 85458515,
+      expectedSha256: 'F7AD6900403FF75487420273C711FBB735995FD83C14BAB5A045471B0029C7E4',
       binaryAvailable: true
     },
     'win10-ia32': {
@@ -1445,8 +1445,8 @@
       label: 'Win 10/11 (32-bit x86)',
       osSupport: 'Windows 10 / 11 (32-bit x86 / Low RAM)',
       filename: 'HomeGrocery-Setup-v1.0.5-ia32.exe',
-      sizeBytes: 79832695,
-      expectedSha256: 'D16780886D4640268483D58CA5EEA4C0C4046A63E1E01163E3003F1C01C71B25',
+      sizeBytes: 79833823,
+      expectedSha256: '6168927AA91B43F07C352CF51443AFB67442B1F98C42B90B7636BCCF795F2D37',
       binaryAvailable: true
     },
     'win10-arm64': {
@@ -1458,8 +1458,8 @@
       label: 'Win 11/12 (ARM64)',
       osSupport: 'Windows 11 / 12 (ARM64 Snapdragon)',
       filename: 'HomeGrocery-Setup-v1.0.5-arm64.exe',
-      sizeBytes: 91609509,
-      expectedSha256: 'B72DC295581B853D63C967C252B544809E3FBB7368F9FE494B6E549F49F96A9A',
+      sizeBytes: 91610687,
+      expectedSha256: '43A51C652F2E5E783DE0840D2C51D00FAF6A81A8454929604C62EF20E59774D1',
       binaryAvailable: true
     },
     'win7-x64': {
@@ -1471,8 +1471,8 @@
       label: 'Windows 7 / 8 (64-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (64-bit Legacy LTS)',
       filename: 'HomeGrocery-Win7-Setup-v1.0.5-x64.exe',
-      sizeBytes: 72585727,
-      expectedSha256: 'A8C225AB34AF89C442B9E4DAE8A83155EB0C9CDC862F4A98CAD9A0D00856AF0D',
+      sizeBytes: 72587080,
+      expectedSha256: '12924E1D158E3B3803ADDF05AA08B1F26FC46F39840E71323F4DF04535F6A112',
       binaryAvailable: true
     },
     'win7-ia32': {
@@ -1484,8 +1484,8 @@
       label: 'Windows 7 / 8 (32-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (32-bit Legacy LTS)',
       filename: 'HomeGrocery-Win7-Setup-v1.0.5-ia32.exe',
-      sizeBytes: 68784106,
-      expectedSha256: '1EE936F22B257110997DC9E3C649562EBA2AD48533D2E40A01E569B0A1BA4140',
+      sizeBytes: 68785491,
+      expectedSha256: '47296A58EF123A595F9244491E61ACFF0A0D7C72FB9F238794FC599275CC3339',
       binaryAvailable: true
     }
   };
@@ -2656,8 +2656,8 @@
     buildNumber: 1,
     versionCode: 2101,
     filename: 'HomeGrocery-Setup-v1.0.5-x64.exe',
-    sizeBytes: 85457303,
-    expectedSha256: 'CB8637D5F84FF6EBDCB99EA8A4E401601471CAE37BC73028319B1C8FC3985697',
+    sizeBytes: 85458515,
+    expectedSha256: 'F7AD6900403FF75487420273C711FBB735995FD83C14BAB5A045471B0029C7E4',
     binaryAvailable: true
   };
 
