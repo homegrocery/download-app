@@ -12,18 +12,18 @@ const SHELL_ASSETS = [
   "./version.json",
   "./assets/__vite-browser-external-BIHI7g3E.js",
   "./assets/html2canvas.esm-BfxBtG_O.js",
-  "./assets/index-B884Mhew.js",
+  "./assets/index-B2F-KPrZ.js",
   "./assets/index-Bq4KjkMf.css",
-  "./assets/index.es-fL377NtU.js",
-  "./assets/jspdf.es.min-DcSPeJSy.js",
+  "./assets/index.es-DfghaOE7.js",
+  "./assets/jspdf.es.min-BG1CxRzc.js",
   "./assets/purify.es-BwoZCkIS.js",
   "./assets/vendor_firebase-p0jBbKf6.js",
   "./assets/vendor_react-DnQQq7lD.js",
-  "./assets/web-4Y6WtCUu.js",
-  "./assets/web-5XH8QMiV.js",
-  "./assets/web-DCBFysBm.js",
-  "./assets/web-DxJCGvyg.js",
-  "./assets/web-ULEYFHXx.js"
+  "./assets/web--VTzvJWj.js",
+  "./assets/web-Brl3RJZ5.js",
+  "./assets/web-BuDGUUaC.js",
+  "./assets/web-DAnQIm3v.js",
+  "./assets/web-w3pak0Jp.js"
 ];
 
 self.addEventListener('install', (event) => {
