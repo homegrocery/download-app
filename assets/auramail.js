@@ -2993,11 +2993,22 @@
             : (isWin ? 'Integrity verified! Delivering Windows .exe...' : 'Integrity verified! Delivering APK file...');
         }
 
-        // Deliver verified binary via Blob object URL
+        // Deliver verified binary via Blob object URL — use exact HG versioned filename so Chrome never creates confusing "(1)" duplicates over old v1.0.5 files!
         const blobMime = isWin
           ? 'application/vnd.microsoft.portable-executable'
           : 'application/vnd.android.package-archive';
-        const outFilename = isWin ? getActiveReleaseObj().filename : OFFICIAL_RELEASE.apkFilename;
+        const activeWinObj = isWin ? getActiveReleaseObj() : null;
+        const outFilename = isWin
+          ? (() => {
+              const rawFn = String((activeWinObj && activeWinObj.filename) || 'HomeGrocery-Setup-v1.0.5-x64.exe');
+              const disp = String((activeWinObj && activeWinObj.displayVersion) || '').replace(/\//g, '-').replace(/[^a-zA-Z0-9._-]/g, '');
+              if (disp) {
+                const archPart = rawFn.match(/-(x64|ia32|arm64)\.exe$/i);
+                return `HomeGrocery-${disp}${archPart ? '-' + archPart[1].toLowerCase() : ''}.exe`;
+              }
+              return rawFn;
+            })()
+          : OFFICIAL_RELEASE.apkFilename;
         const blob = new Blob([combinedBuffer], { type: blobMime });
         const objectUrl = URL.createObjectURL(blob);
         const a = document.createElement('a');
