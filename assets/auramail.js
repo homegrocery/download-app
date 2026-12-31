@@ -433,10 +433,10 @@
       guideStep4Title: '४. @homegrocerysupportbot मदत',
       guideStep4Desc: 'अधिक मदतीसाठी लॉगिनवरून थेट Telegram किंवा Help Center तिकीट.',
       guideChipAndroid: '🤖 Android APK (Build 1)',
-      guideChipWindows: '💻 Windows (.exe) (vHGPC-30.12.26.01)',
+      guideChipWindows: '💻 Windows (.exe) (vHG10 / vHG07)',
       guideChipIos: '📱 iPhone Safari PWA (Build 1)',
       guideBotWinTitle: 'Home Grocery AI असिस्टंट',
-      guideBotWinSub: 'vHGPC-30.12.26.01 • MR / HI / EN लॉक',
+      guideBotWinSub: 'vHG10 / vHG07 • MR / HI / EN लॉक',
       guideBotMsg: '👋 नमस्कार! मी तुमचा AI असिस्टंट आहे — नोंदणी, डिव्हाइस अ‍ॅक्टिव्हेशन, टूर किंवा A4 बिलासाठी काहीही विचारा!',
       guideBotChip1: '▶️ वन-टाइम अ‍ॅप टूर सुरू करा',
       guideBotChip2: '🛡️ डिव्हाइस अ‍ॅक्टिव्हेशन कसे करावे?',
@@ -807,10 +807,10 @@
       guideStep4Title: '4. @homegrocerysupportbot Support',
       guideStep4Desc: 'Direct Telegram link from Login or Help Center ticket from Dashboard.',
       guideChipAndroid: '🤖 Android APK (Build 1)',
-      guideChipWindows: '💻 Windows (.exe) (vHGPC-30.12.26.01)',
+      guideChipWindows: '💻 Windows (.exe) (vHG10 / vHG07)',
       guideChipIos: '📱 iPhone Safari PWA (Build 1)',
       guideBotWinTitle: 'Home Grocery AI Assistant',
-      guideBotWinSub: 'vHGPC-30.12.26.01 • MR / HI / EN Lock',
+      guideBotWinSub: 'vHG10 / vHG07 • MR / HI / EN Lock',
       guideBotMsg: '👋 Hi! Ask me about registration, device activation, the one-time tour, or A4 receipts!',
       guideBotChip1: '▶️ Launch One-Time App Tour',
       guideBotChip2: '🛡️ How does device activation work?',
@@ -1425,47 +1425,62 @@
   const WINDOWS_VARIANTS_CATALOG = {
     'win10-x64': {
       variantId: 'win10-x64',
+      track: 'WIN_MODERN',
+      displayVersion: 'vHG10-31.12.26.01',
+      versionCode: 2001,
       label: 'Win 10/11/12 (64-bit)',
       osSupport: 'Windows 10 / 11 / 12 (64-bit x64)',
       filename: 'HomeGrocery-Setup-v1.0.5-x64.exe',
-      sizeBytes: 85442085,
-      expectedSha256: 'B798789A753CB906B23E9D793F270896EA9B09057C6BB17C553DFC0AEDC1E808',
+      sizeBytes: 85457086,
+      expectedSha256: 'D835018299ED8468A7633E2FE9FAA4AD5118A10138B68F4FD08B52A27B53C0BD',
       binaryAvailable: true
     },
     'win10-ia32': {
       variantId: 'win10-ia32',
+      track: 'WIN_MODERN',
+      displayVersion: 'vHG10-31.12.26.01',
+      versionCode: 2001,
       label: 'Win 10/11 (32-bit x86)',
       osSupport: 'Windows 10 / 11 (32-bit x86 / Low RAM)',
       filename: 'HomeGrocery-Setup-v1.0.5-ia32.exe',
-      sizeBytes: 79822421,
-      expectedSha256: 'A5D54BDF90E6D2DCB988A15C36BF63A71680057BA5D49DC786CEF5758458727A',
+      sizeBytes: 79832414,
+      expectedSha256: '1BB601EEC0F6E5A2CE321C9AD99F885D55C5439ADADE17B3942AE47853DA991E',
       binaryAvailable: true
     },
     'win10-arm64': {
       variantId: 'win10-arm64',
+      track: 'WIN_MODERN',
+      displayVersion: 'vHG10-31.12.26.01',
+      versionCode: 2001,
       label: 'Win 11/12 (ARM64)',
       osSupport: 'Windows 11 / 12 (ARM64 Snapdragon)',
       filename: 'HomeGrocery-Setup-v1.0.5-arm64.exe',
-      sizeBytes: 91598900,
-      expectedSha256: '7CF7AA085335FF8743CE06E8C3D6C338E538AB0C251A97F55D0D66D7D7BF8703',
+      sizeBytes: 91609131,
+      expectedSha256: 'B4E8605DF5D8B82AE008FFB8B373C18D51CA998CC2031977355805431F7C1CDC',
       binaryAvailable: true
     },
     'win7-x64': {
       variantId: 'win7-x64',
+      track: 'WIN_LEGACY',
+      displayVersion: 'vHG07-31.12.26.01',
+      versionCode: 1501,
       label: 'Windows 7 / 8 (64-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (64-bit Legacy LTS)',
       filename: 'HomeGrocery-Win7-Setup-v1.0.5-x64.exe',
-      sizeBytes: 72575876,
-      expectedSha256: '02C17AB4FB5453A91EB6A2CC5672087FE6C26DEDDC22636088EA1081CE969856',
+      sizeBytes: 72585527,
+      expectedSha256: 'BC3FA3B9AD810192A217CF76F2ADEECA20438EAD7A4FCFF4D07D3870D457018B',
       binaryAvailable: true
     },
     'win7-ia32': {
       variantId: 'win7-ia32',
+      track: 'WIN_LEGACY',
+      displayVersion: 'vHG07-31.12.26.01',
+      versionCode: 1501,
       label: 'Windows 7 / 8 (32-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (32-bit Legacy LTS)',
       filename: 'HomeGrocery-Win7-Setup-v1.0.5-ia32.exe',
-      sizeBytes: 68770135,
-      expectedSha256: 'AD3B18C45280C397A18529850B43C7123BF3398468FD5AB32833AB8D490673FC',
+      sizeBytes: 68783883,
+      expectedSha256: '50D35FAAACEC1C2EDFF1E2D3EDCBB4CBFCA8BC18C47949EECB21455F1199B3CE',
       binaryAvailable: true
     }
   };
@@ -1541,18 +1556,29 @@
       recommended = 'win10-x64';
     }
 
-    let liveWinVersion = 'vHGPC-30.12.26.01';
+    const isLegacyRec = recommended.startsWith('win7-');
+    let liveWinVersion = isLegacyRec ? 'vHG07-31.12.26.01' : 'vHG10-31.12.26.01';
     try {
       const mRes = await fetch('../update-windows.json?t=' + Date.now(), { cache: 'no-store' });
       if (mRes.ok) {
         const manifest = await mRes.json();
-        if (manifest.displayVersion) liveWinVersion = manifest.displayVersion;
+        const trackKey = isLegacyRec ? 'WIN_LEGACY' : 'WIN_MODERN';
+        if (manifest.tracks && manifest.tracks[trackKey] && manifest.tracks[trackKey].displayVersion) {
+          liveWinVersion = manifest.tracks[trackKey].displayVersion;
+        } else if (manifest.variants && manifest.variants[recommended] && manifest.variants[recommended].displayVersion) {
+          liveWinVersion = manifest.variants[recommended].displayVersion;
+        } else if (manifest.displayVersion) {
+          liveWinVersion = manifest.displayVersion;
+        }
         if (manifest.variants && WINDOWS_VARIANTS_CATALOG) {
           for (const [vid, mv] of Object.entries(manifest.variants)) {
             if (WINDOWS_VARIANTS_CATALOG[vid] && mv) {
               WINDOWS_VARIANTS_CATALOG[vid].filename = mv.filename || WINDOWS_VARIANTS_CATALOG[vid].filename;
               WINDOWS_VARIANTS_CATALOG[vid].sizeBytes = mv.sizeBytes || WINDOWS_VARIANTS_CATALOG[vid].sizeBytes;
               WINDOWS_VARIANTS_CATALOG[vid].expectedSha256 = mv.sha256 || WINDOWS_VARIANTS_CATALOG[vid].expectedSha256;
+              WINDOWS_VARIANTS_CATALOG[vid].displayVersion = mv.displayVersion || WINDOWS_VARIANTS_CATALOG[vid].displayVersion;
+              WINDOWS_VARIANTS_CATALOG[vid].versionCode = mv.versionCode || WINDOWS_VARIANTS_CATALOG[vid].versionCode;
+              WINDOWS_VARIANTS_CATALOG[vid].track = mv.track || WINDOWS_VARIANTS_CATALOG[vid].track;
               WINDOWS_VARIANTS_CATALOG[vid].serverAvailable = Boolean(mv.available);
             }
           }
@@ -2603,12 +2629,13 @@
   };
 
   const OFFICIAL_WINDOWS_RELEASE = {
-    versionName: '1.0.4',
-    buildNumber: 8,
-    versionCode: 1023,
+    versionName: '1.0.5',
+    displayVersion: 'vHG10-31.12.26.01',
+    buildNumber: 1,
+    versionCode: 2001,
     filename: 'HomeGrocery-Setup-v1.0.5-x64.exe',
-    sizeBytes: 85454962,
-    expectedSha256: 'EF4BD8FA77697F90E1403231E2383AF170DFAD264512DBE3AF5ED2D2AFBBBCDE',
+    sizeBytes: 85457086,
+    expectedSha256: 'D835018299ED8468A7633E2FE9FAA4AD5118A10138B68F4FD08B52A27B53C0BD',
     binaryAvailable: true
   };
 
