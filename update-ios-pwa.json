@@ -2,15 +2,15 @@
   "platform": "IOS_PWA",
   "packageId": "com.homegrocery.ios-pwa",
   "version": "1.0.5",
-  "releaseTag": "R2",
-  "displayVersion": "PWA-R2/3102",
-  "build": 2,
-  "versionCode": 3102,
+  "releaseTag": "R3",
+  "displayVersion": "PWA-R3/3103",
+  "build": 3,
+  "versionCode": 3103,
   "isMandatory": false,
   "minSupportedBuild": 1,
   "channel": "STABLE",
   "refreshUrl": "https://homegrocery.online/ios/app/",
-  "releaseNotes": "Turbo Speed Update PWA-R2/3102 — Fast CDN delivery, 10fps throttled progress, mandatory SHA-256 verification, and fresh Service Worker cache.",
-  "releaseNotesMr": "टर्बो स्पीड अपडेट PWA-R2/3102 — जलद CDN डाउनलोड, स्मूथ प्रोग्रेस बार, अनिवार्य SHA-256 पडताळणी आणि नवीन कॅश!",
-  "publishedAt": "2026-12-31T09:20:00.000Z"
+  "releaseNotes": "A4 PDF Downloads/Home Grocery folder update PWA-R3/3103 — Safari Share Sheet guidance, clean filenames, and fresh Service Worker cache.",
+  "releaseNotesMr": "A4 PDF Downloads/Home Grocery फोल्डर अपडेट PWA-R3/3103 — iPhone Safari साठी Save to Files मार्गदर्शक आणि नवीन कॅश!",
+  "publishedAt": "2026-12-31T11:10:00.000Z"
 }

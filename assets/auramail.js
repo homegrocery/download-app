@@ -285,7 +285,7 @@
 
       // Verified Downloader Window
       dlModalTitle: 'अधिकृत उत्पादन डाऊनलोडर',
-      dlModalSub: 'क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.5 (Build 3)',
+      dlModalSub: 'क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.5 (Build 4)',
       dlMetaVer: 'आवृत्ती:',
       dlMetaCode: 'versionCode:',
       dlMetaChannel: 'चॅनेल:',
@@ -345,7 +345,7 @@
       bugTrackTelegramLink: 'Telegram मदत ↗',
       navHome: 'मुख्य पृष्ठ',
       navKiranaGuide: 'किराणा गाइड',
-      androidHeroPill: 'अधिकृत Android रिलीज • v1.0.5 (Build 3)',
+      androidHeroPill: 'अधिकृत Android रिलीज • v1.0.5 (Build 4)',
       androidHeroTitle1: 'Android फोनसाठी सुरक्षित',
       androidHeroTitleGrad: 'ऑफलाइन APK डाऊनलोड करा',
       androidHeroDesc: 'Android 5.1 ते Android 15+ सर्व स्मार्टफोनवर चालणारे 7.57 MB चे हलके, १००% मोफत आणि जाहिरातमुक्त किराणा यादी व बजेट ॲप. क्रिप्टोग्राफिक AES-256-GCM व SHA-256 पडताळणीसह.',
@@ -368,7 +368,7 @@
       iosNavLaunch: 'ॲप उघडा',
       iosBackBtn: 'मुख्य वेबसाइटवर परत जा (Back)',
       iosBackShort: 'परत जा (Back)',
-      iosHeroPill: 'iPhone व iPad PWA • PWA-R2/3102 • App Store शिवाय',
+      iosHeroPill: 'iPhone व iPad PWA • PWA-R3/3103 • App Store शिवाय',
       iosHeroTitle1: 'iPhone आणि iPad साठी',
       iosHeroTitleGrad: 'ऑफलाइन Home Grocery PWA',
       iosHeroDesc: 'कोणत्याही App Store डाउनलोडशिवाय तुमच्या iPhone वर थेट Safari मधून Add to Home Screen करा आणि संपूर्ण मराठी किराणा यादी, Google मराठी टायपिंग, मासिक बजेट व A4 PDF अनुभव घ्या.',
@@ -421,7 +421,7 @@
       stepNum1: '१',
       stepNum2: '२',
       stepNum3: '३',
-      guideBotPill: '🤖 v1.0.5 (Build 3) • टर्बो डाउनलोड + मराठी/English स्विच',
+      guideBotPill: '🤖 v1.0.5 (Build 4) • A4 PDF Downloads/Home Grocery फोल्डर',
       guideBotTitle: 'नोंदणीपासून A4 बिल प्रिंटपर्यंत — AI असिस्टंट आणि वन-टाइम अ‍ॅप टूर प्रत्येक पावलावर सोबत!',
       guideBotDesc: 'Android APK, Windows PC (.exe) आणि iPhone Safari PWA या तिन्ही आवृत्त्यांमध्ये आता जुना स्टॅटिक गाईड काढून नवीन सेंटर केलेला AI असिस्टंट (MR/HI/EN भाषा लॉक), वन-टाइम अ‍ॅप टूर आणि @homegrocerysupportbot मदत जोडली आहे.',
       guideStep1Title: '१. नोंदणी & ईमेल OTP',
@@ -432,11 +432,11 @@
       guideStep3Desc: 'फक्त निवडलेल्या भाषेतच अचूक उत्तर — डिव्हाइस अ‍ॅक्टिव्हेशन व बिल मदत.',
       guideStep4Title: '४. @homegrocerysupportbot मदत',
       guideStep4Desc: 'अधिक मदतीसाठी लॉगिनवरून थेट Telegram किंवा Help Center तिकीट.',
-      guideChipAndroid: '🤖 Android APK (Build 3)',
-      guideChipWindows: '💻 Windows (.exe) (vHG64/2102 • 5 Arches)',
-      guideChipIos: '📱 iPhone Safari PWA (PWA-R2/3102)',
+      guideChipAndroid: '🤖 Android APK (Build 4)',
+      guideChipWindows: '💻 Windows (.exe) (vHG64/2103 • 5 Arches)',
+      guideChipIos: '📱 iPhone Safari PWA (PWA-R3/3103)',
       guideBotWinTitle: 'Home Grocery AI असिस्टंट',
-      guideBotWinSub: 'vHG64/2102 • मराठी (Google) / English (ABC)',
+      guideBotWinSub: 'vHG64/2103 • Downloads\\Home Grocery PDF',
       guideBotMsg: '👋 नमस्कार! मी तुमचा AI असिस्टंट आहे — नोंदणी, डिव्हाइस अ‍ॅक्टिव्हेशन, टूर किंवा A4 बिलासाठी काहीही विचारा!',
       guideBotChip1: '▶️ वन-टाइम अ‍ॅप टूर सुरू करा',
       guideBotChip2: '🛡️ डिव्हाइस अ‍ॅक्टिव्हेशन कसे करावे?',
@@ -659,7 +659,7 @@
 
       // Verified Downloader Window
       dlModalTitle: 'Official Production Downloader',
-      dlModalSub: 'Cryptographic Integrity Gateway • v1.0.5 (Build 3)',
+      dlModalSub: 'Cryptographic Integrity Gateway • v1.0.5 (Build 4)',
       dlMetaVer: 'Version:',
       dlMetaCode: 'versionCode:',
       dlMetaChannel: 'Channel:',
@@ -719,7 +719,7 @@
       bugTrackTelegramLink: 'Telegram Help ↗',
       navHome: 'Home',
       navKiranaGuide: 'Kirana Guide',
-      androidHeroPill: 'Official Android Release • v1.0.5 (Build 3)',
+      androidHeroPill: 'Official Android Release • v1.0.5 (Build 4)',
       androidHeroTitle1: 'Download Official Secure',
       androidHeroTitleGrad: 'Offline Android APK',
       androidHeroDesc: 'Lightweight 7.57 MB offline-first kirana list and monthly family budget app for Android 5.1 through Android 15+. Protected with AES-256-GCM encryption, RSA-4096 signing, and SHA-256 verification.',
@@ -742,7 +742,7 @@
       iosNavLaunch: 'Open App',
       iosBackBtn: 'Back to Home Website',
       iosBackShort: 'Back',
-      iosHeroPill: 'iPhone & iPad PWA • PWA-R2/3102 • No App Store Needed',
+      iosHeroPill: 'iPhone & iPad PWA • PWA-R3/3103 • No App Store Needed',
       iosHeroTitle1: 'Offline Home Grocery PWA for',
       iosHeroTitleGrad: 'iPhone & iPad Safari',
       iosHeroDesc: 'Add Home Grocery directly to your iPhone Home Screen from Safari without an App Store download — featuring Google Marathi phonetic typing, offline lists, budget tracking, and A4 PDF receipts.',
@@ -795,7 +795,7 @@
       stepNum1: '1',
       stepNum2: '2',
       stepNum3: '3',
-      guideBotPill: '🤖 v1.0.5 (Build 3) • Turbo Downloads + Marathi/English Switch',
+      guideBotPill: '🤖 v1.0.5 (Build 4) • A4 PDF Downloads/Home Grocery Folder',
       guideBotTitle: 'From Sign-Up to A4 Receipt — Centered AI Assistant & One-Time Tour Guide Every Step!',
       guideBotDesc: 'Android APK, Windows PC (.exe), and iPhone Safari PWA now feature the upgraded centered AI Assistant (strict MR/HI/EN language lock), a clean one-time App Tour (no cluttered static Guide tab), and instant @homegrocerysupportbot escalation!',
       guideStep1Title: '1. Registration & Email OTP',
@@ -806,11 +806,11 @@
       guideStep3Desc: 'Replies strictly in your selected language for activation, PIN & PDF help.',
       guideStep4Title: '4. @homegrocerysupportbot Support',
       guideStep4Desc: 'Direct Telegram link from Login or Help Center ticket from Dashboard.',
-      guideChipAndroid: '🤖 Android APK (Build 3)',
-      guideChipWindows: '💻 Windows (.exe) (vHG64/2102 • 5 Arches)',
-      guideChipIos: '📱 iPhone Safari PWA (PWA-R2/3102)',
+      guideChipAndroid: '🤖 Android APK (Build 4)',
+      guideChipWindows: '💻 Windows (.exe) (vHG64/2103 • 5 Arches)',
+      guideChipIos: '📱 iPhone Safari PWA (PWA-R3/3103)',
       guideBotWinTitle: 'Home Grocery AI Assistant',
-      guideBotWinSub: 'vHG64/2102 • मराठी (Google) / English (ABC)',
+      guideBotWinSub: 'vHG64/2103 • Downloads\\Home Grocery PDF',
       guideBotMsg: '👋 Hi! Ask me about registration, device activation, the one-time tour, or A4 receipts!',
       guideBotChip1: '▶️ Launch One-Time App Tour',
       guideBotChip2: '🛡️ How does device activation work?',
@@ -1426,66 +1426,66 @@
     'win10-x64': {
       variantId: 'win10-x64',
       track: 'WIN_MODERN',
-      displayVersion: 'vHG64/2102',
-      versionCode: 2102,
-      buildNumber: 2,
+      displayVersion: 'vHG64/2103',
+      versionCode: 2103,
+      buildNumber: 3,
       label: 'Win 10/11/12 (64-bit)',
       osSupport: 'Windows 10 / 11 / 12 (64-bit x64)',
       filename: 'HomeGrocery-Setup-v1.0.5-x64.exe',
-      sizeBytes: 85459680,
-      expectedSha256: '86659FD2742E24C836D5A0550AF3F0FFCAA0E40A72B90F0CFDAD0361FBB832B6',
+      sizeBytes: 85460084,
+      expectedSha256: '658DB9FAE8A15318EAD14DFE9B45A683E394B826659704CB2CC59CE5729D9C9F',
       binaryAvailable: true
     },
     'win10-ia32': {
       variantId: 'win10-ia32',
       track: 'WIN_MODERN',
-      displayVersion: 'vHG32/2202',
-      versionCode: 2202,
-      buildNumber: 2,
+      displayVersion: 'vHG32/2203',
+      versionCode: 2203,
+      buildNumber: 3,
       label: 'Win 10/11 (32-bit x86)',
       osSupport: 'Windows 10 / 11 (32-bit x86 / Low RAM)',
       filename: 'HomeGrocery-Setup-v1.0.5-ia32.exe',
-      sizeBytes: 79834837,
-      expectedSha256: 'D61D7D7F63A22C1C7F1AD42D1EF9BF24DA905C13BB3427634147911B84600E3E',
+      sizeBytes: 79835244,
+      expectedSha256: '194334A59E8F09590D8ACBD5D78DE84833B684FE61485E3FDDA70E6DDE8ED8E2',
       binaryAvailable: true
     },
     'win10-arm64': {
       variantId: 'win10-arm64',
       track: 'WIN_MODERN',
-      displayVersion: 'vHGA64/2302',
-      versionCode: 2302,
-      buildNumber: 2,
+      displayVersion: 'vHGA64/2303',
+      versionCode: 2303,
+      buildNumber: 3,
       label: 'Win 11/12 (ARM64)',
       osSupport: 'Windows 11 / 12 (ARM64 Snapdragon)',
       filename: 'HomeGrocery-Setup-v1.0.5-arm64.exe',
-      sizeBytes: 91611877,
-      expectedSha256: '04FD757B982C9683CB89F7CD8409D7AEA8D41A755F5775BBF5024C73E4C08F6E',
+      sizeBytes: 91612059,
+      expectedSha256: 'CA2EE2BADE881C868B450749E5B429B54123E99C7B7617F3B01CB61333BE640B',
       binaryAvailable: true
     },
     'win7-x64': {
       variantId: 'win7-x64',
       track: 'WIN_LEGACY',
-      displayVersion: 'vHG764/1502',
-      versionCode: 1502,
-      buildNumber: 2,
+      displayVersion: 'vHG764/1503',
+      versionCode: 1503,
+      buildNumber: 3,
       label: 'Windows 7 / 8 (64-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (64-bit Legacy LTS)',
       filename: 'HomeGrocery-Win7-Setup-v1.0.5-x64.exe',
-      sizeBytes: 72588185,
-      expectedSha256: 'DD9393809A09192685564F571150F617F2FC177E32BB7875C2104E976D886B05',
+      sizeBytes: 72588350,
+      expectedSha256: 'E6772B0DE6FA133272A3114DD225F5DE0E202E557A05C6EB5749722C2346F9A3',
       binaryAvailable: true
     },
     'win7-ia32': {
       variantId: 'win7-ia32',
       track: 'WIN_LEGACY',
-      displayVersion: 'vHG732/1602',
-      versionCode: 1602,
-      buildNumber: 2,
+      displayVersion: 'vHG732/1603',
+      versionCode: 1603,
+      buildNumber: 3,
       label: 'Windows 7 / 8 (32-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (32-bit Legacy LTS)',
       filename: 'HomeGrocery-Win7-Setup-v1.0.5-ia32.exe',
-      sizeBytes: 68786485,
-      expectedSha256: '964E0D0BAC6C87F70D50E67746E167BD73AB8D50556BD92397ABD9F5511673C2',
+      sizeBytes: 68786766,
+      expectedSha256: 'A6DBE2E6B901BA5FB187058EACDCC3121AABA3B8B4C20C2185449CD6FE0DED39',
       binaryAvailable: true
     }
   };
@@ -1563,7 +1563,7 @@
 
     const isLegacyRec = recommended.startsWith('win7-');
     let liveWinVersion = (WINDOWS_VARIANTS_CATALOG[recommended] && WINDOWS_VARIANTS_CATALOG[recommended].displayVersion)
-      || (isLegacyRec ? 'vHG764/1501' : 'vHG64/2101');
+      || (isLegacyRec ? 'vHG764/1503' : 'vHG64/2103');
     try {
       const mRes = await fetch('../update-windows.json?t=' + Date.now(), { cache: 'no-store' });
       if (mRes.ok) {
@@ -1961,7 +1961,7 @@
     }
 
     if (winEl) {
-      winEl.textContent = (OFFICIAL_WINDOWS_RELEASE.displayVersion || 'vHG64/2101') + ' • 5 ARCHES VERIFIED ✓';
+      winEl.textContent = (OFFICIAL_WINDOWS_RELEASE.displayVersion || 'vHG64/2103') + ' • 5 ARCHES VERIFIED ✓';
     }
 
     if (syncEl) {
@@ -2641,23 +2641,23 @@
 
   const OFFICIAL_RELEASE = {
     versionName: '1.0.5',
-    buildNumber: 3,
-    versionCode: 48,
-    apkFilename: 'HomeGrocery-v1.0.5-build3.apk',
-    downloadUrl: '/HomeGrocery-v1.0.5-build3.apk',
+    buildNumber: 4,
+    versionCode: 49,
+    apkFilename: 'HomeGrocery-v1.0.5-build4.apk',
+    downloadUrl: '/HomeGrocery-v1.0.5-build4.apk',
     sizeBytes: 7941869,
-    expectedSha256: '1E62C1DEF7244FB3AFCFD4A9F732EE776586E4E9C92FC5E5AA54A420717EAF38'
+    expectedSha256: 'FD63F8E0CBC8588052A4D3B5CC2E23A6782FD2418A46C3FA3DE9B49FA9C54EF4'
   };
 
   const OFFICIAL_WINDOWS_RELEASE = {
     versionName: '1.0.5',
     track: 'WIN_MODERN',
-    displayVersion: 'vHG64/2102',
-    buildNumber: 2,
-    versionCode: 2102,
+    displayVersion: 'vHG64/2103',
+    buildNumber: 3,
+    versionCode: 2103,
     filename: 'HomeGrocery-Setup-v1.0.5-x64.exe',
-    sizeBytes: 85459680,
-    expectedSha256: '86659FD2742E24C836D5A0550AF3F0FFCAA0E40A72B90F0CFDAD0361FBB832B6',
+    sizeBytes: 85460084,
+    expectedSha256: '658DB9FAE8A15318EAD14DFE9B45A683E394B826659704CB2CC59CE5729D9C9F',
     binaryAvailable: true
   };
 

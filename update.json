@@ -1,14 +1,14 @@
 {
   "version": "1.0.5",
-  "versionCode": 48,
-  "build": 3,
+  "versionCode": 49,
+  "build": 4,
   "packageId": "com.homegrocery.app",
   "isMandatory": false,
   "minSupportedBuild": 1,
-  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.5-build3.apk",
+  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.5-build4.apk",
   "apkSize": 7941869,
-  "sha256": "1E62C1DEF7244FB3AFCFD4A9F732EE776586E4E9C92FC5E5AA54A420717EAF38",
-  "releaseNotes": "Home Grocery v1.0.5 (Build 3) — Turbo Fastly CDN + direct signed-CDN 302 redirects, 10fps throttled progress, mandatory SHA-256 verification, Marathi/English keyboard switch (Alt+M), and all HG version fixes.",
-  "releaseNotesMr": "घरगुती किराणा यादी v1.0.5 (Build 3) — टर्बो Fastly CDN डाउनलोड स्पीड, स्मूथ प्रोग्रेस बार, अनिवार्य SHA-256 पडताळणी, मराठी/English कीबोर्ड स्विच आणि सर्व HG आवृत्ती सुधारणा!",
-  "publishedAt": "2026-12-31T09:30:00.000Z"
+  "sha256": "FD63F8E0CBC8588052A4D3B5CC2E23A6782FD2418A46C3FA3DE9B49FA9C54EF4",
+  "releaseNotes": "Home Grocery v1.0.5 (Build 4) — A4 PDFs now auto-save to Downloads/Home Grocery folder (MediaStore API 29-35 + Legacy API 22-28), Turbo Fastly CDN downloads, mandatory SHA-256 verification, and Marathi/English keyboard switch (Alt+M).",
+  "releaseNotesMr": "घरगुती किराणा यादी v1.0.5 (Build 4) — सर्व A4 प्रिंट PDF आता थेट Downloads/Home Grocery फोल्डरमध्ये सेव्ह होतील! टर्बो Fastly CDN डाउनलोड स्पीड, अनिवार्य SHA-256 पडताळणी आणि मराठी/English कीबोर्ड स्विच.",
+  "publishedAt": "2026-12-31T11:20:00.000Z"
 }
