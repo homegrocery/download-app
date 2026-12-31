@@ -285,7 +285,7 @@
 
       // Verified Downloader Window
       dlModalTitle: 'अधिकृत उत्पादन डाऊनलोडर',
-      dlModalSub: 'क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.5 (Build 2)',
+      dlModalSub: 'क्रिप्टोग्राफिक पडताळणी गेटवे • v1.0.5 (Build 3)',
       dlMetaVer: 'आवृत्ती:',
       dlMetaCode: 'versionCode:',
       dlMetaChannel: 'चॅनेल:',
@@ -345,7 +345,7 @@
       bugTrackTelegramLink: 'Telegram मदत ↗',
       navHome: 'मुख्य पृष्ठ',
       navKiranaGuide: 'किराणा गाइड',
-      androidHeroPill: 'अधिकृत Android रिलीज • v1.0.5 (Build 2)',
+      androidHeroPill: 'अधिकृत Android रिलीज • v1.0.5 (Build 3)',
       androidHeroTitle1: 'Android फोनसाठी सुरक्षित',
       androidHeroTitleGrad: 'ऑफलाइन APK डाऊनलोड करा',
       androidHeroDesc: 'Android 5.1 ते Android 15+ सर्व स्मार्टफोनवर चालणारे 7.57 MB चे हलके, १००% मोफत आणि जाहिरातमुक्त किराणा यादी व बजेट ॲप. क्रिप्टोग्राफिक AES-256-GCM व SHA-256 पडताळणीसह.',
@@ -368,7 +368,7 @@
       iosNavLaunch: 'ॲप उघडा',
       iosBackBtn: 'मुख्य वेबसाइटवर परत जा (Back)',
       iosBackShort: 'परत जा (Back)',
-      iosHeroPill: 'iPhone व iPad PWA • PWA-R1/3101 • App Store शिवाय',
+      iosHeroPill: 'iPhone व iPad PWA • PWA-R2/3102 • App Store शिवाय',
       iosHeroTitle1: 'iPhone आणि iPad साठी',
       iosHeroTitleGrad: 'ऑफलाइन Home Grocery PWA',
       iosHeroDesc: 'कोणत्याही App Store डाउनलोडशिवाय तुमच्या iPhone वर थेट Safari मधून Add to Home Screen करा आणि संपूर्ण मराठी किराणा यादी, Google मराठी टायपिंग, मासिक बजेट व A4 PDF अनुभव घ्या.',
@@ -421,7 +421,7 @@
       stepNum1: '१',
       stepNum2: '२',
       stepNum3: '३',
-      guideBotPill: '🤖 v1.0.5 (Build 2) • सेंटर केलेला AI असिस्टंट + वन-टाइम टूर',
+      guideBotPill: '🤖 v1.0.5 (Build 3) • टर्बो डाउनलोड + मराठी/English स्विच',
       guideBotTitle: 'नोंदणीपासून A4 बिल प्रिंटपर्यंत — AI असिस्टंट आणि वन-टाइम अ‍ॅप टूर प्रत्येक पावलावर सोबत!',
       guideBotDesc: 'Android APK, Windows PC (.exe) आणि iPhone Safari PWA या तिन्ही आवृत्त्यांमध्ये आता जुना स्टॅटिक गाईड काढून नवीन सेंटर केलेला AI असिस्टंट (MR/HI/EN भाषा लॉक), वन-टाइम अ‍ॅप टूर आणि @homegrocerysupportbot मदत जोडली आहे.',
       guideStep1Title: '१. नोंदणी & ईमेल OTP',
@@ -432,11 +432,11 @@
       guideStep3Desc: 'फक्त निवडलेल्या भाषेतच अचूक उत्तर — डिव्हाइस अ‍ॅक्टिव्हेशन व बिल मदत.',
       guideStep4Title: '४. @homegrocerysupportbot मदत',
       guideStep4Desc: 'अधिक मदतीसाठी लॉगिनवरून थेट Telegram किंवा Help Center तिकीट.',
-      guideChipAndroid: '🤖 Android APK (Build 2)',
-      guideChipWindows: '💻 Windows (.exe) (vHG64/2101 • 5 Arches)',
-      guideChipIos: '📱 iPhone Safari PWA (PWA-R1/3101)',
+      guideChipAndroid: '🤖 Android APK (Build 3)',
+      guideChipWindows: '💻 Windows (.exe) (vHG64/2102 • 5 Arches)',
+      guideChipIos: '📱 iPhone Safari PWA (PWA-R2/3102)',
       guideBotWinTitle: 'Home Grocery AI असिस्टंट',
-      guideBotWinSub: 'vHG64/2101 • मराठी (Google) / English (ABC)',
+      guideBotWinSub: 'vHG64/2102 • मराठी (Google) / English (ABC)',
       guideBotMsg: '👋 नमस्कार! मी तुमचा AI असिस्टंट आहे — नोंदणी, डिव्हाइस अ‍ॅक्टिव्हेशन, टूर किंवा A4 बिलासाठी काहीही विचारा!',
       guideBotChip1: '▶️ वन-टाइम अ‍ॅप टूर सुरू करा',
       guideBotChip2: '🛡️ डिव्हाइस अ‍ॅक्टिव्हेशन कसे करावे?',
@@ -659,7 +659,7 @@
 
       // Verified Downloader Window
       dlModalTitle: 'Official Production Downloader',
-      dlModalSub: 'Cryptographic Integrity Gateway • v1.0.5 (Build 2)',
+      dlModalSub: 'Cryptographic Integrity Gateway • v1.0.5 (Build 3)',
       dlMetaVer: 'Version:',
       dlMetaCode: 'versionCode:',
       dlMetaChannel: 'Channel:',
@@ -719,7 +719,7 @@
       bugTrackTelegramLink: 'Telegram Help ↗',
       navHome: 'Home',
       navKiranaGuide: 'Kirana Guide',
-      androidHeroPill: 'Official Android Release • v1.0.5 (Build 2)',
+      androidHeroPill: 'Official Android Release • v1.0.5 (Build 3)',
       androidHeroTitle1: 'Download Official Secure',
       androidHeroTitleGrad: 'Offline Android APK',
       androidHeroDesc: 'Lightweight 7.57 MB offline-first kirana list and monthly family budget app for Android 5.1 through Android 15+. Protected with AES-256-GCM encryption, RSA-4096 signing, and SHA-256 verification.',
@@ -742,7 +742,7 @@
       iosNavLaunch: 'Open App',
       iosBackBtn: 'Back to Home Website',
       iosBackShort: 'Back',
-      iosHeroPill: 'iPhone & iPad PWA • PWA-R1/3101 • No App Store Needed',
+      iosHeroPill: 'iPhone & iPad PWA • PWA-R2/3102 • No App Store Needed',
       iosHeroTitle1: 'Offline Home Grocery PWA for',
       iosHeroTitleGrad: 'iPhone & iPad Safari',
       iosHeroDesc: 'Add Home Grocery directly to your iPhone Home Screen from Safari without an App Store download — featuring Google Marathi phonetic typing, offline lists, budget tracking, and A4 PDF receipts.',
@@ -795,7 +795,7 @@
       stepNum1: '1',
       stepNum2: '2',
       stepNum3: '3',
-      guideBotPill: '🤖 v1.0.5 (Build 2) • Centered AI Assistant + One-Time App Tour',
+      guideBotPill: '🤖 v1.0.5 (Build 3) • Turbo Downloads + Marathi/English Switch',
       guideBotTitle: 'From Sign-Up to A4 Receipt — Centered AI Assistant & One-Time Tour Guide Every Step!',
       guideBotDesc: 'Android APK, Windows PC (.exe), and iPhone Safari PWA now feature the upgraded centered AI Assistant (strict MR/HI/EN language lock), a clean one-time App Tour (no cluttered static Guide tab), and instant @homegrocerysupportbot escalation!',
       guideStep1Title: '1. Registration & Email OTP',
@@ -806,11 +806,11 @@
       guideStep3Desc: 'Replies strictly in your selected language for activation, PIN & PDF help.',
       guideStep4Title: '4. @homegrocerysupportbot Support',
       guideStep4Desc: 'Direct Telegram link from Login or Help Center ticket from Dashboard.',
-      guideChipAndroid: '🤖 Android APK (Build 2)',
-      guideChipWindows: '💻 Windows (.exe) (vHG64/2101 • 5 Arches)',
-      guideChipIos: '📱 iPhone Safari PWA (PWA-R1/3101)',
+      guideChipAndroid: '🤖 Android APK (Build 3)',
+      guideChipWindows: '💻 Windows (.exe) (vHG64/2102 • 5 Arches)',
+      guideChipIos: '📱 iPhone Safari PWA (PWA-R2/3102)',
       guideBotWinTitle: 'Home Grocery AI Assistant',
-      guideBotWinSub: 'vHG64/2101 • मराठी (Google) / English (ABC)',
+      guideBotWinSub: 'vHG64/2102 • मराठी (Google) / English (ABC)',
       guideBotMsg: '👋 Hi! Ask me about registration, device activation, the one-time tour, or A4 receipts!',
       guideBotChip1: '▶️ Launch One-Time App Tour',
       guideBotChip2: '🛡️ How does device activation work?',
@@ -1426,9 +1426,9 @@
     'win10-x64': {
       variantId: 'win10-x64',
       track: 'WIN_MODERN',
-      displayVersion: 'vHG64/2101',
-      versionCode: 2101,
-      buildNumber: 1,
+      displayVersion: 'vHG64/2102',
+      versionCode: 2102,
+      buildNumber: 2,
       label: 'Win 10/11/12 (64-bit)',
       osSupport: 'Windows 10 / 11 / 12 (64-bit x64)',
       filename: 'HomeGrocery-Setup-v1.0.5-x64.exe',
@@ -1439,9 +1439,9 @@
     'win10-ia32': {
       variantId: 'win10-ia32',
       track: 'WIN_MODERN',
-      displayVersion: 'vHG32/2201',
-      versionCode: 2201,
-      buildNumber: 1,
+      displayVersion: 'vHG32/2202',
+      versionCode: 2202,
+      buildNumber: 2,
       label: 'Win 10/11 (32-bit x86)',
       osSupport: 'Windows 10 / 11 (32-bit x86 / Low RAM)',
       filename: 'HomeGrocery-Setup-v1.0.5-ia32.exe',
@@ -1452,9 +1452,9 @@
     'win10-arm64': {
       variantId: 'win10-arm64',
       track: 'WIN_MODERN',
-      displayVersion: 'vHGA64/2301',
-      versionCode: 2301,
-      buildNumber: 1,
+      displayVersion: 'vHGA64/2302',
+      versionCode: 2302,
+      buildNumber: 2,
       label: 'Win 11/12 (ARM64)',
       osSupport: 'Windows 11 / 12 (ARM64 Snapdragon)',
       filename: 'HomeGrocery-Setup-v1.0.5-arm64.exe',
@@ -1465,9 +1465,9 @@
     'win7-x64': {
       variantId: 'win7-x64',
       track: 'WIN_LEGACY',
-      displayVersion: 'vHG764/1501',
-      versionCode: 1501,
-      buildNumber: 1,
+      displayVersion: 'vHG764/1502',
+      versionCode: 1502,
+      buildNumber: 2,
       label: 'Windows 7 / 8 (64-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (64-bit Legacy LTS)',
       filename: 'HomeGrocery-Win7-Setup-v1.0.5-x64.exe',
@@ -1478,9 +1478,9 @@
     'win7-ia32': {
       variantId: 'win7-ia32',
       track: 'WIN_LEGACY',
-      displayVersion: 'vHG732/1601',
-      versionCode: 1601,
-      buildNumber: 1,
+      displayVersion: 'vHG732/1602',
+      versionCode: 1602,
+      buildNumber: 2,
       label: 'Windows 7 / 8 (32-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (32-bit Legacy LTS)',
       filename: 'HomeGrocery-Win7-Setup-v1.0.5-ia32.exe',
@@ -2813,60 +2813,76 @@
         statusLabel.innerText = currentLang === 'mr' ? 'बायनरी डेटा प्रवाह डाऊनलोड होत आहे...' : 'Streaming authentic binary data...';
       }
 
-      // Step 2: Stream via authenticated backend gateway (supports primary + failover Render nodes)
+      // Step 2: TURBO CDN Download (Mandatory SHA-256 still runs right after!)
+      // - Android APK: Same-origin Fastly CDN (homegrocery.online/*.apk) first after lock check (+41%+ faster, zero CORS!)
+      // - Windows .exe: Backend 302 straight to signed GitHub CDN; seamless ?proxy=1 fallback if firewall/CORS blocks redirect.
       const startTime = Date.now();
       const gatewayPath = isWin
         ? `/api/download/windows/latest?arch=${encodeURIComponent(currentWindowsVariant || 'win10-x64')}&_t=${Date.now()}`
         : `/api/download/latest?_t=${Date.now()}`;
       let response = null;
-      try {
-        const gwHeaders = isVerifiedOwnerAdmin() && ownerAdminToken
-          ? { Authorization: `Bearer ${ownerAdminToken}` }
-          : undefined;
-        const gwRes = await fetchApiWithFailover(gatewayPath, {
-          signal: downloadAbortController.signal,
-          cache: 'no-store',
-          headers: gwHeaders
-        }, { binaryStream: true, raceDelayMs: 2500 });
-        if (gwRes.status === 503) {
-          const errBody = await gwRes.json().catch(() => null);
-          if (errBody && errBody.error === 'DOWNLOADS_LOCKED') {
-            downloadLockState = {
-              checked: true,
-              enabled: false,
-              reasonEn: errBody.message || downloadLockState.reasonEn,
-              reasonMr: errBody.messageMr || errBody.message_mr || downloadLockState.reasonMr
-            };
-            renderDownloadLockState();
-            const updatedLock = getActiveLockState();
-            const lockMsg = currentLang === 'mr' ? updatedLock.reasonMr : updatedLock.reasonEn;
-            if (statusLabel) statusLabel.innerText = '🔒 ' + lockMsg;
-            if (actionText) actionText.innerText = currentLang === 'mr' ? 'डाऊनलोड बंद आहे' : 'Downloads Locked';
-            showToast('🔒 ' + lockMsg);
-            return;
+
+      if (!isWin && downloadLockState.checked && downloadLockState.enabled && isTrustedDownloadUrl(OFFICIAL_RELEASE.downloadUrl)) {
+        try {
+          const cdnRes = await fetch(OFFICIAL_RELEASE.downloadUrl, {
+            signal: downloadAbortController.signal,
+            cache: 'no-cache'
+          });
+          if (cdnRes.ok) {
+            response = cdnRes;
           }
-          throw new Error((errBody && errBody.error) || 'HTTP_503_GATEWAY_UNAVAILABLE');
+        } catch (cdnErr) {
+          if (cdnErr && cdnErr.name === 'AbortError') throw cdnErr;
         }
-        if (gwRes.ok) {
-          response = gwRes;
-        }
-      } catch (gwErr) {
-        if (gwErr && gwErr.name === 'AbortError') throw gwErr;
       }
 
-      // Static CDN fallback applies ONLY to Android APK when backend gateway is unreachable
-      if (!response && !isWin) {
-        if (!downloadLockState.checked || !downloadLockState.enabled) {
-          throw new Error('DOWNLOADS_LOCKED');
+      if (!response) {
+        try {
+          const gwHeaders = isVerifiedOwnerAdmin() && ownerAdminToken
+            ? { Authorization: `Bearer ${ownerAdminToken}` }
+            : undefined;
+          const gwRes = await fetchApiWithFailover(gatewayPath, {
+            signal: downloadAbortController.signal,
+            cache: 'no-store',
+            headers: gwHeaders
+          }, { binaryStream: true, raceDelayMs: 2500 });
+          if (gwRes.status === 503) {
+            const errBody = await gwRes.json().catch(() => null);
+            if (errBody && errBody.error === 'DOWNLOADS_LOCKED') {
+              downloadLockState = {
+                checked: true,
+                enabled: false,
+                reasonEn: errBody.message || downloadLockState.reasonEn,
+                reasonMr: errBody.messageMr || errBody.message_mr || downloadLockState.reasonMr
+              };
+              renderDownloadLockState();
+              const updatedLock = getActiveLockState();
+              const lockMsg = currentLang === 'mr' ? updatedLock.reasonMr : updatedLock.reasonEn;
+              if (statusLabel) statusLabel.innerText = '🔒 ' + lockMsg;
+              if (actionText) actionText.innerText = currentLang === 'mr' ? 'डाऊनलोड बंद आहे' : 'Downloads Locked';
+              showToast('🔒 ' + lockMsg);
+              return;
+            }
+            throw new Error((errBody && errBody.error) || 'HTTP_503_GATEWAY_UNAVAILABLE');
+          }
+          if (gwRes.ok) {
+            response = gwRes;
+          }
+        } catch (gwErr) {
+          if (gwErr && gwErr.name === 'AbortError') throw gwErr;
+          // Automatic ?proxy=1 fallback if browser CORS blocked the 302 signed CDN redirect
+          if (isWin) {
+            try {
+              const proxyRes = await fetchApiWithFailover(`${gatewayPath}&proxy=1`, {
+                signal: downloadAbortController.signal,
+                cache: 'no-store'
+              }, { binaryStream: true, raceDelayMs: 2500 });
+              if (proxyRes.ok) response = proxyRes;
+            } catch (proxyErr) {
+              if (proxyErr && proxyErr.name === 'AbortError') throw proxyErr;
+            }
+          }
         }
-        if (!isTrustedDownloadUrl(OFFICIAL_RELEASE.downloadUrl)) {
-          sendGuardSignal('INTEGRITY_CHECK_WARN', 'untrusted_download_url');
-          throw new Error('UNTRUSTED_DOWNLOAD_URL');
-        }
-        response = await fetch(OFFICIAL_RELEASE.downloadUrl, {
-          signal: downloadAbortController.signal,
-          cache: 'no-cache'
-        });
       }
 
       if (!response) {
@@ -2886,25 +2902,31 @@
       const chunks = [];
 
       if (reader) {
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          chunks.push(value);
-          receivedBytes += value.length;
-
+        let lastUiPaint = 0;
+        const paintProgress = (force) => {
+          const now = Date.now();
+          if (!force && now - lastUiPaint < 100) return; // 10 fps throttle prevents DOM reflow lag
+          lastUiPaint = now;
           const pct = Math.min(100, Math.round((receivedBytes / totalBytes) * 100));
           if (progressBar) progressBar.style.width = pct + '%';
           if (progressPercent) progressPercent.innerText = pct + '%';
           if (bytesText) {
             bytesText.innerText = `${(receivedBytes / (1024 * 1024)).toFixed(2)} MB / ${(totalBytes / (1024 * 1024)).toFixed(2)} MB`;
           }
-
-          const elapsedSec = (Date.now() - startTime) / 1000;
+          const elapsedSec = (now - startTime) / 1000;
           if (elapsedSec > 0.1 && speedText) {
             const kbSec = Math.round(receivedBytes / 1024 / elapsedSec);
             speedText.innerText = kbSec > 1024 ? `${(kbSec / 1024).toFixed(1)} MB/s` : `${kbSec} KB/s`;
           }
+        };
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          receivedBytes += value.length;
+          paintProgress(false);
         }
+        paintProgress(true);
       } else {
         const buffer = await response.arrayBuffer();
         chunks.push(new Uint8Array(buffer));

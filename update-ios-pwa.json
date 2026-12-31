@@ -2,15 +2,15 @@
   "platform": "IOS_PWA",
   "packageId": "com.homegrocery.ios-pwa",
   "version": "1.0.5",
-  "releaseTag": "R1",
-  "displayVersion": "PWA-R1/3101",
-  "build": 1,
-  "versionCode": 3101,
+  "releaseTag": "R2",
+  "displayVersion": "PWA-R2/3102",
+  "build": 2,
+  "versionCode": 3102,
   "isMandatory": false,
   "minSupportedBuild": 1,
   "channel": "STABLE",
   "refreshUrl": "https://homegrocery.online/ios/app/",
-  "releaseNotes": "Independent iOS Safari PWA release PWA-R1/3101 — Marathi (Google) | English (ABC) | Symbols keyboard switch, fresh Service Worker cache, and one-tap refresh.",
-  "releaseNotesMr": "स्वतंत्र iOS Safari PWA आवृत्ती PWA-R1/3101 — मराठी (Google) | English (ABC) | चिन्हे कीबोर्ड स्विच, नवीन कॅश आणि वन-टॅप रिफ्रेश!",
-  "publishedAt": "2026-12-31T07:40:00.000Z"
+  "releaseNotes": "Turbo Speed Update PWA-R2/3102 — Fast CDN delivery, 10fps throttled progress, mandatory SHA-256 verification, and fresh Service Worker cache.",
+  "releaseNotesMr": "टर्बो स्पीड अपडेट PWA-R2/3102 — जलद CDN डाउनलोड, स्मूथ प्रोग्रेस बार, अनिवार्य SHA-256 पडताळणी आणि नवीन कॅश!",
+  "publishedAt": "2026-12-31T09:20:00.000Z"
 }
