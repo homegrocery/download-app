@@ -1,9 +1,8 @@
 {
   "version": "1.0.5",
-  "build": 1,
-  "platform": "ios-pwa",
-  "isMandatory": true,
-  "minSupportedVersion": "1.0.5",
-  "cacheName": "hg-ios-pwa-v1.0.5-b1",
-  "publishedAt": "2026-12-30T17:15:48.000Z"
+  "build": 2,
+  "versionCode": 47,
+  "packageId": "com.homegrocery.app",
+  "channel": "STABLE",
+  "publishedAt": "2026-12-31T07:25:00.000Z"
 }

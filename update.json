@@ -1,14 +1,14 @@
 {
   "version": "1.0.5",
-  "versionCode": 46,
-  "build": 1,
+  "versionCode": 47,
+  "build": 2,
   "packageId": "com.homegrocery.app",
-  "isMandatory": true,
+  "isMandatory": false,
   "minSupportedBuild": 1,
-  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.5-build1.apk",
-  "apkSize": 7937773,
-  "sha256": "BB3421318A07DD4C76930E3C2E4C16105DE77D6FE3B159E2D87FD04DB1FBFAB4",
-  "releaseNotes": "Home Grocery v1.0.5 (Build 1) — Instant real-time ticket sync & chat wipe on IN_PROGRESS/RESOLVED, simplified 4-field 16-category report form, PC horizontal nav, real Windows detection (vHGPC-30.12.26.01) & zero blocking ERP popups.",
-  "releaseNotesMr": "घरगुती किराणा यादी v1.0.5 (Build 1) — थेट तिकीट सिंक व चॅट साफ/लॉक, सोपा ४-रकाने १६-वर्गवारी तक्रार फॉर्म, PC आडवा मेनू आणि अचूक Windows ओळख (vHGPC-30.12.26.01)!",
-  "publishedAt": "2026-12-30T17:25:00.000Z"
+  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.5-build2.apk",
+  "apkSize": 7941869,
+  "sha256": "7598C2928E89761D543FE07F4403FF55F28CB57474356649223119B5F28DC70F",
+  "releaseNotes": "Home Grocery v1.0.5 (Build 2) — New Marathi (Google) | English (ABC) | Symbols keyboard switch (Alt+M), 5 uniquely versioned Windows installers (vHG64/2101, vHG32/2201, vHGA64/2301, vHG764/1501, vHG732/1601), and fixed downloader modal metadata.",
+  "releaseNotesMr": "घरगुती किराणा यादी v1.0.5 (Build 2) — नवीन मराठी (Google) | English (ABC) | चिन्हे कीबोर्ड स्विच (Alt+M), सर्व ५ Windows आर्किटेक्चर स्वतंत्र आवृत्त्या (vHG64/2101..vHG732/1601) आणि अचूक डाऊनलोडर मॉडेल!",
+  "publishedAt": "2026-12-31T07:25:00.000Z"
 }

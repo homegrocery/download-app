@@ -32,11 +32,11 @@
   "filename": "HomeGrocery-Setup-v1.0.5-x64.exe",
   "downloadUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest?arch=win10-x64",
   "apkUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest?arch=win10-x64",
-  "sizeBytes": 85457086,
-  "apkSize": 85457086,
-  "sha256": "D835018299ED8468A7633E2FE9FAA4AD5118A10138B68F4FD08B52A27B53C0BD",
-  "releaseNotes": "5 uniquely versioned Windows installers live: vHG64/2101, vHG32/2201, vHGA64/2301, vHG764/1501, vHG732/1601.",
-  "releaseNotesMr": "सर्व 5 Windows आर्किटेक्चर स्वतंत्र आवृत्त्यांसह लाइव्ह: vHG64/2101, vHG32/2201, vHGA64/2301, vHG764/1501, vHG732/1601.",
+  "sizeBytes": 85457303,
+  "apkSize": 85457303,
+  "sha256": "CB8637D5F84FF6EBDCB99EA8A4E401601471CAE37BC73028319B1C8FC3985697",
+  "releaseNotes": "5 uniquely versioned Windows installers with Marathi (Google) | English (ABC) keyboard switch: vHG64/2101, vHG32/2201, vHGA64/2301, vHG764/1501, vHG732/1601.",
+  "releaseNotesMr": "मराठी (Google) | English (ABC) कीबोर्ड स्विचसह सर्व 5 स्वतंत्र Windows आवृत्त्या लाइव्ह: vHG64/2101, vHG32/2201, vHGA64/2301, vHG764/1501, vHG732/1601.",
   "variants": {
     "win10-x64": {
       "variantId": "win10-x64",
@@ -51,8 +51,8 @@
       "buildNumber": 1,
       "versionCode": 2101,
       "filename": "HomeGrocery-Setup-v1.0.5-x64.exe",
-      "sizeBytes": 85457086,
-      "sha256": "D835018299ED8468A7633E2FE9FAA4AD5118A10138B68F4FD08B52A27B53C0BD",
+      "sizeBytes": 85457303,
+      "sha256": "CB8637D5F84FF6EBDCB99EA8A4E401601471CAE37BC73028319B1C8FC3985697",
       "downloadUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest?arch=win10-x64",
       "legacyCompat": false
     },
@@ -69,8 +69,8 @@
       "buildNumber": 1,
       "versionCode": 2201,
       "filename": "HomeGrocery-Setup-v1.0.5-ia32.exe",
-      "sizeBytes": 79832414,
-      "sha256": "1BB601EEC0F6E5A2CE321C9AD99F885D55C5439ADADE17B3942AE47853DA991E",
+      "sizeBytes": 79832695,
+      "sha256": "D16780886D4640268483D58CA5EEA4C0C4046A63E1E01163E3003F1C01C71B25",
       "downloadUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest?arch=win10-ia32",
       "legacyCompat": false
     },
@@ -87,8 +87,8 @@
       "buildNumber": 1,
       "versionCode": 2301,
       "filename": "HomeGrocery-Setup-v1.0.5-arm64.exe",
-      "sizeBytes": 91609131,
-      "sha256": "B4E8605DF5D8B82AE008FFB8B373C18D51CA998CC2031977355805431F7C1CDC",
+      "sizeBytes": 91609509,
+      "sha256": "B72DC295581B853D63C967C252B544809E3FBB7368F9FE494B6E549F49F96A9A",
       "downloadUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest?arch=win10-arm64",
       "legacyCompat": false
     },
@@ -105,8 +105,8 @@
       "buildNumber": 1,
       "versionCode": 1501,
       "filename": "HomeGrocery-Win7-Setup-v1.0.5-x64.exe",
-      "sizeBytes": 72585527,
-      "sha256": "BC3FA3B9AD810192A217CF76F2ADEECA20438EAD7A4FCFF4D07D3870D457018B",
+      "sizeBytes": 72585727,
+      "sha256": "A8C225AB34AF89C442B9E4DAE8A83155EB0C9CDC862F4A98CAD9A0D00856AF0D",
       "downloadUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest?arch=win7-x64",
       "legacyCompat": true
     },
@@ -123,11 +123,11 @@
       "buildNumber": 1,
       "versionCode": 1601,
       "filename": "HomeGrocery-Win7-Setup-v1.0.5-ia32.exe",
-      "sizeBytes": 68783883,
-      "sha256": "50D35FAAACEC1C2EDFF1E2D3EDCBB4CBFCA8BC18C47949EECB21455F1199B3CE",
+      "sizeBytes": 68784106,
+      "sha256": "1EE936F22B257110997DC9E3C649562EBA2AD48533D2E40A01E569B0A1BA4140",
       "downloadUrl": "https://home-grocery-api.onrender.com/api/download/windows/latest?arch=win7-ia32",
       "legacyCompat": true
     }
   },
-  "publishedAt": "2026-12-31T07:10:00.000Z"
+  "publishedAt": "2026-12-31T07:25:00.000Z"
 }
