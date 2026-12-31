@@ -230,7 +230,7 @@
       platformWindowsTab: 'Windows PC (.exe) • Win 7–12',
       dlTitle: 'आताच Android साठी डाऊनलोड करा',
       dlDesc: 'अधिकृत क्रिप्टोग्राफिक SHA-256 पडताळणीसह थेट सुरक्षित APK डाऊनलोड करा. तृतीय-पक्ष ॲप स्टोअरवर अवलंबून राहण्याची गरज नाही.',
-      dlBtnText: 'अधिकृत APK डाऊनलोड करा (v1.0.5 Build 1)',
+      dlBtnText: 'अधिकृत APK डाऊनलोड करा (v1.0.5 Build 4)',
       dlBtnSub: 'आकार: 7.57 MB • Android 5.1+',
       shaTitle: 'अधिकृत SHA-256 क्रिप्टोग्राफिक चेकसम',
       shaCopyBtn: 'हॅश कॉपी करा',
@@ -250,7 +250,7 @@
       softDlBtnLabel: 'डाऊनलोड करा (.exe)',
 
       // Dedicated /android/ Page
-      andHeroPill: 'ANDROID PRODUCTION • v1.0.4 (BUILD 8) • SHA-256 & RSA-4096',
+      andHeroPill: 'ANDROID PRODUCTION • v1.0.5 (BUILD 4) • SHA-256 & RSA-4096',
       andHeroTitle1: 'Home Grocery ',
       andHeroTitleGrad: 'Android APK डाऊनलोड',
       andHeroSub: 'Android 5.1 ते Android 15+ साठी फक्त 7.57 MB चे १००% ऑफलाइन, मोफत आणि जाहिरातमुक्त किराणा यादी व मासिक बजेट ॲप.',
@@ -269,7 +269,7 @@
       faq5Q: 'Windows 7, 10, 11 किंवा 12 साठी PC सॉफ्टवेअर उपलब्ध आहे का?',
       faq5A: 'होय! डाऊनलोड विभागात Windows PC (.exe) टॅब निवडून तुम्ही Windows 7 SP1, 8, 10, 11 आणि 12 साठी अधिकृत डेस्कटॉप सॉफ्टवेअर मोफत डाऊनलोड करू शकता.',
       faq6Q: 'मराठी देवनागरी A4 PDF पावती कशी मिळेल?',
-      faq6A: 'ॲपमध्ये किराणा यादी व खर्च नोंदवल्यानंतर एका क्लिकवर सुंदर मराठी देवनागरी A4 PDF पावती तयार होते, जी तुम्ही प्रिंट किंवा WhatsApp वर शेअर करू शकता.',
+      faq6A: 'ॲपमध्ये किराणा यादी व खर्च नोंदवल्यानंतर एका क्लिकवर सुंदर मराठी देवनागरी A4 PDF पावती तयार होते. Android व Windows (सर्व ५ आवृत्त्या) मध्ये PDF थेट Downloads/Home Grocery/ फोल्डरमध्ये सेव्ह होते; iPhone Safari वर Share Sheet मधून Save to Files किंवा WhatsApp शेअर करू शकता.',
 
       // Footer
       footerDesc: 'महाराष्ट्रातील कुटुंबांसाठी बनवलेली अधिकृत व विश्वासार्ह किराणा आणि बजेट व्यवस्थापन प्रणाली.',
@@ -304,7 +304,7 @@
       dlComputedHashLabel: 'मोजलेला SHA-256 (गणित):',
       dlVerdictSuccess: '१००% क्रिप्टोग्राफिक हॅश पडताळणी यशस्वी',
       dlGuideTitle: 'APK यशस्वीरित्या डाऊनलोड झाला! इन्स्टॉल कसे करावे:',
-      dlGuide1: 'डाऊनलोड्स फोल्डरमधील HomeGrocery-v1.0.5-build1.apk उघडा.',
+      dlGuide1: 'डाऊनलोड्स फोल्डरमधील HomeGrocery-v1.0.5-build4.apk उघडा.',
       dlGuide2: 'Google Play Protect सूचना आल्यास \'More details\' वर टॅप करून \'Install anyway\' निवडा.',
       dlBtnCancel: 'रद्द करा (थांबवा)',
       dlBtnStart: 'डाऊनलोड सुरू करा',
@@ -604,7 +604,7 @@
       platformWindowsTab: 'Windows PC (.exe) • Win 7–12',
       dlTitle: 'Download Home Grocery for Android',
       dlDesc: 'Download the cryptographically verified APK directly. No middleman app store, no hidden tracking, and instant installation.',
-      dlBtnText: 'Download Official APK (v1.0.5 Build 1)',
+      dlBtnText: 'Download Official APK (v1.0.5 Build 4)',
       dlBtnSub: 'Size: 7.57 MB • Android 5.1+',
       shaTitle: 'Official SHA-256 Cryptographic Checksum',
       shaCopyBtn: 'Copy Hash',
@@ -624,7 +624,7 @@
       softDlBtnLabel: 'Download (.exe)',
 
       // Dedicated /android/ Page
-      andHeroPill: 'ANDROID PRODUCTION • v1.0.4 (BUILD 8) • SHA-256 & RSA-4096',
+      andHeroPill: 'ANDROID PRODUCTION • v1.0.5 (BUILD 4) • SHA-256 & RSA-4096',
       andHeroTitle1: 'Home Grocery ',
       andHeroTitleGrad: 'Android APK Download',
       andHeroSub: '100% offline, free, and ad-free household kirana list & monthly budget app (7.57 MB) for Android 5.1 through Android 15+.',
@@ -643,7 +643,7 @@
       faq5Q: 'Is Home Grocery available for Windows PC (Windows 7, 10, 11 & 12)?',
       faq5A: 'Yes! Select the Windows PC (.exe) tab in the Download section to get the official desktop software for Windows 7 SP1, 8, 10, 11, and 12 free of cost.',
       faq6Q: 'How do I generate a Marathi Devanagari A4 PDF bill/receipt?',
-      faq6A: 'After recording your grocery items and prices, tap Generate A4 PDF inside the app to export a clean Devanagari Marathi receipt ready for print or WhatsApp sharing.',
+      faq6A: 'After recording your grocery items and prices, tap Generate A4 PDF inside the app. On Windows (all 5 arches) and Android APK, PDFs save directly inside Downloads/Home Grocery/. On iPhone Safari PWA, save via Share Sheet → Save to Files or share to WhatsApp.',
 
       // Footer
       footerDesc: 'The official and trusted household grocery list and budget management app for families.',
@@ -678,7 +678,7 @@
       dlComputedHashLabel: 'Computed SHA-256 (Calculated):',
       dlVerdictSuccess: '100% Cryptographic Checksum Match Verified',
       dlGuideTitle: 'APK delivered successfully! How to install:',
-      dlGuide1: 'Open HomeGrocery-v1.0.5-build1.apk from your Downloads folder.',
+      dlGuide1: 'Open HomeGrocery-v1.0.5-build4.apk from your Downloads folder.',
       dlGuide2: 'If Google Play Protect alert appears, tap \'More details\' and select \'Install anyway\'.',
       dlBtnCancel: 'Cancel (Stop)',
       dlBtnStart: 'Start Download',
