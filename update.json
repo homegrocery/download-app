@@ -1,14 +1,14 @@
 {
   "version": "1.0.5",
-  "versionCode": 47,
-  "build": 2,
+  "versionCode": 48,
+  "build": 3,
   "packageId": "com.homegrocery.app",
   "isMandatory": false,
   "minSupportedBuild": 1,
-  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.5-build2.apk",
+  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.5-build3.apk",
   "apkSize": 7941869,
-  "sha256": "7598C2928E89761D543FE07F4403FF55F28CB57474356649223119B5F28DC70F",
-  "releaseNotes": "Home Grocery v1.0.5 (Build 2) — New Marathi (Google) | English (ABC) | Symbols keyboard switch (Alt+M), 5 uniquely versioned Windows installers (vHG64/2101, vHG32/2201, vHGA64/2301, vHG764/1501, vHG732/1601), and fixed downloader modal metadata.",
-  "releaseNotesMr": "घरगुती किराणा यादी v1.0.5 (Build 2) — नवीन मराठी (Google) | English (ABC) | चिन्हे कीबोर्ड स्विच (Alt+M), सर्व ५ Windows आर्किटेक्चर स्वतंत्र आवृत्त्या (vHG64/2101..vHG732/1601) आणि अचूक डाऊनलोडर मॉडेल!",
-  "publishedAt": "2026-12-31T07:25:00.000Z"
+  "sha256": "1E62C1DEF7244FB3AFCFD4A9F732EE776586E4E9C92FC5E5AA54A420717EAF38",
+  "releaseNotes": "Home Grocery v1.0.5 (Build 3) — Turbo Fastly CDN + direct signed-CDN 302 redirects, 10fps throttled progress, mandatory SHA-256 verification, Marathi/English keyboard switch (Alt+M), and all HG version fixes.",
+  "releaseNotesMr": "घरगुती किराणा यादी v1.0.5 (Build 3) — टर्बो Fastly CDN डाउनलोड स्पीड, स्मूथ प्रोग्रेस बार, अनिवार्य SHA-256 पडताळणी, मराठी/English कीबोर्ड स्विच आणि सर्व HG आवृत्ती सुधारणा!",
+  "publishedAt": "2026-12-31T09:30:00.000Z"
 }
