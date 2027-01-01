@@ -1431,7 +1431,7 @@
       buildNumber: 3,
       label: 'Win 10/11/12 (64-bit)',
       osSupport: 'Windows 10 / 11 / 12 (64-bit x64)',
-      filename: 'HomeGrocery-Setup-v1.0.5-x64.exe',
+      filename: 'HomeGrocery-vHG64-2103-x64.exe',
       sizeBytes: 85460084,
       expectedSha256: '658DB9FAE8A15318EAD14DFE9B45A683E394B826659704CB2CC59CE5729D9C9F',
       binaryAvailable: true
@@ -1444,7 +1444,7 @@
       buildNumber: 3,
       label: 'Win 10/11 (32-bit x86)',
       osSupport: 'Windows 10 / 11 (32-bit x86 / Low RAM)',
-      filename: 'HomeGrocery-Setup-v1.0.5-ia32.exe',
+      filename: 'HomeGrocery-vHG32-2203-ia32.exe',
       sizeBytes: 79835244,
       expectedSha256: '194334A59E8F09590D8ACBD5D78DE84833B684FE61485E3FDDA70E6DDE8ED8E2',
       binaryAvailable: true
@@ -1457,7 +1457,7 @@
       buildNumber: 3,
       label: 'Win 11/12 (ARM64)',
       osSupport: 'Windows 11 / 12 (ARM64 Snapdragon)',
-      filename: 'HomeGrocery-Setup-v1.0.5-arm64.exe',
+      filename: 'HomeGrocery-vHGA64-2303-arm64.exe',
       sizeBytes: 91612059,
       expectedSha256: 'CA2EE2BADE881C868B450749E5B429B54123E99C7B7617F3B01CB61333BE640B',
       binaryAvailable: true
@@ -1470,7 +1470,7 @@
       buildNumber: 3,
       label: 'Windows 7 / 8 (64-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (64-bit Legacy LTS)',
-      filename: 'HomeGrocery-Win7-Setup-v1.0.5-x64.exe',
+      filename: 'HomeGrocery-vHG764-1503-x64.exe',
       sizeBytes: 72588350,
       expectedSha256: 'E6772B0DE6FA133272A3114DD225F5DE0E202E557A05C6EB5749722C2346F9A3',
       binaryAvailable: true
@@ -1483,7 +1483,7 @@
       buildNumber: 3,
       label: 'Windows 7 / 8 (32-bit)',
       osSupport: 'Windows 7 SP1 / 8 / 8.1 (32-bit Legacy LTS)',
-      filename: 'HomeGrocery-Win7-Setup-v1.0.5-ia32.exe',
+      filename: 'HomeGrocery-vHG732-1603-ia32.exe',
       sizeBytes: 68786766,
       expectedSha256: 'A6DBE2E6B901BA5FB187058EACDCC3121AABA3B8B4C20C2185449CD6FE0DED39',
       binaryAvailable: true
@@ -2655,7 +2655,7 @@
     displayVersion: 'vHG64/2103',
     buildNumber: 3,
     versionCode: 2103,
-    filename: 'HomeGrocery-Setup-v1.0.5-x64.exe',
+    filename: 'HomeGrocery-vHG64-2103-x64.exe',
     sizeBytes: 85460084,
     expectedSha256: '658DB9FAE8A15318EAD14DFE9B45A683E394B826659704CB2CC59CE5729D9C9F',
     binaryAvailable: true
