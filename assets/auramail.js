@@ -957,14 +957,23 @@
   let announcementsEventSource = null;
   let lastAnnouncementsEtag = null;
   let lastRealtimeSyncAt = 0;
+  const BUG_POPUP_SESSION_KEY = 'hg_bug_popup_shown_session';
   let bugAutoShownInPage = false;
 
   function hasShownAutoBugPopup() {
-    return bugAutoShownInPage;
+    if (bugAutoShownInPage) return true;
+    try {
+      return sessionStorage.getItem(BUG_POPUP_SESSION_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
   }
 
   function markAutoBugPopupShown() {
     bugAutoShownInPage = true;
+    try {
+      sessionStorage.setItem(BUG_POPUP_SESSION_KEY, '1');
+    } catch (e) {}
   }
 
   let contactFormConfig = {
