@@ -6,14 +6,14 @@
 Home Grocery (घरगुती किराणा यादी) is a free, privacy-focused offline-first application designed for Marathi and Indian families to plan, track, and export monthly grocery expenses with pure Devanagari Marathi typing and A4 printable PDF receipts.
 
 - **Official Website:** https://homegrocery.online/
-- **Android APK Release:** v1.0.5 (Build 4, versionCode 49)
-- **Android APK Download:** https://homegrocery.online/HomeGrocery-v1.0.5-build4.apk (7.57 MB, SHA-256 verified)
+- **Android APK Release:** v1.0.5 (Build 5, versionCode 49)
+- **Android APK Download:** https://homegrocery.online/HomeGrocery-v1.0.5-build5.apk (7.58 MB, SHA-256 verified)
 - **Supported Android OS:** Android 5.1 to Android 15+
 - **Windows .exe Download Portal:** https://homegrocery.online/software/
-- **Windows 5-Arch Releases:** vHG64/2103 (Win 10/11/12 x64), vHG32/2203 (Win 10/11 ia32), vHGA64/2303 (Win 11/12 ARM64), vHG764/1503 (Win 7/8 x64 LTS), vHG732/1603 (Win 7/8 ia32 LTS)
+- **Windows 5-Arch Releases:** vHG64/2104 (Win 10/11/12 x64), vHG32/2204 (Win 10/11 ia32), vHGA64/2304 (Win 11/12 ARM64), vHG764/1504 (Win 7/8 x64 LTS), vHG732/1604 (Win 7/8 ia32 LTS)
 - **Windows .exe Download Gateway:** https://home-grocery-api.onrender.com/api/download/windows/latest (302 Direct CDN + Mandatory SHA-256)
 - **Supported Windows OS:** Windows 7 SP1, Windows 8, Windows 10, Windows 11, and Windows 12 (x64, 32-bit, ARM64)
-- **iPhone / iPad PWA Release:** PWA-R3/3103 (versionCode 3103)
+- **iPhone / iPad PWA Release:** PWA-R4/3104 (versionCode 3104)
 - **iPhone / iPad PWA Portal:** https://homegrocery.online/ios/
 - **iPhone / iPad Offline Web App:** https://homegrocery.online/ios/app/
 - **Developer:** Developer (Admin)

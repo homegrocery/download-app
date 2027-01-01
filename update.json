@@ -1,14 +1,14 @@
 {
   "version": "1.0.5",
-  "versionCode": 49,
-  "build": 4,
+  "versionCode": 50,
+  "build": 5,
   "packageId": "com.homegrocery.app",
-  "isMandatory": false,
+  "isMandatory": true,
   "minSupportedBuild": 1,
-  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.5-build4.apk",
-  "apkSize": 7941869,
-  "sha256": "FD63F8E0CBC8588052A4D3B5CC2E23A6782FD2418A46C3FA3DE9B49FA9C54EF4",
-  "releaseNotes": "Home Grocery v1.0.5 (Build 4) — A4 PDFs now auto-save to Downloads/Home Grocery folder (MediaStore API 29-35 + Legacy API 22-28), Turbo Fastly CDN downloads, mandatory SHA-256 verification, and Marathi/English keyboard switch (Alt+M).",
-  "releaseNotesMr": "घरगुती किराणा यादी v1.0.5 (Build 4) — सर्व A4 प्रिंट PDF आता थेट Downloads/Home Grocery फोल्डरमध्ये सेव्ह होतील! टर्बो Fastly CDN डाउनलोड स्पीड, अनिवार्य SHA-256 पडताळणी आणि मराठी/English कीबोर्ड स्विच.",
-  "publishedAt": "2026-12-31T11:20:00.000Z"
+  "apkUrl": "https://homegrocery.online/HomeGrocery-v1.0.5-build5.apk",
+  "apkSize": 7945965,
+  "sha256": "72C3DACF668074C6076B68F54D28A037E26CCFAEFFDB15DC0989EE70C657A1C1",
+  "releaseNotes": "Home Grocery v1.0.5 (Build 5) — Automatic 2027 IST Festival & Event Theme Engine (Laxmi Calendar + Drik Panchang + all 27 Ekadashis), respectful zero-particle tribute mode, same-day dual events, A4 PDFs auto-saved to Downloads/Home Grocery, and mandatory SHA-256 verification.",
+  "releaseNotesMr": "घरगुती किराणा यादी v1.0.5 (Build 5) — २०२७ लक्ष्मी कॅलेंडर व दृक पंचांगानुसार स्वयंचलित IST सण थीम इंजिन (सर्व २७ एकादशींसह), आदरणीय मोड, एकाच दिवशीचे दोन्ही सण एकत्र व Downloads/Home Grocery मध्ये A4 PDF सेव्ह.",
+  "publishedAt": "2027-01-01T12:10:00.000Z"
 }
