@@ -1,11 +1,11 @@
 {
   "platform": "IOS_PWA",
   "version": "1.0.5",
-  "releaseTag": "R3",
-  "displayVersion": "PWA-R3/3103",
-  "build": 3,
-  "versionCode": 3103,
+  "releaseTag": "R4",
+  "displayVersion": "PWA-R4/3104",
+  "build": 4,
+  "versionCode": 3104,
   "packageId": "com.homegrocery.ios-pwa",
   "channel": "STABLE",
-  "publishedAt": "2026-12-31T11:10:00.000Z"
+  "publishedAt": "2027-01-01T12:00:00.000Z"
 }

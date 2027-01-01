@@ -2,15 +2,15 @@
   "platform": "IOS_PWA",
   "packageId": "com.homegrocery.ios-pwa",
   "version": "1.0.5",
-  "releaseTag": "R3",
-  "displayVersion": "PWA-R3/3103",
-  "build": 3,
-  "versionCode": 3103,
+  "releaseTag": "R4",
+  "displayVersion": "PWA-R4/3104",
+  "build": 4,
+  "versionCode": 3104,
   "isMandatory": false,
   "minSupportedBuild": 1,
   "channel": "STABLE",
   "refreshUrl": "https://homegrocery.online/ios/app/",
-  "releaseNotes": "A4 PDF Downloads/Home Grocery folder update PWA-R3/3103 — Safari Share Sheet guidance, clean filenames, and fresh Service Worker cache.",
-  "releaseNotesMr": "A4 PDF Downloads/Home Grocery फोल्डर अपडेट PWA-R3/3103 — iPhone Safari साठी Save to Files मार्गदर्शक आणि नवीन कॅश!",
-  "publishedAt": "2026-12-31T11:10:00.000Z"
+  "releaseNotes": "PWA-R4/3104 — Automatic 2027 IST Festival & Event Theme Engine (Laxmi Calendar + Drik Panchang + all 27 Ekadashis), respectful zero-particle mode, same-day dual events & live auto-refresh.",
+  "releaseNotesMr": "PWA-R4/3104 — २०२७ लक्ष्मी कॅलेंडर व दृक पंचांगानुसार स्वयंचलित IST सण थीम इंजिन (सर्व २७ एकादशींसह), आदरणीय मोड व ऑटो-रिफ्रेश!",
+  "publishedAt": "2027-01-01T12:00:00.000Z"
 }
