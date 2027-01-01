@@ -7228,6 +7228,32 @@ html.hg-lite-mode .phone-frame {
   font-weight: 600;
   white-space: nowrap;
 }
+html[data-hg-theme="light"] .hg-festival-web-banner {
+  color: #0f172a;
+  background: linear-gradient(90deg, #eff6ff 0%, #e0f2fe 50%, #eff6ff 100%);
+  border-top: 1px solid rgba(2, 132, 199, 0.22);
+  border-bottom: 1px solid rgba(2, 132, 199, 0.32);
+  box-shadow: 0 3px 14px rgba(2, 132, 199, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+html[data-hg-theme="light"] .hg-fest-diamond-badge {
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.1);
+  border-color: rgba(2, 132, 199, 0.35);
+  box-shadow: none;
+}
+html[data-hg-theme="light"] .hg-fest-shiny-title {
+  background: linear-gradient(110deg, #0c4a6e 15%, #0284c7 45%, #2563eb 55%, #0c4a6e 85%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: none;
+}
+html[data-hg-theme="light"] .hg-festival-sec-pill {
+  background: rgba(2, 132, 199, 0.1);
+  border-color: rgba(2, 132, 199, 0.28);
+  color: #0c4a6e;
+}
 .hg-festival-web-overlay {
   position: fixed;
   inset: 0;
