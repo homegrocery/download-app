@@ -935,12 +935,43 @@
   } catch (e) {}
   let liveAnnouncements = [];
   let announcementSpeedSec = 26;
+  let announcementSpeedPx = 30;
   function normalizeAnnouncementSpeed(val) {
     const num = Number(val);
     if (!Number.isFinite(num)) return 26;
     return Math.min(90, Math.max(6, Math.round(num)));
   }
+  function normalizeSpeedPx(val, fallback) {
+    const num = Number(val);
+    if (!Number.isFinite(num)) return fallback;
+    const r = Math.round(num);
+    if (r <= 0) return 0;
+    return Math.min(140, Math.max(10, r));
+  }
+  // True constant pixels/second marquee speed engine (fixes long-text rushing bug!)
+  function applyTrueMarqueeSpeed(trackEl, speedPx, cssVarName, minSec) {
+    if (!trackEl) return;
+    if (speedPx === 0) {
+      trackEl.classList.add('hg-marquee-paused');
+      trackEl.style.animationDuration = '0s';
+      return;
+    }
+    trackEl.classList.remove('hg-marquee-paused');
+    const apply = function () {
+      const w = trackEl.scrollWidth || 0;
+      const half = w > 0 ? (w / 2) : 900;
+      const dur = Math.max(minSec || 8, Math.round((half / Math.max(10, speedPx)) * 10) / 10);
+      if (cssVarName) trackEl.style.setProperty(cssVarName, dur + 's');
+      trackEl.style.animationDuration = dur + 's';
+    };
+    requestAnimationFrame(apply);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(apply).catch(function () {});
+    }
+  }
   try {
+    const cachedSpeedPx = localStorage.getItem('hg_announcement_speed_px');
+    if (cachedSpeedPx !== null) announcementSpeedPx = normalizeSpeedPx(cachedSpeedPx, 30) || 30;
     const cachedSpeed = localStorage.getItem('hg_announcement_speed_sec');
     if (cachedSpeed) {
       announcementSpeedSec = normalizeAnnouncementSpeed(cachedSpeed);
@@ -1351,10 +1382,9 @@
       frag.appendChild(row);
     });
 
-    track.style.setProperty('--announcement-duration', `${announcementSpeedSec}s`);
-    track.style.animationDuration = `${announcementSpeedSec}s`;
     track.appendChild(frag);
     bar.style.display = 'flex';
+    applyTrueMarqueeSpeed(track, announcementSpeedPx, '--announcement-duration', 8);
   }
 
   function applyAndroidReleasePayload(rel) {
@@ -1409,6 +1439,12 @@
         announcementSpeedSec = normalizeAnnouncementSpeed(json.data.announcementSpeedSec);
         try {
           localStorage.setItem('hg_announcement_speed_sec', String(announcementSpeedSec));
+        } catch (e) {}
+      }
+      if (json && json.data && json.data.announcementSpeedPx !== undefined) {
+        announcementSpeedPx = normalizeSpeedPx(json.data.announcementSpeedPx, 30) || 30;
+        try {
+          localStorage.setItem('hg_announcement_speed_px', String(announcementSpeedPx));
         } catch (e) {}
       }
       const list = json && json.data && Array.isArray(json.data.announcements)
@@ -5512,19 +5548,33 @@
     var inner = document.createElement('div');
     inner.className = 'hg-fest-banner-inner';
 
+    var badge = document.createElement('div');
+    badge.className = 'hg-fest-diamond-badge';
     var emojiSpan = document.createElement('span');
     emojiSpan.className = 'hg-fest-emoji-pop';
     emojiSpan.setAttribute('aria-hidden', 'true');
     emojiSpan.textContent = fest.iconEmoji || '✨';
-    inner.appendChild(emojiSpan);
+    badge.appendChild(emojiSpan);
+    var labelEl = document.createElement('span');
+    labelEl.textContent = lang === 'en' ? 'FESTIVAL' : 'उत्सव';
+    badge.appendChild(labelEl);
+    inner.appendChild(badge);
 
-    // Build smooth ticker (repeats twice cleanly for seamless marquee on long greetings / dual events)
+    // Build smooth ticker (independent px/s speed controlled from ERP Festival Studio!)
     var viewport = document.createElement('div');
     viewport.className = 'hg-fest-ticker-viewport';
     var track = document.createElement('div');
     track.className = 'hg-fest-ticker-track';
-    if (isRespectfulTone) {
-      track.style.animation = 'none';
+    var festSpeedPx = (payload && typeof payload.speedPxPerSec === 'number')
+      ? normalizeSpeedPx(payload.speedPxPerSec, 26)
+      : (function () {
+          try {
+            var sp = localStorage.getItem('hg_festival_speed_px');
+            return sp !== null ? normalizeSpeedPx(sp, 26) : 26;
+          } catch (e) { return 26; }
+        })();
+    if (isRespectfulTone || festSpeedPx === 0) {
+      track.classList.add('hg-marquee-paused');
       track.style.gap = '0';
     }
 
@@ -5559,7 +5609,7 @@
     }
 
     track.appendChild(buildFestChunk());
-    if (!isRespectfulTone) {
+    if (!isRespectfulTone && festSpeedPx > 0) {
       track.appendChild(buildFestChunk());
     }
     viewport.appendChild(track);
@@ -5580,6 +5630,10 @@
       document.body.insertBefore(banner, document.body.firstChild);
     } else {
       document.body.appendChild(banner);
+    }
+
+    if (!isRespectfulTone && festSpeedPx > 0) {
+      applyTrueMarqueeSpeed(track, festSpeedPx, '--hg-fest-duration', 10);
     }
 
     // 2. Subtle Pure-CSS Ambient Particles (ZERO particles on RESPECTFUL/solemn/awareness days!)
@@ -5656,6 +5710,9 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (json) {
           if (json && json.data) {
+            if (typeof json.data.speedPxPerSec === 'number') {
+              try { localStorage.setItem('hg_festival_speed_px', String(json.data.speedPxPerSec)); } catch (e) {}
+            }
             if (!previewSlug) {
               try { localStorage.setItem(HG_FEST_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
             }

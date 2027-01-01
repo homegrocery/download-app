@@ -7069,29 +7069,41 @@ html.hg-lite-mode .phone-frame {
   z-index: 45;
   width: 100%;
   box-sizing: border-box;
-  padding: 7px 14px;
+  padding: 6px 14px;
   text-align: center;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.35;
   font-weight: 600;
-  color: #fff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-  background: linear-gradient(
-    110deg,
-    var(--hg-fest-primary, #f59e0b) 0%,
-    var(--hg-fest-secondary, #38bdf8) 50%,
-    var(--hg-fest-primary, #f59e0b) 100%
-  );
-  background-size: 220% 220%;
-  animation: hgFestGradientFlow 9s ease infinite;
-  box-shadow: 0 4px 18px var(--hg-fest-glow, rgba(245, 158, 11, 0.35)), inset 0 -1px 0 rgba(255, 255, 255, 0.22);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e0f2fe;
+  background: linear-gradient(90deg, #060d1f 0%, #0b1e3d 50%, #060d1f 100%);
+  box-shadow:
+    0 4px 20px rgba(2, 132, 199, 0.18),
+    inset 0 1px 0 rgba(186, 230, 253, 0.16),
+    inset 0 -1px 0 rgba(56, 189, 248, 0.24);
+  border-top: 1px solid rgba(56, 189, 248, 0.22);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.34);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   overflow: hidden;
   contain: layout style;
+}
+.hg-festival-web-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.08) 30%,
+    var(--hg-fest-glow, rgba(56, 189, 248, 0.16)) 50%,
+    rgba(56, 189, 248, 0.08) 70%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: hgFestGradientFlow 10s ease infinite;
 }
 .hg-festival-web-banner::after {
   content: "";
@@ -7099,18 +7111,18 @@ html.hg-lite-mode .phone-frame {
   top: 0;
   bottom: 0;
   left: 0;
-  width: 38%;
+  width: 34%;
   max-width: 240px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.22), transparent);
   pointer-events: none;
-  animation: hgFestSheenSweep 5.2s ease-in-out infinite;
+  animation: hgFestSheenSweep 5.8s ease-in-out infinite;
   will-change: transform, opacity;
 }
 .hg-festival-web-banner.hg-fest-respectful {
-  animation: none !important;
-  background-size: 100% 100%;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.35);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.45);
+  border-bottom-color: rgba(148, 163, 184, 0.28);
 }
+.hg-festival-web-banner.hg-fest-respectful::before,
 .hg-festival-web-banner.hg-fest-respectful::after {
   display: none !important;
 }
@@ -7121,70 +7133,95 @@ html.hg-lite-mode .phone-frame {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   max-width: 100%;
+  width: 100%;
+}
+.hg-fest-diamond-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+  flex-shrink: 0;
 }
 .hg-fest-emoji-pop {
   display: inline-block;
-  font-size: 15px;
+  font-size: 13.5px;
   line-height: 1;
-  animation: hgWebFestBadge 2.4s ease-in-out infinite;
-  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.35));
+  animation: hgWebFestBadge 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
 }
 .hg-fest-respectful .hg-fest-emoji-pop {
   animation: none !important;
 }
 .hg-fest-shiny-title {
   font-weight: 800;
-  letter-spacing: 0.01em;
-  background: linear-gradient(110deg, #fff 15%, #fef08a 45%, #fff 55%, #fff 85%);
+  letter-spacing: 0.015em;
+  background: linear-gradient(110deg, #ffffff 15%, #bae6fd 42%, #38bdf8 55%, #ffffff 85%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
-  animation: hgShinyTextSweep 4.2s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.25));
+  animation: hgShinyTextSweep 4.6s linear infinite;
 }
 .hg-fest-respectful .hg-fest-shiny-title {
   background: none !important;
   -webkit-background-clip: border-box !important;
   background-clip: border-box !important;
-  color: #fff !important;
+  color: #e2e8f0 !important;
   animation: none !important;
 }
 .hg-fest-ticker-viewport {
   overflow: hidden;
-  max-width: min(86vw, 760px);
-  display: inline-flex;
+  flex: 1;
+  min-width: 0;
+  display: flex;
   align-items: center;
-  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
 }
 .hg-fest-ticker-track {
   display: inline-flex;
   align-items: center;
-  gap: 28px;
+  gap: 36px;
   white-space: nowrap;
   width: max-content;
-  animation: hgFestMarquee 22s linear infinite;
+  animation: hgFestMarquee var(--hg-fest-duration, 28s) linear infinite;
   will-change: transform;
+}
+.hg-fest-ticker-track.hg-marquee-paused {
+  animation: none !important;
 }
 .hg-festival-web-banner:hover .hg-fest-ticker-track,
 .hg-festival-web-banner:active .hg-fest-ticker-track {
   animation-play-state: paused;
 }
 .hg-festival-web-preview-pill {
-  background: rgba(0, 0, 0, 0.34);
-  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
   border-radius: 999px;
   padding: 1px 7px;
-  font-size: 10px;
+  font-size: 9.5px;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  flex-shrink: 0;
 }
 .hg-festival-sec-pill {
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #e0f2fe;
   border-radius: 999px;
   padding: 1px 8px;
   font-size: 10.5px;
