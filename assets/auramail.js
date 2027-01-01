@@ -5442,15 +5442,213 @@
     renderDemo();
   }
 
+  // =========================================================================
+  // DYNAMIC FESTIVAL & EVENT THEME ENGINE (2027 Mahalaxmi + English Calendar)
+  // Auto-synced from backend API — NO user hide toggle, supports ?preview=
+  // =========================================================================
+  var HG_FEST_CACHE_KEY = 'hg_web_festival_cache_v1';
+  var HG_FEST_PARTICLES = {
+    confetti: ['✨', '🎊', '⭐', '🎉'],
+    diya: ['🪔', '✨', '🌼', '⭐'],
+    petals: ['🌸', '🌼', '🌺', '✨'],
+    tricolor: ['🧡', '🤍', '💚', '✨'],
+    kite: ['🪁', '✨', '🟡', '🔸'],
+    gulal: ['🟣', '🟡', '🩷', '🟢'],
+    gudi: ['🚩', '🌼', '✨', '🪔'],
+    snow: ['❄️', '✨', '⭐', '🎄'],
+    sparkle: ['✨', '⭐', '💫', '✨'],
+    none: []
+  };
+  var hgActiveFestivalPayload = null;
+
+  function applyWebFestivalFavicon(emoji) {
+    try {
+      if (!emoji) return;
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text y="52" x="4" font-size="48">' + emoji + '</text></svg>';
+      var href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+      var link = document.querySelector('link[data-hg-fest-favicon]');
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'icon';
+        link.setAttribute('data-hg-fest-favicon', '1');
+        document.head.appendChild(link);
+      }
+      link.href = href;
+    } catch (e) {}
+  }
+
+  function renderWebFestival(payload) {
+    hgActiveFestivalPayload = payload;
+    var existingBanner = document.getElementById('hgFestivalWebBanner');
+    var existingOverlay = document.getElementById('hgFestivalWebOverlay');
+    var existingBadge = document.getElementById('hgFestivalNavBadge');
+    if (existingBanner) existingBanner.remove();
+    if (existingOverlay) existingOverlay.remove();
+    if (existingBadge) existingBadge.remove();
+
+    var fest = payload && payload.active ? payload.festival : null;
+    if (!fest) {
+      document.documentElement.removeAttribute('data-hg-festival');
+      return;
+    }
+
+    document.documentElement.setAttribute('data-hg-festival', fest.slug);
+    document.documentElement.style.setProperty('--hg-fest-primary', fest.accentPrimary || '#f59e0b');
+    document.documentElement.style.setProperty('--hg-fest-secondary', fest.accentSecondary || '#38bdf8');
+    document.documentElement.style.setProperty('--hg-fest-glow', fest.accentGlow || 'rgba(245, 158, 11, 0.35)');
+
+    var lang = (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en' : 'mr';
+    var title = lang === 'en' ? fest.nameEn : fest.nameMr;
+    var greeting = lang === 'en' ? fest.greetingEn : fest.greetingMr;
+
+    // 1. Compact Greeting Banner at top of page
+    var banner = document.createElement('div');
+    banner.id = 'hgFestivalWebBanner';
+    banner.className = 'hg-festival-web-banner';
+    banner.setAttribute('role', 'status');
+    var emojiSpan = document.createElement('span');
+    emojiSpan.setAttribute('aria-hidden', 'true');
+    emojiSpan.textContent = fest.iconEmoji || '✨';
+    var textSpan = document.createElement('span');
+    var strongEl = document.createElement('strong');
+    strongEl.textContent = title;
+    textSpan.appendChild(strongEl);
+    textSpan.appendChild(document.createTextNode(' — ' + greeting));
+    banner.appendChild(emojiSpan);
+    banner.appendChild(textSpan);
+    if (Array.isArray(payload.secondaryEvents) && payload.secondaryEvents.length > 0) {
+      payload.secondaryEvents.slice(0, 2).forEach(function (sec) {
+        var sp = document.createElement('span');
+        sp.className = 'hg-festival-sec-pill';
+        sp.textContent = (sec.iconEmoji || '✨') + ' ' + (lang === 'en' ? sec.nameEn : sec.nameMr);
+        banner.appendChild(sp);
+      });
+    }
+    if (payload.isPreview) {
+      var pill = document.createElement('span');
+      pill.className = 'hg-festival-web-preview-pill';
+      pill.textContent = 'Preview';
+      banner.appendChild(pill);
+    }
+    if (document.body.firstChild) {
+      document.body.insertBefore(banner, document.body.firstChild);
+    } else {
+      document.body.appendChild(banner);
+    }
+
+    // 2. Subtle Pure-CSS Ambient Particles (ZERO particles on RESPECTFUL/solemn/awareness days!)
+    var isRespectful = fest.eventTone === 'RESPECTFUL';
+    var glyphs = HG_FEST_PARTICLES[fest.particleType] || HG_FEST_PARTICLES.sparkle;
+    if (!isRespectful && fest.particleType !== 'none' && glyphs && glyphs.length > 0) {
+      var isLite = document.documentElement.classList.contains('hg-lite-mode');
+      var count = fest.eventTone === 'DEVOTIONAL' ? (isLite ? 4 : 6) : (isLite ? 5 : 9);
+      var overlay = document.createElement('div');
+      overlay.id = 'hgFestivalWebOverlay';
+      overlay.className = 'hg-festival-web-overlay';
+      overlay.setAttribute('aria-hidden', 'true');
+      var glow = document.createElement('div');
+      glow.className = 'hg-fest-glow-top';
+      overlay.appendChild(glow);
+      for (var i = 0; i < count; i++) {
+        var p = document.createElement('span');
+        p.className = 'hg-festival-web-particle';
+        p.textContent = glyphs[i % glyphs.length];
+        p.style.left = (8 + ((i * (isLite ? 18 : 11)) % 86)) + '%';
+        p.style.fontSize = (i % 3 === 0 ? 18 : 14) + 'px';
+        p.style.animationDelay = ((i * 0.9) % 5.5).toFixed(2) + 's';
+        p.style.animationDuration = (7.8 + (i % 4) * 1.4).toFixed(2) + 's';
+        overlay.appendChild(p);
+      }
+      document.body.appendChild(overlay);
+    }
+
+    // 3. Navbar Festive Badge next to brand title
+    var brandEl = document.querySelector('.nav-brand, .brand-logo, .navbar-brand, header a[href="./"], header a[href="/"]');
+    if (brandEl) {
+      var badge = document.createElement('span');
+      badge.id = 'hgFestivalNavBadge';
+      badge.className = 'hg-festival-nav-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = fest.iconEmoji || '✨';
+      brandEl.appendChild(badge);
+    }
+
+    // 4. Dynamic Festive Favicon Badge
+    applyWebFestivalFavicon(fest.iconEmoji);
+  }
+
+  function initFestivalThemeEngine() {
+    var previewSlug = '';
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      previewSlug = (sp.get('preview') || sp.get('festival') || '').trim();
+    } catch (e) {}
+
+    // Instant cached paint if not previewing
+    if (!previewSlug) {
+      try {
+        var raw = localStorage.getItem(HG_FEST_CACHE_KEY);
+        if (raw) {
+          var cached = JSON.parse(raw);
+          var todayIst = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+          if (cached && cached.festival && cached.festival.endsAtIst >= todayIst) {
+            renderWebFestival(cached);
+          }
+        }
+      } catch (e) {}
+    }
+
+    var isLocal = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+    var bases = isLocal
+      ? ['http://localhost:4000', 'https://home-grocery-api.onrender.com']
+      : ['https://home-grocery-api.onrender.com'];
+    var qs = previewSlug ? ('?preview=' + encodeURIComponent(previewSlug)) : '';
+
+    (function tryBase(idx) {
+      if (idx >= bases.length) return;
+      fetch(bases[idx] + '/api/public/festival-theme' + qs, { cache: previewSlug ? 'no-store' : 'default' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (json) {
+          if (json && json.data) {
+            if (!previewSlug) {
+              try { localStorage.setItem(HG_FEST_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
+            }
+            renderWebFestival(json.data);
+          } else {
+            tryBase(idx + 1);
+          }
+        })
+        .catch(function () { tryBase(idx + 1); });
+    })(0);
+
+    document.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('#langToggleBtn, .lang-toggle-btn')) {
+        setTimeout(function () {
+          if (hgActiveFestivalPayload) renderWebFestival(hgActiveFestivalPayload);
+        }, 40);
+      }
+    });
+
+    // Exact IST midnight rollover check (00:00:05 IST)
+    try {
+      var istOffsetMs = 5.5 * 3600 * 1000;
+      var nowIstMs = Date.now() + istOffsetMs;
+      var nextMidMs = (Math.floor(nowIstMs / 86400000) + 1) * 86400000;
+      setTimeout(function () { initFestivalThemeEngine(); }, Math.max(5000, nextMidMs - nowIstMs + 5000));
+    } catch (e) {}
+  }
+
   // Self-execute reliably ONLY AFTER every state variable & module above is initialized
   // (Prevents hoisted-undefined bug for OWNER_ADMIN_STORAGE_KEY, Bot Monitor & modals under <script defer>)
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       initAuraMail();
       initLiveDemoAndShare();
+      initFestivalThemeEngine();
     });
   } else {
     initAuraMail();
     initLiveDemoAndShare();
+    initFestivalThemeEngine();
   }
 })();

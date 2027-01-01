@@ -7026,6 +7026,108 @@ html.hg-lite-mode .phone-frame {
   animation: none !important;
 }
 
+/* ============================================================================
+   DYNAMIC FESTIVAL & EVENT THEME ENGINE (2027 Mahalaxmi + English Calendar)
+   Pure CSS, mobile-safe, NO user hide toggle, zero print/PDF pollution
+   ============================================================================ */
+@keyframes hgWebFestFall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  14% { opacity: 0.72; }
+  84% { opacity: 0.56; }
+  100% { transform: translate3d(20px, 104vh, 0) rotate(220deg); opacity: 0; }
+}
+@keyframes hgWebFestBadge {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.1); }
+}
+.hg-festival-web-banner {
+  position: relative;
+  z-index: 45;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 12px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(90deg, var(--hg-fest-primary, #f59e0b), var(--hg-fest-secondary, #38bdf8));
+  box-shadow: 0 2px 14px var(--hg-fest-glow, rgba(245, 158, 11, 0.35));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hg-festival-web-banner strong { font-weight: 800; }
+.hg-festival-web-preview-pill {
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hg-festival-sec-pill {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hg-festival-web-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  overflow: hidden;
+  max-width: 100vw;
+}
+.hg-festival-web-overlay .hg-fest-glow-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 92px;
+  opacity: 0.42;
+  background: radial-gradient(ellipse at top, var(--hg-fest-glow, rgba(245, 158, 11, 0.35)) 0%, transparent 72%);
+}
+.hg-festival-web-particle {
+  position: absolute;
+  top: -30px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: hgWebFestFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  user-select: none;
+  pointer-events: none;
+}
+.hg-festival-nav-badge {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 14px;
+  line-height: 1;
+  animation: hgWebFestBadge 2.6s ease-in-out infinite;
+  vertical-align: middle;
+}
+@media (max-width: 480px) {
+  .hg-festival-web-banner { font-size: 11px; padding: 5px 8px; gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hg-festival-web-particle,
+  .hg-festival-nav-badge { animation: none !important; }
+}
+@media print {
+  .hg-festival-web-banner,
+  .hg-festival-web-overlay,
+  .hg-festival-nav-badge { display: none !important; visibility: hidden !important; }
+}
+
 
 
 
