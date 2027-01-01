@@ -7027,8 +7027,8 @@ html.hg-lite-mode .phone-frame {
 }
 
 /* ============================================================================
-   DYNAMIC FESTIVAL & EVENT THEME ENGINE (2027 Mahalaxmi + English Calendar)
-   Pure CSS, mobile-safe, NO user hide toggle, zero print/PDF pollution
+   DYNAMIC FESTIVAL & EVENT THEME ENGINE (2027 Laxmi + Drik Master Calendar)
+   Butter-smooth 60fps pure GPU CSS, mobile-safe, NO hide toggle, print clean
    ============================================================================ */
 @keyframes hgWebFestFall {
   0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
@@ -7037,33 +7037,145 @@ html.hg-lite-mode .phone-frame {
   100% { transform: translate3d(20px, 104vh, 0) rotate(220deg); opacity: 0; }
 }
 @keyframes hgWebFestBadge {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-2px) scale(1.1); }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -2.5px, 0) scale(1.12); }
 }
+@keyframes hgFestGradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes hgFestSheenSweep {
+  0% { transform: translate3d(-130%, 0, 0) skewX(-22deg); opacity: 0; }
+  12% { opacity: 0.42; }
+  45% { opacity: 0.22; }
+  100% { transform: translate3d(260%, 0, 0) skewX(-22deg); opacity: 0; }
+}
+@keyframes hgShinyTextSweep {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+@keyframes hgFestMarquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes hgRippleBurst {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.55; }
+  100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+}
+
 .hg-festival-web-banner {
   position: relative;
   z-index: 45;
   width: 100%;
   box-sizing: border-box;
-  padding: 6px 12px;
+  padding: 7px 14px;
   text-align: center;
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.35;
   font-weight: 600;
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-  background: linear-gradient(90deg, var(--hg-fest-primary, #f59e0b), var(--hg-fest-secondary, #38bdf8));
-  box-shadow: 0 2px 14px var(--hg-fest-glow, rgba(245, 158, 11, 0.35));
+  background: linear-gradient(
+    110deg,
+    var(--hg-fest-primary, #f59e0b) 0%,
+    var(--hg-fest-secondary, #38bdf8) 50%,
+    var(--hg-fest-primary, #f59e0b) 100%
+  );
+  background-size: 220% 220%;
+  animation: hgFestGradientFlow 9s ease infinite;
+  box-shadow: 0 4px 18px var(--hg-fest-glow, rgba(245, 158, 11, 0.35)), inset 0 -1px 0 rgba(255, 255, 255, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  flex-wrap: wrap;
+  overflow: hidden;
+  contain: layout style;
 }
-.hg-festival-web-banner strong { font-weight: 800; }
+.hg-festival-web-banner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  max-width: 240px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  pointer-events: none;
+  animation: hgFestSheenSweep 5.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.hg-festival-web-banner.hg-fest-respectful {
+  animation: none !important;
+  background-size: 100% 100%;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.35);
+}
+.hg-festival-web-banner.hg-fest-respectful::after {
+  display: none !important;
+}
+.hg-fest-banner-inner {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.hg-fest-emoji-pop {
+  display: inline-block;
+  font-size: 15px;
+  line-height: 1;
+  animation: hgWebFestBadge 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.35));
+}
+.hg-fest-respectful .hg-fest-emoji-pop {
+  animation: none !important;
+}
+.hg-fest-shiny-title {
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  background: linear-gradient(110deg, #fff 15%, #fef08a 45%, #fff 55%, #fff 85%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+  animation: hgShinyTextSweep 4.2s linear infinite;
+}
+.hg-fest-respectful .hg-fest-shiny-title {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #fff !important;
+  animation: none !important;
+}
+.hg-fest-ticker-viewport {
+  overflow: hidden;
+  max-width: min(86vw, 760px);
+  display: inline-flex;
+  align-items: center;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.hg-fest-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  white-space: nowrap;
+  width: max-content;
+  animation: hgFestMarquee 22s linear infinite;
+  will-change: transform;
+}
+.hg-festival-web-banner:hover .hg-fest-ticker-track,
+.hg-festival-web-banner:active .hg-fest-ticker-track {
+  animation-play-state: paused;
+}
 .hg-festival-web-preview-pill {
-  background: rgba(0, 0, 0, 0.32);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: 999px;
   padding: 1px 7px;
   font-size: 10px;
@@ -7074,8 +7186,8 @@ html.hg-lite-mode .phone-frame {
   background: rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 999px;
-  padding: 1px 7px;
-  font-size: 10px;
+  padding: 1px 8px;
+  font-size: 10.5px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -7093,7 +7205,7 @@ html.hg-lite-mode .phone-frame {
   left: 0;
   right: 0;
   height: 92px;
-  opacity: 0.42;
+  opacity: 0.36;
   background: radial-gradient(ellipse at top, var(--hg-fest-glow, rgba(245, 158, 11, 0.35)) 0%, transparent 72%);
 }
 .hg-festival-web-particle {
@@ -7115,17 +7227,106 @@ html.hg-lite-mode .phone-frame {
   animation: hgWebFestBadge 2.6s ease-in-out infinite;
   vertical-align: middle;
 }
+
+/* ============================================================================
+   VRUNDAS KHANAVAL-INSPIRED SMOOTH INTERACTIONS (Zero-bloat pure CSS/Canvas)
+   ClickSpark + Magnet CTA + Tactile Ripple + SpotlightCard + 3D TiltedCard
+   ============================================================================ */
+.hg-click-spark-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+.hg-tactile-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+  will-change: transform;
+}
+.hg-tactile-btn:active {
+  transform: scale(0.955) !important;
+}
+.hg-btn-ripple {
+  position: absolute;
+  border-radius: 999px;
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+  animation: hgRippleBurst 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 3;
+}
+.hg-shiny-accent {
+  background: linear-gradient(115deg, #e0f2fe 15%, #fef08a 45%, #38bdf8 60%, #e0f2fe 88%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hgShinyTextSweep 4.8s linear infinite;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hg-fx-card {
+    position: relative;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .hg-fx-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--hg-spot-op, 0);
+    transition: opacity 260ms ease;
+    background: radial-gradient(
+      260px circle at var(--hg-spot-x, 50%) var(--hg-spot-y, 50%),
+      var(--hg-fest-glow, rgba(56, 189, 248, 0.22)),
+      transparent 68%
+    );
+    z-index: 2;
+  }
+}
+html.hg-lite-mode .hg-fx-card::before,
+html.hg-lite-mode .hg-festival-web-banner::after,
+html.hg-lite-mode .hg-fest-shiny-title,
+html.hg-lite-mode .hg-shiny-accent {
+  animation: none !important;
+  display: initial;
+}
+html.hg-lite-mode .hg-festival-web-banner::after {
+  display: none !important;
+}
+html.hg-lite-mode .hg-fest-shiny-title,
+html.hg-lite-mode .hg-shiny-accent {
+  background: none !important;
+  color: inherit !important;
+}
+
 @media (max-width: 480px) {
-  .hg-festival-web-banner { font-size: 11px; padding: 5px 8px; gap: 5px; }
+  .hg-festival-web-banner { font-size: 11px; padding: 6px 8px; gap: 5px; }
+  .hg-fest-ticker-viewport { max-width: 78vw; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hg-festival-web-particle,
-  .hg-festival-nav-badge { animation: none !important; }
+  .hg-festival-nav-badge,
+  .hg-festival-web-banner,
+  .hg-festival-web-banner::after,
+  .hg-fest-emoji-pop,
+  .hg-fest-shiny-title,
+  .hg-fest-ticker-track,
+  .hg-shiny-accent,
+  .hg-btn-ripple { animation: none !important; }
+  .hg-click-spark-canvas { display: none !important; }
 }
 @media print {
   .hg-festival-web-banner,
   .hg-festival-web-overlay,
-  .hg-festival-nav-badge { display: none !important; visibility: hidden !important; }
+  .hg-festival-nav-badge,
+  .hg-click-spark-canvas { display: none !important; visibility: hidden !important; }
 }
 
 

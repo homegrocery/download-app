@@ -5501,36 +5501,82 @@
     var title = lang === 'en' ? fest.nameEn : fest.nameMr;
     var greeting = lang === 'en' ? fest.greetingEn : fest.greetingMr;
 
-    // 1. Compact Greeting Banner at top of page
+    // 1. Animated Festival Banner placed RIGHT BELOW the Navbar/Menu Bar
+    //    Exact order: (1) #liveAnnouncementBar TOP -> (2) .site-nav Menu Bar -> (3) #hgFestivalWebBanner
+    var isRespectfulTone = fest.eventTone === 'RESPECTFUL';
     var banner = document.createElement('div');
     banner.id = 'hgFestivalWebBanner';
-    banner.className = 'hg-festival-web-banner';
+    banner.className = 'hg-festival-web-banner' + (isRespectfulTone ? ' hg-fest-respectful' : '');
     banner.setAttribute('role', 'status');
+
+    var inner = document.createElement('div');
+    inner.className = 'hg-fest-banner-inner';
+
     var emojiSpan = document.createElement('span');
+    emojiSpan.className = 'hg-fest-emoji-pop';
     emojiSpan.setAttribute('aria-hidden', 'true');
     emojiSpan.textContent = fest.iconEmoji || '✨';
-    var textSpan = document.createElement('span');
-    var strongEl = document.createElement('strong');
-    strongEl.textContent = title;
-    textSpan.appendChild(strongEl);
-    textSpan.appendChild(document.createTextNode(' — ' + greeting));
-    banner.appendChild(emojiSpan);
-    banner.appendChild(textSpan);
-    if (Array.isArray(payload.secondaryEvents) && payload.secondaryEvents.length > 0) {
-      payload.secondaryEvents.slice(0, 2).forEach(function (sec) {
-        var sp = document.createElement('span');
-        sp.className = 'hg-festival-sec-pill';
-        sp.textContent = (sec.iconEmoji || '✨') + ' ' + (lang === 'en' ? sec.nameEn : sec.nameMr);
-        banner.appendChild(sp);
-      });
+    inner.appendChild(emojiSpan);
+
+    // Build smooth ticker (repeats twice cleanly for seamless marquee on long greetings / dual events)
+    var viewport = document.createElement('div');
+    viewport.className = 'hg-fest-ticker-viewport';
+    var track = document.createElement('div');
+    track.className = 'hg-fest-ticker-track';
+    if (isRespectfulTone) {
+      track.style.animation = 'none';
+      track.style.gap = '0';
     }
+
+    function buildFestChunk() {
+      var chunk = document.createElement('span');
+      chunk.style.display = 'inline-flex';
+      chunk.style.alignItems = 'center';
+      chunk.style.gap = '8px';
+      var titleEl = document.createElement('span');
+      titleEl.className = 'hg-fest-shiny-title';
+      titleEl.textContent = title;
+      chunk.appendChild(titleEl);
+      var msgEl = document.createElement('span');
+      msgEl.textContent = '— ' + greeting;
+      chunk.appendChild(msgEl);
+      if (Array.isArray(payload.secondaryEvents) && payload.secondaryEvents.length > 0) {
+        payload.secondaryEvents.slice(0, 2).forEach(function (sec) {
+          var sp = document.createElement('span');
+          sp.className = 'hg-festival-sec-pill';
+          sp.textContent = (sec.iconEmoji || '✨') + ' ' + (lang === 'en' ? sec.nameEn : sec.nameMr);
+          chunk.appendChild(sp);
+        });
+      }
+      if (!isRespectfulTone) {
+        var dot = document.createElement('span');
+        dot.setAttribute('aria-hidden', 'true');
+        dot.textContent = '✦';
+        dot.style.opacity = '0.75';
+        chunk.appendChild(dot);
+      }
+      return chunk;
+    }
+
+    track.appendChild(buildFestChunk());
+    if (!isRespectfulTone) {
+      track.appendChild(buildFestChunk());
+    }
+    viewport.appendChild(track);
+    inner.appendChild(viewport);
+
     if (payload.isPreview) {
       var pill = document.createElement('span');
       pill.className = 'hg-festival-web-preview-pill';
       pill.textContent = 'Preview';
-      banner.appendChild(pill);
+      inner.appendChild(pill);
     }
-    if (document.body.firstChild) {
+    banner.appendChild(inner);
+
+    var siteNav = document.querySelector('header.site-nav, .site-nav');
+    if (siteNav && siteNav.parentNode) {
+      siteNav.parentNode.insertBefore(banner, siteNav.nextSibling);
+    } else if (document.body.firstChild) {
       document.body.insertBefore(banner, document.body.firstChild);
     } else {
       document.body.appendChild(banner);
@@ -5638,6 +5684,179 @@
     } catch (e) {}
   }
 
+  // =========================================================================
+  // VRUNDAS KHANAVAL-INSPIRED BUTTER-SMOOTH INTERACTIONS (60fps, 0% Idle CPU)
+  // ClickSpark + Magnet CTA + Tactile Ripple + SpotlightCard + 3D TiltedCard
+  // =========================================================================
+  function initVrundasMotionEngine() {
+    var prefersReduced = false;
+    try {
+      prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (e) {}
+    if (prefersReduced) return;
+
+    var isFinePointer = false;
+    try {
+      isFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    } catch (e) {}
+    var isLite = document.documentElement.classList.contains('hg-lite-mode');
+
+    // 1. Tactile Press Ripple on buttons (lightweight, works smoothly on mobile + desktop)
+    var btnSelector = 'button, a.btn, a.btn-primary, a.btn-secondary, a.shimmer-btn, a.nav-cta, .download-btn, .portal-cta, .pill-btn';
+    function tagButtons() {
+      var list = document.querySelectorAll(btnSelector);
+      for (var i = 0; i < list.length; i++) {
+        list[i].classList.add('hg-tactile-btn');
+      }
+    }
+    tagButtons();
+
+    document.addEventListener('pointerdown', function (ev) {
+      var target = ev.target && ev.target.closest ? ev.target.closest(btnSelector) : null;
+      if (!target || target.disabled) return;
+      var rect = target.getBoundingClientRect();
+      var ripple = document.createElement('span');
+      ripple.className = 'hg-btn-ripple';
+      ripple.setAttribute('aria-hidden', 'true');
+      ripple.style.left = (ev.clientX - rect.left) + 'px';
+      ripple.style.top = (ev.clientY - rect.top) + 'px';
+      target.appendChild(ripple);
+      setTimeout(function () { if (ripple.parentNode) ripple.parentNode.removeChild(ripple); }, 560);
+    }, { passive: true });
+
+    // 2. ClickSpark (lazy single canvas, sleeps at 0% CPU when no sparks active)
+    var sparkCanvas = null;
+    var sparkCtx = null;
+    var sparks = [];
+    var sparkRaf = 0;
+    var SPARK_DURATION = 420;
+
+    function ensureSparkCanvas() {
+      if (sparkCanvas) return;
+      sparkCanvas = document.createElement('canvas');
+      sparkCanvas.className = 'hg-click-spark-canvas';
+      sparkCanvas.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(sparkCanvas);
+      sparkCtx = sparkCanvas.getContext('2d');
+      var resize = function () {
+        if (!sparkCanvas) return;
+        sparkCanvas.width = window.innerWidth;
+        sparkCanvas.height = window.innerHeight;
+      };
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+    }
+
+    function drawSparks(ts) {
+      if (!sparkCtx || !sparkCanvas) { sparkRaf = 0; return; }
+      sparkCtx.clearRect(0, 0, sparkCanvas.width, sparkCanvas.height);
+      var next = [];
+      for (var i = 0; i < sparks.length; i++) {
+        var s = sparks[i];
+        var elapsed = ts - s.start;
+        if (elapsed >= SPARK_DURATION) continue;
+        var p = elapsed / SPARK_DURATION;
+        var eased = p * (2 - p);
+        var dist = eased * 24;
+        var len = 9 * (1 - eased);
+        var x1 = s.x + dist * Math.cos(s.angle);
+        var y1 = s.y + dist * Math.sin(s.angle);
+        var x2 = s.x + (dist + len) * Math.cos(s.angle);
+        var y2 = s.y + (dist + len) * Math.sin(s.angle);
+        sparkCtx.strokeStyle = s.color;
+        sparkCtx.globalAlpha = 1 - p;
+        sparkCtx.lineWidth = 2;
+        sparkCtx.lineCap = 'round';
+        sparkCtx.beginPath();
+        sparkCtx.moveTo(x1, y1);
+        sparkCtx.lineTo(x2, y2);
+        sparkCtx.stroke();
+        next.push(s);
+      }
+      sparkCtx.globalAlpha = 1;
+      sparks = next;
+      if (sparks.length > 0) {
+        sparkRaf = requestAnimationFrame(drawSparks);
+      } else {
+        sparkRaf = 0;
+      }
+    }
+
+    document.addEventListener('click', function (ev) {
+      // Strictly skip sparks on RESPECTFUL/solemn/awareness days
+      var fest = hgActiveFestivalPayload && hgActiveFestivalPayload.active ? hgActiveFestivalPayload.festival : null;
+      if (fest && fest.eventTone === 'RESPECTFUL') return;
+      ensureSparkCanvas();
+      var color = (fest && fest.accentPrimary) ? fest.accentPrimary : '#38bdf8';
+      var count = isLite ? 5 : 8;
+      var now = performance.now();
+      for (var i = 0; i < count; i++) {
+        sparks.push({
+          x: ev.clientX,
+          y: ev.clientY,
+          angle: (2 * Math.PI * i) / count + (Math.random() - 0.5) * 0.25,
+          start: now,
+          color: (i % 2 === 1 && fest && fest.accentSecondary) ? fest.accentSecondary : color
+        });
+      }
+      if (!sparkRaf) sparkRaf = requestAnimationFrame(drawSparks);
+    }, { passive: true });
+
+    // 3. Desktop Fine-Pointer ONLY: Magnet CTAs + SpotlightCard + subtle 3D TiltedCard
+    if (isFinePointer && !isLite) {
+      var magnetBtns = document.querySelectorAll('.btn-primary, .shimmer-btn, .nav-cta, .download-btn, .portal-cta');
+      for (var m = 0; m < magnetBtns.length; m++) {
+        (function (btn) {
+          var mRaf = 0;
+          btn.addEventListener('mousemove', function (e) {
+            if (mRaf) return;
+            mRaf = requestAnimationFrame(function () {
+              mRaf = 0;
+              var r = btn.getBoundingClientRect();
+              var dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+              var dy = (e.clientY - (r.top + r.height / 2)) * 0.2;
+              btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+            });
+          }, { passive: true });
+          btn.addEventListener('mouseleave', function () {
+            btn.style.transform = '';
+          }, { passive: true });
+        })(magnetBtns[m]);
+      }
+
+      var cards = document.querySelectorAll('.portal-card, .feature-card, .stat-card, .download-card, .variant-card');
+      for (var c = 0; c < cards.length; c++) {
+        (function (card) {
+          card.classList.add('hg-fx-card');
+          var cRaf = 0;
+          card.addEventListener('mousemove', function (e) {
+            if (cRaf) return;
+            cRaf = requestAnimationFrame(function () {
+              cRaf = 0;
+              var r = card.getBoundingClientRect();
+              var rx = (e.clientX - r.left) / r.width;
+              var ry = (e.clientY - r.top) / r.height;
+              var rotX = (0.5 - ry) * 6;
+              var rotY = (rx - 0.5) * 6;
+              card.style.setProperty('--hg-spot-x', (e.clientX - r.left).toFixed(0) + 'px');
+              card.style.setProperty('--hg-spot-y', (e.clientY - r.top).toFixed(0) + 'px');
+              card.style.setProperty('--hg-spot-op', '1');
+              card.style.transform = 'perspective(900px) rotateX(' + rotX.toFixed(2) + 'deg) rotateY(' + rotY.toFixed(2) + 'deg) translateZ(0)';
+            });
+          }, { passive: true });
+          card.addEventListener('mouseleave', function () {
+            card.style.setProperty('--hg-spot-op', '0');
+            card.style.transform = '';
+          }, { passive: true });
+        })(cards[c]);
+      }
+    }
+
+    // 4. Subtle ShinyText shimmer on the hero badge
+    var heroBadge = document.querySelector('.hero-badge span, .hero-pill span');
+    if (heroBadge && !isLite) heroBadge.classList.add('hg-shiny-accent');
+  }
+
   // Self-execute reliably ONLY AFTER every state variable & module above is initialized
   // (Prevents hoisted-undefined bug for OWNER_ADMIN_STORAGE_KEY, Bot Monitor & modals under <script defer>)
   if (document.readyState === 'loading') {
@@ -5645,10 +5864,12 @@
       initAuraMail();
       initLiveDemoAndShare();
       initFestivalThemeEngine();
+      initVrundasMotionEngine();
     });
   } else {
     initAuraMail();
     initLiveDemoAndShare();
     initFestivalThemeEngine();
+    initVrundasMotionEngine();
   }
 })();
